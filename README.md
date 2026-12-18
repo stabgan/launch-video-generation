@@ -83,6 +83,10 @@ CARAMEL_REPO=/tmp/caramel-2 python3 scripts/make-voiceover.py \
   --engine caramel --voice caramel-2-female --target 58.0 --force
 ```
 
+## Marketing the film
+
+See [docs/MARKETING.md](docs/MARKETING.md) for the 2026 platform study: X, LinkedIn, Instagram and WhatsApp specs, 60 s/30 s/15 s cut strategy, ready-to-post copy, launch calendar, paid test budgets and decision rules.
+
 ## Caption-free export
 
 `showCaptions` is a composition prop, default `true`:
@@ -107,6 +111,7 @@ bunx remotion render src/Root.tsx ProductDemo launch-video-clean.mp4 \
 | `src/metrics.ts` | Reference product download snapshots |
 | `render.sh` | Render, mix, loudness and compression pipeline |
 | `docs/PUBLIC_SPEAKING.md` | Launch-video and public-speaking principles |
+| `docs/MARKETING.md` | Platform study, copy bank, calendar, paid test plan and metrics |
 | `AUDIO.md` | LUFS, true peak, LRA and ASR notes |
 | `RESEARCH.md` | Motion references, speed baseline and pacing notes |
 
