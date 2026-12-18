@@ -1,89 +1,133 @@
 WEBVTT
 
 1
-00:00:00.167 --> 00:00:02.828
-Your agent needs chat, vision, audio, and video.
+00:00:00.179 --> 00:00:03.238
+Your agent needs chat, vision, audio, video.
 
 2
-00:00:02.828 --> 00:00:05.488
-Usually that's 5 servers and 5 API keys.
+00:00:03.238 --> 00:00:04.112
+Five servers.
 
 3
-00:00:05.488 --> 00:00:06.153
-Now, one.
+00:00:04.112 --> 00:00:05.423
+Five API keys.
 
 4
-00:00:06.530 --> 00:00:08.381
-Meet OpenRouter MCP Multimodal:
+00:00:05.423 --> 00:00:06.297
+Now, one.
 
 5
-00:00:08.381 --> 00:00:11.157
-19 sandboxed tools across 700+ models.
+00:00:06.700 --> 00:00:08.411
+OpenRouter MCP Multimodal:
 
 6
-00:00:11.157 --> 00:00:13.471
-Chat, vision, audio, video, speech,
+00:00:08.411 --> 00:00:10.121
+19 sandboxed tools.
 
 7
-00:00:13.471 --> 00:00:14.859
-embeddings, rerank, decisions.
+00:00:10.121 --> 00:00:11.261
+700+ models.
 
 8
-00:00:14.859 --> 00:00:16.710
-One command, one config.
+00:00:11.261 --> 00:00:14.112
+Chat, vision, audio, video, speech,
 
 9
-00:00:17.087 --> 00:00:19.085
-Inside your agent: inspect screenshots,
+00:00:14.112 --> 00:00:15.823
+embeddings, rerank, decisions.
 
 10
-00:00:19.085 --> 00:00:20.683
-generate images and video,
+00:00:15.823 --> 00:00:16.963
+One command.
 
 11
-00:00:20.683 --> 00:00:22.281
-run durable async jobs,
+00:00:16.963 --> 00:00:18.103
+One config.
 
 12
-00:00:22.281 --> 00:00:24.278
-and track exact generation costs.
+00:00:18.506 --> 00:00:20.681
+Inside your agent: inspect screenshots.
 
 13
-00:00:24.655 --> 00:00:27.947
-Built on Bun with 0 runtime dependencies,
+00:00:20.681 --> 00:00:22.421
+Generate images and video.
 
 14
-00:00:27.947 --> 00:00:31.239
-56 KB entry point, ~17 ms startup,
+00:00:22.421 --> 00:00:24.161
+Run durable async jobs.
 
 15
-00:00:31.239 --> 00:00:32.650
-and 159 tests.
+00:00:24.161 --> 00:00:25.466
+Track generation costs.
 
 16
-00:00:33.027 --> 00:00:36.160
-Secure by design: sandboxed files,
+00:00:25.869 --> 00:00:27.491
+Built on Bun.
 
 17
-00:00:36.160 --> 00:00:39.293
-SSRF-guarded media, strict spend budgets,
+00:00:27.491 --> 00:00:29.112
+Zero runtime dependencies.
 
 18
-00:00:39.293 --> 00:00:41.173
-safe, idempotent retries.
+00:00:29.112 --> 00:00:31.274
+56 KB entry point.
 
 19
-00:00:41.549 --> 00:00:45.934
-66,120+ downloads across Docker, npm, and PyPI.
+00:00:31.274 --> 00:00:32.895
+17 ms startup.
 
 20
-00:00:45.934 --> 00:00:51.570
-Version 6.1.1 is live — including the GHCR registry.
+00:00:32.895 --> 00:00:33.976
+159 tests.
 
 21
-00:00:51.947 --> 00:00:54.336
-Every model. Every modality. One MCP server.
+00:00:34.379 --> 00:00:36.159
+Secure by design.
 
 22
-00:00:54.336 --> 00:00:57.749
-Run it with bunx, and star the repo on GitHub.
+00:00:36.159 --> 00:00:37.345
+Sandboxed files.
+
+23
+00:00:37.345 --> 00:00:38.532
+SSRF-guarded media.
+
+24
+00:00:38.532 --> 00:00:40.312
+Strict spend budgets.
+
+25
+00:00:40.312 --> 00:00:42.091
+Safe, idempotent retries.
+
+26
+00:00:42.495 --> 00:00:43.541
+66,120+ downloads.
+
+27
+00:00:43.541 --> 00:00:46.159
+Across Docker, npm, and PyPI.
+
+28
+00:00:46.159 --> 00:00:50.870
+Version 6.1.1 is live — including the GHCR registry.
+
+29
+00:00:51.273 --> 00:00:52.080
+Every model.
+
+30
+00:00:52.080 --> 00:00:52.887
+Every modality.
+
+31
+00:00:52.887 --> 00:00:54.098
+One MCP server.
+
+32
+00:00:54.098 --> 00:00:55.713
+Run it with bunx.
+
+33
+00:00:55.713 --> 00:00:57.731
+Star the repo on GitHub.

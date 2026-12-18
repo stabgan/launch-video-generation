@@ -54,6 +54,8 @@ def canonical(text: str) -> str:
 
     s = NUM_RE.sub(number, s)
     s = re.sub(r'\b(\d{1,3}) (\d{3})\b', r'\1\2', s)
+    s = re.sub(r'\b(\d+)\s*ms\b', r'\1 millisecond', s, flags=re.I)
+    s = re.sub(r'\b(\d+)\s*kb\b', r'\1 kilobyte', s, flags=re.I)
     s = re.sub(r'\band\b', ' ', s)
     s = re.sub(r'\s+', ' ', s).strip()
     return s

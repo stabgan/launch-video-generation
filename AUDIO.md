@@ -16,7 +16,7 @@
 | **Gating** | Ignores silence and quiet passages below an absolute and relative threshold, so pauses do not make the program look quieter. |
 | **True peak (dBTP)** | Estimated peak *between* samples, not just the highest sample. Keeps audio from clipping after AAC/MP3 encoding. |
 | **LRA** | Loudness range in LU: the spread between quiet and loud short-term passages. Lower means more consistent. |
-| **Atempo** | Time-stretch without changing pitch. The natural-cut lift is `1.1945`, fitting 69.28 s of raw speech to 58.00 s. |
+| **Atempo** | Time-stretch without changing pitch. The male cut uses `1.1164`, fitting 64.75 s of raw speech to 58.00 s. |
 | **High-pass** | Removes low rumble below a cutoff; here 70 Hz. |
 | **EQ** | Gentle −1.2 dB cut at 220 Hz for muddiness and +1.2 dB at 3.2 kHz for presence. |
 | **Compressor** | Evens out level: −18 dB threshold, 2.5:1 ratio, 8 ms attack, 120 ms release. |
@@ -24,45 +24,48 @@
 | **loudnorm** | FFmpeg's EBU R128 loudness normalizer; per-clip target `I=-14:TP=-1.0:LRA=7`, final mix target `I=-14:TP=-1.0:LRA=7`. |
 | **amix normalize=0** | Sums voice and music without dividing by the number of inputs, then loudness-normalizes the sum. |
 | **WER** | Word Error Rate between the expected spoken text and the ASR transcript; the gate requires ≤ 5%. |
-| **ASR gate** | Whisper Large v3 Turbo transcribes each clip; the gate retries with a new seed when WER > 5% or a critical term is missing. |
+| **ASR gate** | Whisper Large v3 Turbo transcribes each clip; the gate retries when WER > 5% or a critical term is missing. |
 
-## The v2 method, step by step
+## The male-voice method, step by step
 
-1. **Voice generation.** Caramel-2 `caramel-2-female`, `normal` tone, one take per sentence with up to four ASR-driven retries. The 60-second natural script is 127 words across 15 sentences and seven scenes. The script `voiceover-lines.json` is the single source of truth: `spokenText` feeds Caramel, `captions` feed the VTT and the on-screen capture cues.
-2. **Sentence-level trim.** Each sentence is generated independently, trimmed to a −42 dBFS RMS threshold with 20 ms fades, and internal pauses over 0.26 s are shortened to about 0.22 s.
-3. **ASR QA gate.** Whisper Large v3 Turbo transcribes each normalized clip. The canonical text lowercases, strips punctuation, expands `6.1.1`, normalizes numbers (`sixty six thousand one hundred twenty` → `66120`), acronyms (`m c p` → `mcp`, `pie p i` → `pypi`, `g h c r` → `ghcr`), and common ASR spellings (`sandbox-ed` → `sandboxed`, `bunn` → `bun`, `re-rank` → `rerank`). WER must be ≤ 0.05; critical terms `modality`, `dependencies`, `sandboxed`, `retries`, `66120`, `github` must be present when they occur in the expected sentence; leading/trailing `uh`/`um` fillers fail the clip.
-4. **Retry loop.** A failed clip is regenerated with a new seed and the next take up to four attempts. All 15 final clips passed with `WER 0.000`; failed attempts remain in the QA report as evidence.
-5. **Scene assembly.** Sentence clips within a scene are joined with 0.08 s gaps; scenes are joined with 0.45 s breathing pauses; the track has 0.20 s lead and 0.30 s tail. Raw narration is 69.28 s.
-6. **Pacing.** `atempo=1.1945` brings the voice to 58.00 s; the film is 60.00 s including a 2.0 s music tail.
-7. **Tone and dynamics.** `highpass=70`, −1.2 dB at 220 Hz, +1.2 dB at 3.2 kHz, 2.5:1 compression, limiter 0.95, then `loudnorm=I=-14:TP=-1.0:LRA=7`.
-8. **Music and final mix.** The original music bed is synthesized to `filmDuration` and set at `volume=0.12` (about −18 dB), with a 0.8 s fade-in and a 1.5 s fade-out at the end. `amix` uses `normalize=0`; the sum goes through `loudnorm` to −14 LUFS / −1.0 dBTP. Final AAC is 48 kHz stereo at 128 kbps.
+1. **Voice selection.** The reference cut uses Microsoft Edge TTS **`en-US-GuyNeural`** — a deeper US male voice — at **+8% rate** and **−4 Hz pitch**. Caramel-2 remains supported via `--engine caramel`.
+2. **Script and sentence split.** `voiceover-lines.json` is the single source of truth: `spokenText` feeds the TTS, `captions` feed the VTT and on-screen cues. The male cut is **121 words / 31 short sentences / 33 captions**.
+3. **Per-sentence generation.** Each sentence is generated separately, trimmed to a −42 dBFS RMS threshold with 20 ms fades, and normalized to −14 LUFS / −1.0 dBTP. No sentence is glued directly to the next one.
+4. **Real pauses.** The script is assembled with **0.35 s between sentences**, **0.45 s between scenes**, **0.20 s lead** and **0.30 s tail**. The pauses are written into the audio, not implied by punctuation alone.
+5. **ASR QA gate.** Whisper Large v3 Turbo transcribes each normalized clip. The canonical text lowercases, strips punctuation, expands `6.1.1`, normalizes numbers (`sixty six thousand one hundred twenty` → `66120`), units (`17ms` → `17 millisecond`), acronyms (`m c p` → `mcp`, `pie p i` → `pypi`, `g h c r` → `ghcr`) and common spellings (`sandbox-ed` → `sandboxed`, `bunn` → `bun`, `re-rank` → `rerank`). WER must be ≤ 0.05; critical terms `modality`, `dependencies`, `sandboxed`, `retries`, `66120`, `github` must be present when they occur in the expected sentence.
+6. **Retry loop.** A failed clip is regenerated with a new take up to four attempts. The final male cut passes all **31 clips at WER 0.000**.
+7. **Pacing.** Raw narration is 64.75 s; `atempo=1.1164` brings it to **58.00 s**; the film is **60.00 s** including a 2.0 s music tail.
+8. **Tone and dynamics.** `highpass=70`, −1.2 dB at 220 Hz, +1.2 dB at 3.2 kHz, 2.5:1 compression, limiter 0.95, then `loudnorm=I=-14:TP=-1.0:LRA=7`.
+9. **Music and final mix.** The original music bed is synthesized to `filmDuration` and set at `volume=0.12` (about −18 dB), with a 0.8 s fade-in and a 1.5 s fade-out at the end. `amix` uses `normalize=0`; the sum goes through `loudnorm` to −14 LUFS / −1.0 dBTP. Final AAC is 48 kHz stereo at 128 kbps.
 
 ## Measured result
 
-The natural cut is **60.0 s**, **4.2 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
+The male-voice master is **60.0 s**, **4.3 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
 
 | Measure | Voice master | Final mix |
 | :--- | ---: | ---: |
-| Integrated loudness | −14.78 LUFS | **−14.17 LUFS** |
-| True peak | −0.99 dBTP | **−2.13 dBTP** |
-| Loudness range | 2.10 LU | **2.40 LU** |
+| Integrated loudness | −14.76 LUFS | **−14.15 LUFS** |
+| True peak | −0.99 dBTP | **−2.56 dBTP** |
+| Loudness range | 1.70 LU | **2.10 LU** |
 | Duration | 58.00 s | **60.00 s** |
-| Tempo lift | 1.1945× | — |
-| ASR QA | 15 clips, **WER 0.000**, all critical terms present | — |
+| Tempo lift | 1.1164× | — |
+| ASR QA | 31 clips, **WER 0.000**, all critical terms present | — |
 
 ## Why these targets
 
 - **−14 LUFS** suits social/streaming video. −16 LUFS is a quieter voice-first target; −23 LUFS (EBU R128) and −24 LKFS (ATSC A/85) are broadcast targets.
 - **−1.0 dBTP** leaves headroom for lossy encoding. Raising true peak to 0 dB is a common cause of inter-sample clipping after AAC.
 - **LRA about 2 LU** suits narration. A higher LRA means wider swings; a lower LRA can sound flat or over-compressed.
-- **1.19× atempo** is a light lift from Caramel’s natural pace; the 60-second cut uses breathing pauses and a 127-word script so it stays conversational.
+- **1.12× atempo** is a light lift from the US male voice; the 0.35 s sentence pauses and 0.45 s scene pauses keep the 60-second cut conversational.
+- **Edge Guy at +8% / −4 Hz** gives the film a lower, more authoritative register and avoids the accent/modulation issues of the earlier female read.
 
 ## Single-pass vs two-pass
 
 `loudnorm` is running in **single-pass dynamic** mode, which is fine for a short web film. For a broadcast master, run a measurement pass first (`print_format=json`), then apply the measured values with `measured_I`, `measured_TP`, `measured_LRA`, `measured_thresh` and `linear=true`. That makes the gain change linear and the result repeatable to the target.
 
-## v2 QA notes
+## QA notes
 
-- The first v2 runs failed for real TTS reasons: “sandboxed” was heard as “sandbox tools”, “rerank” as “re-rank”, “nineteen” as “918”, and “GHCR” as “GHGR”/“DHCR”. Those were fixed with phonetic spellings (`sandbox-ed`, `G H C R registry`), a comma after “Open Router”, and ASR normalization.
-- The final natural-cut QA run shows `15` clips, all `pass: true`, all `WER 0.000`, and `qaPassed: true` in `audio/voice-timing.json`.
-- A full-mix Whisper Large pass on the delivered MP4 reports WER 6.14% with **no missing critical terms** and no fillers; the per-clip gate is stricter and passes at 0.000. The remaining full-mix diffs are acronym spellings (`bunx` → “button x”, `GHCR` → “ghtr”) and “Usually” elision, not content errors.
+- Edge TTS is deterministic; a failed line is not fixed by re-rolling the same voice. The gate therefore normalizes units (`17ms` → `17 millisecond`) and common acronym spellings rather than hiding a pronunciation error.
+- The 31 final clips all return `pass: true` and `WER 0.000` in `audio/qa-report.json`.
+- The 0.35 s sentence gap and 0.45 s scene gap are deliberate. Shortening them is what made the earlier 44.5 s cut sound rushed.
+- A full-mix Whisper Large pass on the delivered MP4 reports **WER 1.85%**, **no missing critical terms** and no fillers; the per-clip gate is 0.000.

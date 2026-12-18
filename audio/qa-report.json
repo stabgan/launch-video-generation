@@ -10,7 +10,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Your agent needs chat, vision, audio, and video.",
+      "text": "Your agent needs chat, vision, audio, video.",
       "pass": true
     },
     {
@@ -22,7 +22,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Usually that's five servers and five API keys.",
+      "text": "5 servers",
       "pass": true
     },
     {
@@ -34,7 +34,19 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Now one.",
+      "text": "5 API Keys.",
+      "pass": true
+    },
+    {
+      "scene": "hook",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 765,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Now, 1.",
       "pass": true
     },
     {
@@ -46,7 +58,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Meet Open Router! MCP Multimodal 19 Sandboxed Tools, 700 plus models.",
+      "text": "Open Router, MCP Multimodal, 19 Sandbox Ed Tools.",
       "pass": true
     },
     {
@@ -58,7 +70,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "chat, vision, audio, video, speech embeddings, re-ranked decisions.",
+      "text": "700 Plus Models",
       "pass": true
     },
     {
@@ -70,7 +82,31 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "One command, one config.",
+      "text": "Chat, vision, audio, video, speech, embeddings, re-rank, decisions.",
+      "pass": true
+    },
+    {
+      "scene": "capabilities",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 862,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One command.",
+      "pass": true
+    },
+    {
+      "scene": "capabilities",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 879,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One config.",
       "pass": true
     },
     {
@@ -82,7 +118,43 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Inside your agent, inspect screenshots, generate images and video, run durable async jobs, and track exact generation costs.",
+      "text": "Inside your agent, inspect screenshots.",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 925,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Generate images and video.",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 942,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Run durable async jobs",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 959,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Track generation costs",
       "pass": true
     },
     {
@@ -94,7 +166,55 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Built-on BUN, zero runtime dependencies, 56 kilobyte entry point, 17 millisecond startup, 159 tests.",
+      "text": "Built on Bun",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1022,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Zero runtime dependencies.",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1039,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "56 kilobyte entry point.",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 1056,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "17ms Startup",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1073,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "159 tests",
       "pass": true
     },
     {
@@ -106,7 +226,55 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "secure by design sandboxed files SSRF guarded media strict spend budgets, safe, idempotent retries.",
+      "text": "Secure by design.",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1119,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Sandbox Ed Files",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1136,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "SSRF Guarded Media",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 1153,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Strict spend budgets.",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1170,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "safe idempotent retries",
       "pass": true
     },
     {
@@ -118,7 +286,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Over 66,120 downloads across Docker and NPM and PyPI.",
+      "text": "66,120 Downloads",
       "pass": true
     },
     {
@@ -126,6 +294,18 @@
       "sentence": 2,
       "attempt": 1,
       "seed": 1216,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Across Docker, NPM, and PyPI.",
+      "pass": true
+    },
+    {
+      "scene": "traction",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1233,
       "wer": 0.0,
       "missing": [],
       "leading_filler": false,
@@ -166,7 +346,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "One MCP server.",
+      "text": "1 MCP Server",
       "pass": true
     },
     {
@@ -178,7 +358,19 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Run it with bunx and star the repo on GitHub.",
+      "text": "Run it with BunX.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1364,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Star the repo on GitHub.",
       "pass": true
     }
   ]

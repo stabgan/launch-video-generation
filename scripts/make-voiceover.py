@@ -15,13 +15,17 @@ DEMO = Path(__file__).resolve().parent.parent
 FPS = 30
 SR = 48000
 SCENE_GAP = 0.45
-SENTENCE_GAP = 0.08
+SENTENCE_GAP = 0.35
 LEAD = 0.20
 TAIL = 0.30
 
 
 def parse_args():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--engine', choices=('edge', 'caramel'), default='edge')
+    parser.add_argument('--voice', default='en-US-GuyNeural')
+    parser.add_argument('--rate', default='+8%')
+    parser.add_argument('--pitch', default='-4Hz')
     parser.add_argument('--best-of', type=int, default=1, choices=(1, 2, 3, 4))
     parser.add_argument('--steps', type=int, default=16)
     parser.add_argument('--tone', default='normal')
@@ -145,9 +149,11 @@ def write_vtt(cues, path: Path):
 
 def main():
     args = parse_args()
-    repo = Path(os.environ.get('CARAMEL_REPO', '/tmp/caramel-2'))
-    sys.path.insert(0, str(repo))
-    from caramel import CaramelEngine
+    engine = None
+    if args.engine == 'caramel':
+        repo = Path(os.environ.get('CARAMEL_REPO', '/tmp/caramel-2'))
+        sys.path.insert(0, str(repo))
+        from caramel import CaramelEngine
 
     scenes = json.loads((DEMO / 'voiceover-lines.json').read_text(encoding='utf-8'))
     audio_dir = DEMO / 'audio'
@@ -157,7 +163,6 @@ def main():
     for directory in (raw_dir, clip_dir, scene_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
-    engine = None
     qa_rows = []
     final_passes = []
     scene_data = []
@@ -176,27 +181,48 @@ def main():
             for attempt in range(args.qa_retries):
                 seed = args.seed + scene_index * 97 + sentence_index * 17 + attempt * 1009
                 if args.force or attempt > 0 or not clip.exists():
-                    if engine is None:
-                        engine = CaramelEngine()
-                    raw = raw_dir / f'{scene_id}-{sentence_index:02d}-a{attempt}.wav'
-                    _, duration, elapsed = engine.generate(
-                        sentence,
-                        voice='caramel-2-female',
-                        seed=seed,
-                        steps=args.steps,
-                        style=args.tone,
-                        best_of=args.best_of,
-                        output=raw,
-                    )
-                    samples, sr = sf.read(raw, dtype='float32')
-                    if sr != SR:
-                        raise SystemExit(f'{raw} is {sr} Hz, expected {SR}')
-                    if samples.ndim > 1:
-                        samples = samples.mean(axis=1)
                     trimmed = raw_dir / f'{scene_id}-{sentence_index:02d}-trim.wav'
-                    sf.write(trimmed, trim_and_smooth(samples, sr), sr, subtype='PCM_24')
-                    normalize_clip(trimmed, clip)
-                    print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: {duration:.2f}s in {elapsed:.2f}s', flush=True)
+                    if args.engine == 'edge':
+                        raw_mp3 = raw_dir / f'{scene_id}-{sentence_index:02d}-a{attempt}.mp3'
+                        raw_wav = raw_mp3.with_suffix('.wav')
+                        edge_cmd = os.environ.get('EDGE_TTS_CMD', 'uvx edge-tts').split()
+                        subprocess.run([
+                            *edge_cmd, '--voice', args.voice, f'--rate={args.rate}', f'--pitch={args.pitch}',
+                            '--no-progress', '-t', sentence, '--write-media', str(raw_mp3),
+                        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        subprocess.run([
+                            'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error',
+                            '-i', str(raw_mp3), '-ar', str(SR), '-ac', '1', str(raw_wav),
+                        ], check=True)
+                        samples, sr = sf.read(raw_wav, dtype='float32')
+                        if sr != SR:
+                            raise SystemExit(f'{raw_wav} is {sr} Hz, expected {SR}')
+                        if samples.ndim > 1:
+                            samples = samples.mean(axis=1)
+                        sf.write(trimmed, trim_and_smooth(samples, sr), sr, subtype='PCM_24')
+                        normalize_clip(trimmed, clip)
+                        print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: Edge {args.voice} {args.rate}', flush=True)
+                    else:
+                        if engine is None:
+                            engine = CaramelEngine()
+                        raw = raw_dir / f'{scene_id}-{sentence_index:02d}-a{attempt}.wav'
+                        _, duration, elapsed = engine.generate(
+                            sentence,
+                            voice='caramel-2-female',
+                            seed=seed,
+                            steps=args.steps,
+                            style=args.tone,
+                            best_of=args.best_of,
+                            output=raw,
+                        )
+                        samples, sr = sf.read(raw, dtype='float32')
+                        if sr != SR:
+                            raise SystemExit(f'{raw} is {sr} Hz, expected {SR}')
+                        if samples.ndim > 1:
+                            samples = samples.mean(axis=1)
+                        sf.write(trimmed, trim_and_smooth(samples, sr), sr, subtype='PCM_24')
+                        normalize_clip(trimmed, clip)
+                        print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: {duration:.2f}s in {elapsed:.2f}s', flush=True)
                 qa = run_asr(args, clip, sentence)
                 qa_rows.append({
                     'scene': scene_id,
@@ -320,8 +346,11 @@ def main():
 
     payload = {
         'version': 2,
-        'voice': 'caramel-2-female',
-        'tone': args.tone,
+        'engine': args.engine,
+        'voice': args.voice if args.engine == 'edge' else 'caramel-2-female',
+        'rate': args.rate if args.engine == 'edge' else None,
+        'pitch': args.pitch if args.engine == 'edge' else None,
+        'tone': args.tone if args.engine == 'caramel' else None,
         'fps': FPS,
         'atempo': round(atempo, 4),
         'duration': round(voice_duration, 3),

@@ -60,6 +60,10 @@ The chart uses cumulative snapshots from 2026-05-04 to 2026-12-17. npm and Docke
 
 The speed scene compares the v1 baseline of **47 ms** (Node.js / v5) with the current **~17 ms** (Bun / v6.1), which is about **2.8×** faster. The same verified product facts are **0 runtime dependencies**, a **56 KB** entry point, **~17 ms** startup, and **159 tests**. The scene labels both sides explicitly because the earlier pale bar was not readable after H.264 compression.
 
-## Natural 60-second cut
+## Male 60-second cut
 
-The 44.5 s v2 edit kept the right structure but pushed Caramel-2 to 1.64×, which sounded too fast. The natural cut keeps the seven-scene storyboard and every v2 visual fix, shortens the script to **127 words / 15 sentences**, and gives it a **58.0 s voice** with a **2.0 s music tail**: a **60.0 s film** at **1.1945×** tempo. The script is written to breathe: strong problem hook, product promise, authentic tool trace, speed proof, four security guarantees, traction, and one star CTA.
+The 44.5 s v2 edit pushed Caramel-2 to 1.64× and sounded rushed. The 60 s Caramel female cut slowed it down, but the accent, modulation and sentence pauses were still wrong. The final cut switches to Microsoft Edge TTS **`en-US-GuyNeural`** — a deeper US male — at **+8% rate / −4 Hz pitch**, and rewrites the script into **121 words / 31 short sentences / 33 captions**.
+
+Real pauses now carry the pace: **0.35 s between sentences**, **0.45 s between scenes**, 0.20 s lead and 0.30 s tail. Raw narration is 64.75 s; `atempo=1.1164` brings it to **58.0 s voice**, and a 2.0 s music tail makes a **60.0 s film**. All 31 clips pass ASR QA at **WER 0.000**. The final mix measures **−14.15 LUFS / −2.56 dBTP / 2.10 LU**.
+
+See `docs/PUBLIC_SPEAKING.md` for the delivery principles: tension first, one idea per sentence, rule of three, pause before the number, downward inflection, one thing on screen, one ask.

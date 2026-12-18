@@ -7,3 +7,5 @@ audio/voice-precut.wav
 audio/voice.wav
 .DS_Store
 *.log
+__pycache__/
+*.pyc

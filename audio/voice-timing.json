@@ -1,14 +1,17 @@
 {
   "version": 2,
-  "voice": "caramel-2-female",
-  "tone": "normal",
+  "engine": "edge",
+  "voice": "en-US-GuyNeural",
+  "rate": "+8%",
+  "pitch": "-4Hz",
+  "tone": null,
   "fps": 30,
-  "atempo": 1.1945,
+  "atempo": 1.1164,
   "duration": 58.0,
   "filmDuration": 60.0,
   "totalFrames": 1800,
   "qaPassed": true,
-  "qaClipCount": 15,
+  "qaClipCount": 31,
   "qa": [
     {
       "scene": "hook",
@@ -19,7 +22,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Your agent needs chat, vision, audio, and video.",
+      "text": "Your agent needs chat, vision, audio, video.",
       "pass": true
     },
     {
@@ -31,7 +34,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Usually that's five servers and five API keys.",
+      "text": "5 servers",
       "pass": true
     },
     {
@@ -43,7 +46,19 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Now one.",
+      "text": "5 API Keys.",
+      "pass": true
+    },
+    {
+      "scene": "hook",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 765,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Now, 1.",
       "pass": true
     },
     {
@@ -55,7 +70,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Meet Open Router! MCP Multimodal 19 Sandboxed Tools, 700 plus models.",
+      "text": "Open Router, MCP Multimodal, 19 Sandbox Ed Tools.",
       "pass": true
     },
     {
@@ -67,7 +82,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "chat, vision, audio, video, speech embeddings, re-ranked decisions.",
+      "text": "700 Plus Models",
       "pass": true
     },
     {
@@ -79,7 +94,31 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "One command, one config.",
+      "text": "Chat, vision, audio, video, speech, embeddings, re-rank, decisions.",
+      "pass": true
+    },
+    {
+      "scene": "capabilities",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 862,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One command.",
+      "pass": true
+    },
+    {
+      "scene": "capabilities",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 879,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One config.",
       "pass": true
     },
     {
@@ -91,7 +130,43 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Inside your agent, inspect screenshots, generate images and video, run durable async jobs, and track exact generation costs.",
+      "text": "Inside your agent, inspect screenshots.",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 925,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Generate images and video.",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 942,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Run durable async jobs",
+      "pass": true
+    },
+    {
+      "scene": "workflow",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 959,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Track generation costs",
       "pass": true
     },
     {
@@ -103,7 +178,55 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Built-on BUN, zero runtime dependencies, 56 kilobyte entry point, 17 millisecond startup, 159 tests.",
+      "text": "Built on Bun",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1022,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Zero runtime dependencies.",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1039,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "56 kilobyte entry point.",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 1056,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "17ms Startup",
+      "pass": true
+    },
+    {
+      "scene": "performance",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1073,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "159 tests",
       "pass": true
     },
     {
@@ -115,7 +238,55 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "secure by design sandboxed files SSRF guarded media strict spend budgets, safe, idempotent retries.",
+      "text": "Secure by design.",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1119,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Sandbox Ed Files",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1136,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "SSRF Guarded Media",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 1153,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Strict spend budgets.",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1170,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "safe idempotent retries",
       "pass": true
     },
     {
@@ -127,7 +298,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Over 66,120 downloads across Docker and NPM and PyPI.",
+      "text": "66,120 Downloads",
       "pass": true
     },
     {
@@ -135,6 +306,18 @@
       "sentence": 2,
       "attempt": 1,
       "seed": 1216,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Across Docker, NPM, and PyPI.",
+      "pass": true
+    },
+    {
+      "scene": "traction",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1233,
       "wer": 0.0,
       "missing": [],
       "leading_filler": false,
@@ -175,7 +358,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "One MCP server.",
+      "text": "1 MCP Server",
       "pass": true
     },
     {
@@ -187,238 +370,327 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Run it with bunx and star the repo on GitHub.",
+      "text": "Run it with BunX.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 5,
+      "attempt": 1,
+      "seed": 1364,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Star the repo on GitHub.",
       "pass": true
     }
   ],
   "scenes": [
     {
       "id": "hook",
-      "start": 0.167,
-      "end": 6.153,
+      "start": 0.179,
+      "end": 6.297,
       "startFrame": 5,
-      "endFrame": 185,
+      "endFrame": 189,
       "filmStartFrame": 0,
-      "filmEndFrame": 193,
+      "filmEndFrame": 198,
       "phrases": [
         {
-          "text": "Your agent needs chat, vision, audio, and video.",
-          "start": 0.167,
-          "end": 2.828,
+          "text": "Your agent needs chat, vision, audio, video.",
+          "start": 0.179,
+          "end": 3.238,
           "startFrame": 5,
-          "endFrame": 85
+          "endFrame": 97
         },
         {
-          "text": "Usually that's 5 servers and 5 API keys.",
-          "start": 2.828,
-          "end": 5.488,
-          "startFrame": 85,
-          "endFrame": 165
+          "text": "Five servers.",
+          "start": 3.238,
+          "end": 4.112,
+          "startFrame": 97,
+          "endFrame": 123
+        },
+        {
+          "text": "Five API keys.",
+          "start": 4.112,
+          "end": 5.423,
+          "startFrame": 123,
+          "endFrame": 163
         },
         {
           "text": "Now, one.",
-          "start": 5.488,
-          "end": 6.153,
-          "startFrame": 165,
-          "endFrame": 185
+          "start": 5.423,
+          "end": 6.297,
+          "startFrame": 163,
+          "endFrame": 189
         }
       ]
     },
     {
       "id": "capabilities",
-      "start": 6.53,
-      "end": 16.71,
-      "startFrame": 196,
-      "endFrame": 501,
-      "filmStartFrame": 193,
-      "filmEndFrame": 510,
+      "start": 6.7,
+      "end": 18.103,
+      "startFrame": 201,
+      "endFrame": 543,
+      "filmStartFrame": 198,
+      "filmEndFrame": 552,
       "phrases": [
         {
-          "text": "Meet OpenRouter MCP Multimodal:",
-          "start": 6.53,
-          "end": 8.381,
-          "startFrame": 196,
-          "endFrame": 251
+          "text": "OpenRouter MCP Multimodal:",
+          "start": 6.7,
+          "end": 8.411,
+          "startFrame": 201,
+          "endFrame": 252
         },
         {
-          "text": "19 sandboxed tools across 700+ models.",
-          "start": 8.381,
-          "end": 11.157,
-          "startFrame": 251,
-          "endFrame": 335
+          "text": "19 sandboxed tools.",
+          "start": 8.411,
+          "end": 10.121,
+          "startFrame": 252,
+          "endFrame": 304
+        },
+        {
+          "text": "700+ models.",
+          "start": 10.121,
+          "end": 11.261,
+          "startFrame": 304,
+          "endFrame": 338
         },
         {
           "text": "Chat, vision, audio, video, speech,",
-          "start": 11.157,
-          "end": 13.471,
-          "startFrame": 335,
-          "endFrame": 404
+          "start": 11.261,
+          "end": 14.112,
+          "startFrame": 338,
+          "endFrame": 423
         },
         {
           "text": "embeddings, rerank, decisions.",
-          "start": 13.471,
-          "end": 14.859,
-          "startFrame": 404,
-          "endFrame": 446
+          "start": 14.112,
+          "end": 15.823,
+          "startFrame": 423,
+          "endFrame": 475
         },
         {
-          "text": "One command, one config.",
-          "start": 14.859,
-          "end": 16.71,
-          "startFrame": 446,
-          "endFrame": 501
+          "text": "One command.",
+          "start": 15.823,
+          "end": 16.963,
+          "startFrame": 475,
+          "endFrame": 509
+        },
+        {
+          "text": "One config.",
+          "start": 16.963,
+          "end": 18.103,
+          "startFrame": 509,
+          "endFrame": 543
         }
       ]
     },
     {
       "id": "workflow",
-      "start": 17.087,
-      "end": 24.278,
-      "startFrame": 513,
-      "endFrame": 728,
-      "filmStartFrame": 510,
-      "filmEndFrame": 737,
+      "start": 18.506,
+      "end": 25.466,
+      "startFrame": 555,
+      "endFrame": 764,
+      "filmStartFrame": 552,
+      "filmEndFrame": 773,
       "phrases": [
         {
-          "text": "Inside your agent: inspect screenshots,",
-          "start": 17.087,
-          "end": 19.085,
-          "startFrame": 513,
-          "endFrame": 573
-        },
-        {
-          "text": "generate images and video,",
-          "start": 19.085,
-          "end": 20.683,
-          "startFrame": 573,
+          "text": "Inside your agent: inspect screenshots.",
+          "start": 18.506,
+          "end": 20.681,
+          "startFrame": 555,
           "endFrame": 620
         },
         {
-          "text": "run durable async jobs,",
-          "start": 20.683,
-          "end": 22.281,
+          "text": "Generate images and video.",
+          "start": 20.681,
+          "end": 22.421,
           "startFrame": 620,
-          "endFrame": 668
+          "endFrame": 673
         },
         {
-          "text": "and track exact generation costs.",
-          "start": 22.281,
-          "end": 24.278,
-          "startFrame": 668,
-          "endFrame": 728
+          "text": "Run durable async jobs.",
+          "start": 22.421,
+          "end": 24.161,
+          "startFrame": 673,
+          "endFrame": 725
+        },
+        {
+          "text": "Track generation costs.",
+          "start": 24.161,
+          "end": 25.466,
+          "startFrame": 725,
+          "endFrame": 764
         }
       ]
     },
     {
       "id": "performance",
-      "start": 24.655,
-      "end": 32.65,
-      "startFrame": 740,
-      "endFrame": 980,
-      "filmStartFrame": 737,
-      "filmEndFrame": 988,
+      "start": 25.869,
+      "end": 33.976,
+      "startFrame": 776,
+      "endFrame": 1019,
+      "filmStartFrame": 773,
+      "filmEndFrame": 1028,
       "phrases": [
         {
-          "text": "Built on Bun with 0 runtime dependencies,",
-          "start": 24.655,
-          "end": 27.947,
-          "startFrame": 740,
-          "endFrame": 838
+          "text": "Built on Bun.",
+          "start": 25.869,
+          "end": 27.491,
+          "startFrame": 776,
+          "endFrame": 825
         },
         {
-          "text": "56 KB entry point, ~17 ms startup,",
-          "start": 27.947,
-          "end": 31.239,
-          "startFrame": 838,
-          "endFrame": 937
+          "text": "Zero runtime dependencies.",
+          "start": 27.491,
+          "end": 29.112,
+          "startFrame": 825,
+          "endFrame": 873
         },
         {
-          "text": "and 159 tests.",
-          "start": 31.239,
-          "end": 32.65,
-          "startFrame": 937,
-          "endFrame": 980
+          "text": "56 KB entry point.",
+          "start": 29.112,
+          "end": 31.274,
+          "startFrame": 873,
+          "endFrame": 938
+        },
+        {
+          "text": "17 ms startup.",
+          "start": 31.274,
+          "end": 32.895,
+          "startFrame": 938,
+          "endFrame": 987
+        },
+        {
+          "text": "159 tests.",
+          "start": 32.895,
+          "end": 33.976,
+          "startFrame": 987,
+          "endFrame": 1019
         }
       ]
     },
     {
       "id": "security",
-      "start": 33.027,
-      "end": 41.173,
-      "startFrame": 991,
-      "endFrame": 1235,
-      "filmStartFrame": 988,
-      "filmEndFrame": 1243,
+      "start": 34.379,
+      "end": 42.091,
+      "startFrame": 1031,
+      "endFrame": 1263,
+      "filmStartFrame": 1028,
+      "filmEndFrame": 1272,
       "phrases": [
         {
-          "text": "Secure by design: sandboxed files,",
-          "start": 33.027,
-          "end": 36.16,
-          "startFrame": 991,
+          "text": "Secure by design.",
+          "start": 34.379,
+          "end": 36.159,
+          "startFrame": 1031,
           "endFrame": 1085
         },
         {
-          "text": "SSRF-guarded media, strict spend budgets,",
-          "start": 36.16,
-          "end": 39.293,
+          "text": "Sandboxed files.",
+          "start": 36.159,
+          "end": 37.345,
           "startFrame": 1085,
-          "endFrame": 1179
+          "endFrame": 1120
         },
         {
-          "text": "safe, idempotent retries.",
-          "start": 39.293,
-          "end": 41.173,
-          "startFrame": 1179,
-          "endFrame": 1235
+          "text": "SSRF-guarded media.",
+          "start": 37.345,
+          "end": 38.532,
+          "startFrame": 1120,
+          "endFrame": 1156
+        },
+        {
+          "text": "Strict spend budgets.",
+          "start": 38.532,
+          "end": 40.312,
+          "startFrame": 1156,
+          "endFrame": 1209
+        },
+        {
+          "text": "Safe, idempotent retries.",
+          "start": 40.312,
+          "end": 42.091,
+          "startFrame": 1209,
+          "endFrame": 1263
         }
       ]
     },
     {
       "id": "traction",
-      "start": 41.549,
-      "end": 51.57,
-      "startFrame": 1246,
-      "endFrame": 1547,
-      "filmStartFrame": 1243,
-      "filmEndFrame": 1555,
+      "start": 42.495,
+      "end": 50.87,
+      "startFrame": 1275,
+      "endFrame": 1526,
+      "filmStartFrame": 1272,
+      "filmEndFrame": 1535,
       "phrases": [
         {
-          "text": "66,120+ downloads across Docker, npm, and PyPI.",
-          "start": 41.549,
-          "end": 45.934,
-          "startFrame": 1246,
-          "endFrame": 1378
+          "text": "66,120+ downloads.",
+          "start": 42.495,
+          "end": 43.541,
+          "startFrame": 1275,
+          "endFrame": 1306
+        },
+        {
+          "text": "Across Docker, npm, and PyPI.",
+          "start": 43.541,
+          "end": 46.159,
+          "startFrame": 1306,
+          "endFrame": 1385
         },
         {
           "text": "Version 6.1.1 is live \u2014 including the GHCR registry.",
-          "start": 45.934,
-          "end": 51.57,
-          "startFrame": 1378,
-          "endFrame": 1547
+          "start": 46.159,
+          "end": 50.87,
+          "startFrame": 1385,
+          "endFrame": 1526
         }
       ]
     },
     {
       "id": "outro",
-      "start": 51.947,
-      "end": 57.749,
-      "startFrame": 1558,
+      "start": 51.273,
+      "end": 57.731,
+      "startFrame": 1538,
       "endFrame": 1732,
-      "filmStartFrame": 1555,
+      "filmStartFrame": 1535,
       "filmEndFrame": 1800,
       "phrases": [
         {
-          "text": "Every model. Every modality. One MCP server.",
-          "start": 51.947,
-          "end": 54.336,
-          "startFrame": 1558,
-          "endFrame": 1630
+          "text": "Every model.",
+          "start": 51.273,
+          "end": 52.08,
+          "startFrame": 1538,
+          "endFrame": 1562
         },
         {
-          "text": "Run it with bunx, and star the repo on GitHub.",
-          "start": 54.336,
-          "end": 57.749,
-          "startFrame": 1630,
+          "text": "Every modality.",
+          "start": 52.08,
+          "end": 52.887,
+          "startFrame": 1562,
+          "endFrame": 1587
+        },
+        {
+          "text": "One MCP server.",
+          "start": 52.887,
+          "end": 54.098,
+          "startFrame": 1587,
+          "endFrame": 1623
+        },
+        {
+          "text": "Run it with bunx.",
+          "start": 54.098,
+          "end": 55.713,
+          "startFrame": 1623,
+          "endFrame": 1671
+        },
+        {
+          "text": "Star the repo on GitHub.",
+          "start": 55.713,
+          "end": 57.731,
+          "startFrame": 1671,
           "endFrame": 1732
         }
       ]

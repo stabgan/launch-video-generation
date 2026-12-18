@@ -1,11 +1,11 @@
 {
-  "name": "openrouter-mcp-multimodal-video",
+  "name": "launch-video-generation",
   "private": true,
   "type": "module",
-  "description": "Pastel launch-film pipeline for OpenRouter MCP Multimodal, built with Remotion",
+  "description": "Reusable launch-video generation toolkit: Remotion, TTS + ASR QA, original music, captions and compression",
   "scripts": {
     "render": "./render.sh",
-    "voice": "\"${CARAMEL_PYTHON:-/tmp/caramel-2/.venv/bin/python}\" scripts/make-voiceover.py --best-of 1 --force",
+    "voice": "uv run --with numpy --with soundfile scripts/make-voiceover.py --engine edge --voice en-US-GuyNeural --rate +8% --pitch=-4Hz --force",
     "music": "python3 scripts/make-music.py out/music.wav",
     "poster": "remotion still src/Root.tsx ProductDemo poster.png --frame=1450 --bundle-cache=false",
     "typecheck": "tsc --noEmit",

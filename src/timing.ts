@@ -4,36 +4,36 @@ export const SCENES: Array<{ id: string; startFrame: number; endFrame: number }>
   {
     "id": "hook",
     "startFrame": 0,
-    "endFrame": 193
+    "endFrame": 198
   },
   {
     "id": "capabilities",
-    "startFrame": 193,
-    "endFrame": 510
+    "startFrame": 198,
+    "endFrame": 552
   },
   {
     "id": "workflow",
-    "startFrame": 510,
-    "endFrame": 737
+    "startFrame": 552,
+    "endFrame": 773
   },
   {
     "id": "performance",
-    "startFrame": 737,
-    "endFrame": 988
+    "startFrame": 773,
+    "endFrame": 1028
   },
   {
     "id": "security",
-    "startFrame": 988,
-    "endFrame": 1243
+    "startFrame": 1028,
+    "endFrame": 1272
   },
   {
     "id": "traction",
-    "startFrame": 1243,
-    "endFrame": 1555
+    "startFrame": 1272,
+    "endFrame": 1535
   },
   {
     "id": "outro",
-    "startFrame": 1555,
+    "startFrame": 1535,
     "endFrame": 1800
   }
 ];

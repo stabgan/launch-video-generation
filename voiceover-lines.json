@@ -1,66 +1,77 @@
 [
   {
     "id": "hook",
-    "spokenText": "Your agent needs chat, vision, audio, and video. Usually that's five servers and five A P I keys. Now, one.",
+    "spokenText": "Your agent needs chat, vision, audio, video. Five servers. Five API keys. Now, one.",
     "captions": [
-      "Your agent needs chat, vision, audio, and video.",
-      "Usually that's 5 servers and 5 API keys.",
+      "Your agent needs chat, vision, audio, video.",
+      "Five servers.",
+      "Five API keys.",
       "Now, one."
     ]
   },
   {
     "id": "capabilities",
-    "spokenText": "Meet Open Router, M C P multi modal: nineteen sandbox-ed tools, seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command, one config.",
+    "spokenText": "Open Router, M C P multi modal: nineteen sandbox-ed tools. Seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command. One config.",
     "captions": [
-      "Meet OpenRouter MCP Multimodal:",
-      "19 sandboxed tools across 700+ models.",
+      "OpenRouter MCP Multimodal:",
+      "19 sandboxed tools.",
+      "700+ models.",
       "Chat, vision, audio, video, speech,",
       "embeddings, rerank, decisions.",
-      "One command, one config."
+      "One command.",
+      "One config."
     ]
   },
   {
     "id": "workflow",
-    "spokenText": "Inside your agent: inspect screenshots, generate images and video, run durable A sync jobs, and track exact generation costs.",
+    "spokenText": "Inside your agent: inspect screenshots. Generate images and video. Run durable A sync jobs. Track generation costs.",
     "captions": [
-      "Inside your agent: inspect screenshots,",
-      "generate images and video,",
-      "run durable async jobs,",
-      "and track exact generation costs."
+      "Inside your agent: inspect screenshots.",
+      "Generate images and video.",
+      "Run durable async jobs.",
+      "Track generation costs."
     ]
   },
   {
     "id": "performance",
-    "spokenText": "Built on Bun: zero runtime dependencies, fifty-six kilobyte entry point, seventeen millisecond startup, one hundred fifty-nine tests.",
+    "spokenText": "Built on Bun. Zero runtime dependencies. Fifty-six kilobyte entry point. Seventeen millisecond startup. One hundred fifty-nine tests.",
     "captions": [
-      "Built on Bun with 0 runtime dependencies,",
-      "56 KB entry point, ~17 ms startup,",
-      "and 159 tests."
+      "Built on Bun.",
+      "Zero runtime dependencies.",
+      "56 KB entry point.",
+      "17 ms startup.",
+      "159 tests."
     ]
   },
   {
     "id": "security",
-    "spokenText": "Secure by design: sandbox-ed files, S S R F guarded media, strict spend budgets, safe, idempotent retries.",
+    "spokenText": "Secure by design. Sandbox-ed files. S S R F guarded media. Strict spend budgets. Safe, idempotent retries.",
     "captions": [
-      "Secure by design: sandboxed files,",
-      "SSRF-guarded media, strict spend budgets,",
-      "safe, idempotent retries."
+      "Secure by design.",
+      "Sandboxed files.",
+      "SSRF-guarded media.",
+      "Strict spend budgets.",
+      "Safe, idempotent retries."
     ]
   },
   {
     "id": "traction",
-    "spokenText": "Over sixty-six thousand one hundred twenty downloads across Docker, N P M, and Pie P I. Version six point one point one is live, including G H C R registry.",
+    "spokenText": "Sixty-six thousand one hundred twenty downloads. Across Docker, N P M, and PyPI. Version six point one point one is live, including G H C R registry.",
     "captions": [
-      "66,120+ downloads across Docker, npm, and PyPI.",
+      "66,120+ downloads.",
+      "Across Docker, npm, and PyPI.",
       "Version 6.1.1 is live — including the GHCR registry."
     ]
   },
   {
     "id": "outro",
-    "spokenText": "Every model. Every modality. One M C P server. Run it with bun-x, and star the repo on GitHub.",
+    "spokenText": "Every model. Every modality. One M C P server. Run it with bun-x. Star the repo on GitHub.",
     "captions": [
-      "Every model. Every modality. One MCP server.",
-      "Run it with bunx, and star the repo on GitHub."
+      "Every model.",
+      "Every modality.",
+      "One MCP server.",
+      "Run it with bunx.",
+      "Star the repo on GitHub."
     ]
   }
 ]
