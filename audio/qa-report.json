@@ -11,6 +11,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Your agent needs chat, vision, audio, video.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -23,6 +24,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "5 servers",
+      "skipped": false,
       "pass": true
     },
     {
@@ -35,6 +37,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "5 API Keys.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -47,6 +50,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Now, 1.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -58,7 +62,8 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Open Router, MCP Multimodal, 19 tools.",
+      "text": "Open Router, MCP Multimodal, 19 Tools",
+      "skipped": false,
       "pass": true
     },
     {
@@ -71,6 +76,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "All sandboxed.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -82,7 +88,8 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "700 plus models.",
+      "text": "700 Plus Models",
+      "skipped": false,
       "pass": true
     },
     {
@@ -95,6 +102,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Chat, vision, audio, video, speech, embeddings, re-rank, decisions.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -107,6 +115,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "One command.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -119,6 +128,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "One config.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -131,6 +141,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Inside your agent, inspect screenshots.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -143,6 +154,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Generate images and video.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -154,7 +166,8 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Run durable async jobs",
+      "text": "Run Durable Async Jobs",
+      "skipped": false,
       "pass": true
     },
     {
@@ -167,6 +180,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Track generation costs",
+      "skipped": false,
       "pass": true
     },
     {
@@ -179,6 +193,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Built on Bun",
+      "skipped": false,
       "pass": true
     },
     {
@@ -191,6 +206,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Zero runtime dependencies.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -203,6 +219,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "56 kilobyte entry point.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -215,6 +232,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "17ms Startup",
+      "skipped": false,
       "pass": true
     },
     {
@@ -227,6 +245,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "159 tests",
+      "skipped": false,
       "pass": true
     },
     {
@@ -239,6 +258,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Secure by design.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -251,6 +271,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Sandboxed Files",
+      "skipped": false,
       "pass": true
     },
     {
@@ -263,6 +284,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "SSRF Guarded Media",
+      "skipped": false,
       "pass": true
     },
     {
@@ -274,7 +296,8 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Strict spend budgets.",
+      "text": "strict spend budgets",
+      "skipped": false,
       "pass": true
     },
     {
@@ -287,6 +310,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "safe idempotent retries",
+      "skipped": false,
       "pass": true
     },
     {
@@ -299,6 +323,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "66,120 Downloads",
+      "skipped": false,
       "pass": true
     },
     {
@@ -311,6 +336,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Across Docker, NPM, and PyPI.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -323,6 +349,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Version 6.1.1 is live, including GHCR registry.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -335,6 +362,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Every model.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -347,6 +375,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Every modality.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -359,6 +388,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "1 MCP Server",
+      "skipped": false,
       "pass": true
     },
     {
@@ -371,6 +401,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Run it with BunX.",
+      "skipped": false,
       "pass": true
     },
     {
@@ -383,6 +414,7 @@
       "leading_filler": false,
       "trailing_filler": false,
       "text": "Star the repo on GitHub.",
+      "skipped": false,
       "pass": true
     }
   ]

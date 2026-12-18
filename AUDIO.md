@@ -30,7 +30,7 @@
 ## The male-voice method, step by step
 
 1. **Voice selection.** The reference cut uses Microsoft Edge TTS **`en-US-GuyNeural`** — a deeper US male voice — at **+8% rate** and **−4 Hz pitch**. Caramel-2 remains supported via `--engine caramel`.
-2. **Script and sentence split.** `voiceover-lines.json` is the single source of truth: `spokenText` feeds the TTS, `captions` feed the VTT and on-screen cues. The male cut is **122 words / 32 short sentences / 33 captions**.
+2. **Script and sentence split.** `voiceover-lines.json` is the single source of truth: `spokenText` feeds the TTS, `captions` feed the VTT and on-screen cues. The male cut is **122 words / 32 short sentences / 32 captions**.
 3. **Per-sentence generation.** Each sentence is generated separately, trimmed to a −42 dBFS RMS threshold with 20 ms fades, and normalized to −14 LUFS / −1.0 dBTP. No sentence is glued directly to the next one.
 4. **Real pauses.** The script is assembled with **0.35 s between sentences**, **0.45 s between scenes**, **0.20 s lead** and **0.30 s tail**. The pauses are written into the audio, not implied by punctuation alone.
 5. **ASR QA gate.** Whisper Large v3 Turbo transcribes each normalized clip. The canonical text lowercases, strips punctuation, expands `6.1.1`, normalizes numbers (`sixty six thousand one hundred twenty` → `66120`), units (`17ms` → `17 millisecond`), acronyms (`m c p` → `mcp`, `pie p i` → `pypi`, `g h c r` → `ghcr`) and common spellings (`sandbox-ed` → `sandboxed`, `bunn` → `bun`, `re-rank` → `rerank`). WER must be ≤ 0.05; critical terms `modality`, `dependencies`, `sandboxed`, `retries`, `66120`, `github` must be present when they occur in the expected sentence.
@@ -41,13 +41,13 @@
 
 ## Measured result
 
-The male-voice master is **60.0 s**, **4.5 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
+The male-voice master is **60.0 s**, **4.2 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
 
 | Measure | Voice master | Final mix |
 | :--- | ---: | ---: |
-| Integrated loudness | −14.76 LUFS | **−14.14 LUFS** |
-| True peak | −0.99 dBTP | **−2.67 dBTP** |
-| Loudness range | 1.70 LU | **1.50 LU** |
+| Integrated loudness | −14.76 LUFS | **−14.15 LUFS** |
+| True peak | −0.99 dBTP | **−2.80 dBTP** |
+| Loudness range | 1.50 LU | **1.70 LU** |
 | Duration | 58.00 s | **60.00 s** |
 | Tempo lift | 1.1274× | — |
 | ASR QA | 32 clips, **WER 0.000**, all critical terms present | — |

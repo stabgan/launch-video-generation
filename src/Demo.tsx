@@ -57,6 +57,12 @@ function anim(frame: number, start: number, duration = 18, easing = easeOut) {
   return interpolate(frame, [start, start + duration], [0, 1], { ...clamp, easing });
 }
 
+function cueStart(sceneId: string, prefix: string, fallback: number) {
+  const sceneStart = SCENES.find((s) => s.id === sceneId)?.startFrame ?? 0;
+  const cue = CUES.find((c) => c.text.startsWith(prefix));
+  return cue ? Math.max(0, cue.startFrame - sceneStart) : fallback;
+}
+
 type IconName =
   | 'chat'
   | 'vision'
@@ -233,9 +239,10 @@ const HOOK_PILLS: Array<{ label: string; icon: IconName; color: string; soft: st
 ];
 
 function HookScene({ f }: { f: number }) {
-  const collapse = anim(f, 28, 34, easeInOut);
-  const hubA = anim(f, 54, 22);
-  const nowStart = CUES.find((c) => c.text.startsWith('Now, one'))?.startFrame ?? 165;
+  const fiveStart = cueStart('hook', 'Five servers', 96);
+  const nowStart = cueStart('hook', 'Now, one', 161);
+  const collapse = anim(f, fiveStart, 34, easeInOut);
+  const hubA = anim(f, Math.max(0, nowStart - 24), 22);
   const nowA = anim(f, Math.max(0, nowStart - 4), 14);
   const tagA = anim(f, nowStart + 8, 12);
   return (
@@ -340,7 +347,12 @@ function JsonLine({ text }: { text: string }) {
 
 function CapabilitiesScene({ f }: { f: number }) {
   const titleA = anim(f, 0, 18);
-  const mcpA = anim(f, 10, 20);
+  const introStart = cueStart('capabilities', 'OpenRouter', 5);
+  const chipsStart = cueStart('capabilities', 'All sandboxed', 56);
+  const modalitiesStart = cueStart('capabilities', 'Chat, vision', 142);
+  const configStart = cueStart('capabilities', 'One config', 313);
+  const mcpA = anim(f, introStart, 20);
+  const configA = anim(f, configStart, 20);
   return (
     <AbsoluteFill style={{ padding: '142px 80px 160px', fontFamily: FONT }}>
       <div style={{ opacity: titleA, transform: `translateY(${(1 - titleA) * 18}px)` }}>
@@ -349,7 +361,7 @@ function CapabilitiesScene({ f }: { f: number }) {
       </div>
       <div style={{ position: 'absolute', left: 80, top: 310, width: 1000, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
         {FEATURES.map((feature, i) => {
-          const a = anim(f, 10 + i * 3, 14);
+          const a = anim(f, modalitiesStart + i * 3, 14);
           return (
             <div key={feature.name} style={{
               height: 150, padding: '14px 15px', borderRadius: 20, background: feature.soft,
@@ -367,7 +379,7 @@ function CapabilitiesScene({ f }: { f: number }) {
       </div>
       <div style={{
         position: 'absolute', left: 80, top: 650, display: 'flex', gap: 12,
-        opacity: anim(f, 34, 18),
+        opacity: anim(f, chipsStart, 18),
       }}>
         {['19 sandboxed tools', '700+ models', '1 install'].map((x, i) => (
           <div key={x} style={{
@@ -398,7 +410,7 @@ function CapabilitiesScene({ f }: { f: number }) {
       <div style={{
         position: 'absolute', right: 80, top: 468, width: 680, height: 360, borderRadius: 26,
         background: C.cardStrong, border: '1px solid #E6DDEF', boxShadow: '0 20px 50px rgba(43,33,69,0.10)',
-        opacity: mcpA, transform: `translateY(${(1 - mcpA) * 20}px)`, overflow: 'hidden',
+        opacity: configA, transform: `translateY(${(1 - configA) * 20}px)`, overflow: 'hidden',
       }}>
         <div style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 22px', background: '#F2ECF7', borderBottom: '1px solid #E6DDEF' }}>
           <span style={{ color: C.ink, fontFamily: MONO, fontSize: 18, fontWeight: 700 }}>mcp.json</span>
@@ -413,21 +425,26 @@ function CapabilitiesScene({ f }: { f: number }) {
 }
 
 const WORKFLOW_LINES = [
-  { t: 'Claude Code  › analyze_image ./screenshot.png', c: C.peachDeep, at: 0 },
-  { t: '  vision    ✓ OCR 128 lines · low-contrast UI issue', c: C.mintDeep, at: 16 },
-  { t: '  cost      $0.0011', c: C.muted, at: 24 },
-  { t: '› generate_image "isometric launch icon"', c: C.skyDeep, at: 34 },
-  { t: '  image     ✓ ./out/launch-icon.png · cost $0.04', c: C.mintDeep, at: 50 },
-  { t: '› generate_video "orbital sunrise"', c: C.roseDeep, at: 64 },
-  { t: '  video     ✓ job_id "vid_832" · queued', c: C.lavenderDeep, at: 78 },
-  { t: '  poll      ✓ status "completed" · cost $0.42', c: C.mintDeep, at: 92 },
-  { t: '› get_generation "vid_832"', c: C.butterDeep, at: 104 },
-  { t: '  usage     ✓ video output · 8.0 s', c: C.mintDeep, at: 116 },
+  { t: 'Claude Code  › analyze_image ./screenshot.png', c: C.peachDeep, at: 3 },
+  { t: '  vision    ✓ OCR 128 lines · low-contrast UI issue', c: C.mintDeep, at: 19 },
+  { t: '  cost      $0.0011', c: C.muted, at: 27 },
+  { t: '› generate_image "isometric launch icon"', c: C.skyDeep, at: 68 },
+  { t: '  image     ✓ ./out/launch-icon.png · cost $0.04', c: C.mintDeep, at: 84 },
+  { t: '› generate_video "orbital sunrise"', c: C.roseDeep, at: 119 },
+  { t: '  video     ✓ job_id "vid_832" · queued', c: C.lavenderDeep, at: 133 },
+  { t: '  poll      ✓ status "completed" · cost $0.42', c: C.mintDeep, at: 145 },
+  { t: '› get_video_status "vid_832"', c: C.butterDeep, at: 171 },
+  { t: '  usage     ✓ video output · 8.0 s', c: C.mintDeep, at: 185 },
 ];
 
 function WorkflowScene({ f }: { f: number }) {
   const titleA = anim(f, 0, 18);
-  const stages = [0, 28, 56, 84];
+  const stages = [
+    cueStart('workflow', 'Inside your agent', 3),
+    cueStart('workflow', 'Generate images', 68),
+    cueStart('workflow', 'Run durable', 119),
+    cueStart('workflow', 'Track generation', 171),
+  ];
   const active = stages.reduce((acc, stage, index) => (f >= stage ? index : acc), 0);
   const cards = [
     { name: 'VISION', sub: 'OCR + UI issue', color: C.peachDeep, soft: C.peachSoft, icon: 'vision' as IconName },
@@ -467,7 +484,7 @@ function WorkflowScene({ f }: { f: number }) {
         </div>
         <div style={{ width: 650, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
           {cards.map((card, i) => {
-            const a = anim(f, i * 14, 16);
+            const a = anim(f, stages[i], 16);
             const on = i === active;
             return (
               <div key={card.name} style={{
@@ -492,13 +509,17 @@ function WorkflowScene({ f }: { f: number }) {
 
 function SpeedScene({ f }: { f: number }) {
   const titleA = anim(f, 0, 18);
-  const bar1 = anim(f, 18, 26, easeInOut);
-  const bar2 = anim(f, 38, 26, easeInOut);
+  const zeroStart = cueStart('performance', 'Zero runtime', 51);
+  const fiftySixStart = cueStart('performance', '56 KB', 99);
+  const seventeenStart = cueStart('performance', '17 ms', 163);
+  const testsStart = cueStart('performance', '159 tests', 211);
+  const bar1 = anim(f, zeroStart, 26, easeInOut);
+  const bar2 = anim(f, seventeenStart, 26, easeInOut);
   const stats = [
-    { big: '0', label: 'runtime deps', color: C.mintDeep, soft: C.mintSoft, at: 4 },
-    { big: '56 KB', label: 'entry point', color: C.lavenderDeep, soft: C.lavenderSoft, at: 20 },
-    { big: '2.8×', label: 'faster startup', color: C.skyDeep, soft: C.skySoft, at: 36 },
-    { big: '159', label: 'tests', color: C.butterDeep, soft: C.butterSoft, at: 52 },
+    { big: '0', label: 'runtime deps', color: C.mintDeep, soft: C.mintSoft, at: zeroStart },
+    { big: '56 KB', label: 'entry point', color: C.lavenderDeep, soft: C.lavenderSoft, at: fiftySixStart },
+    { big: '2.8×', label: 'faster startup', color: C.skyDeep, soft: C.skySoft, at: seventeenStart },
+    { big: '159', label: 'tests', color: C.butterDeep, soft: C.butterSoft, at: testsStart },
   ];
   return (
     <AbsoluteFill style={{ padding: '142px 100px 160px', fontFamily: FONT }}>
@@ -551,11 +572,15 @@ function SpeedScene({ f }: { f: number }) {
 
 function SecurityScene({ f }: { f: number }) {
   const titleA = anim(f, 0, 18);
+  const sandboxedStart = cueStart('security', 'Sandboxed files', 56);
+  const ssrfStart = cueStart('security', 'SSRF', 90);
+  const budgetsStart = cueStart('security', 'Strict spend', 125);
+  const retriesStart = cueStart('security', 'Safe, idempotent', 177);
   const rows = [
-    { title: 'Sandboxed files', sub: 'reads, writes & secret names guarded', color: C.peachDeep, soft: C.peachSoft, at: 2 },
-    { title: 'SSRF-guarded media', sub: 'pinned DNS, private ranges, redirect checks', color: C.skyDeep, soft: C.skySoft, at: 24 },
-    { title: 'Strict spend budgets', sub: 'serialized paid calls, pending video guard', color: C.mintDeep, soft: C.mintSoft, at: 46 },
-    { title: 'Safe idempotent retries', sub: 'ambiguous paid POSTs never replayed', color: C.butterDeep, soft: C.butterSoft, at: 60 },
+    { title: 'Sandboxed files', sub: 'reads, writes & secret names guarded', color: C.peachDeep, soft: C.peachSoft, at: sandboxedStart },
+    { title: 'SSRF-guarded media', sub: 'pinned DNS, private ranges, redirect checks', color: C.skyDeep, soft: C.skySoft, at: ssrfStart },
+    { title: 'Strict spend budgets', sub: 'serialized paid calls, pending video guard', color: C.mintDeep, soft: C.mintSoft, at: budgetsStart },
+    { title: 'Safe idempotent retries', sub: 'ambiguous paid POSTs never replayed', color: C.butterDeep, soft: C.butterSoft, at: retriesStart },
   ];
   const shield = anim(f, 0, 24, easeInOut);
   return (
@@ -740,6 +765,7 @@ function DownloadsChart({ f, fps }: { f: number; fps: number }) {
 
 function TractionScene({ f, fps }: { f: number; fps: number }) {
   const titleA = anim(f, 0, 18);
+  const versionStart = cueStart('traction', 'Version 6.1.1', 112);
   return (
     <AbsoluteFill style={{ padding: '132px 80px 160px', fontFamily: FONT }}>
       <div style={{ opacity: titleA }}>
@@ -779,7 +805,7 @@ function TractionScene({ f, fps }: { f: number; fps: number }) {
           <div style={{
             height: 250, borderRadius: 26, padding: '20px 22px', background: C.butterSoft,
             border: '1px solid #FFDD9E', boxShadow: '0 16px 40px rgba(158,94,5,0.10)',
-            opacity: anim(f, 36, 18), transform: `translateY(${(1 - anim(f, 36, 18)) * 16}px)`,
+            opacity: anim(f, versionStart, 18), transform: `translateY(${(1 - anim(f, versionStart, 18)) * 16}px)`,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ color: C.butterDeep, fontSize: 18, fontWeight: 750, letterSpacing: 2.3 }}>AVAILABLE NOW</div>
@@ -804,8 +830,12 @@ function TractionScene({ f, fps }: { f: number; fps: number }) {
 function OutroScene({ f }: { f: number }) {
   const a = anim(f, 0, 20);
   const cmd = 'bunx @stabgan/openrouter-mcp-multimodal';
-  const starA = anim(f, 46, 18);
-  const pulse = 0.5 + Math.sin(Math.max(0, f - 62) / 10) * 0.5;
+  const cmdStart = cueStart('outro', 'Run it with bunx', 87);
+  const starStart = cueStart('outro', 'Star the repo', 135);
+  const cmdA = anim(f, cmdStart, 18);
+  const starA = anim(f, starStart, 18);
+  const urlA = anim(f, starStart, 18);
+  const pulse = 0.5 + Math.sin(Math.max(0, f - (starStart + 16)) / 10) * 0.5;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
       <div style={{ textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 18}px) scale(${0.96 + a * 0.04})` }}>
@@ -825,6 +855,7 @@ function OutroScene({ f }: { f: number }) {
           background: 'linear-gradient(160deg, #FCF9FF 0%, #F2ECF7 100%)',
           border: '1px solid #E6DDEF', fontFamily: MONO, fontSize: 20, color: C.ink, textAlign: 'center',
           boxShadow: '0 16px 40px rgba(110,61,206,0.14)', whiteSpace: 'nowrap',
+          opacity: cmdA, transform: `translateY(${(1 - cmdA) * 16}px)`,
         }}>
           $ {cmd}
         </div>
@@ -838,7 +869,7 @@ function OutroScene({ f }: { f: number }) {
           <Icon name="github" color={C.ink} size={30} />
           <div style={{ color: C.ink, fontFamily: FONT, fontSize: 26, fontWeight: 850 }}>Star on GitHub</div>
         </div>
-        <div style={{ marginTop: 18, color: C.muted, fontFamily: MONO, fontSize: 18, opacity: anim(f, 62, 18) }}>
+        <div style={{ marginTop: 18, color: C.muted, fontFamily: MONO, fontSize: 18, opacity: urlA }}>
           github.com/stabgan/openrouter-mcp-multimodal
         </div>
       </div>
@@ -866,7 +897,7 @@ export const Demo: React.FC<{ showCaptions?: boolean }> = ({ showCaptions = true
       <BrandBar frame={frame} />
       {SCENES.map((scene) => {
         const Scene = SCENE_COMPONENTS[scene.id];
-        if (!Scene) return null;
+        if (!Scene) throw new Error(`Unknown scene id: ${scene.id}`);
         return (
           <SceneWindow key={scene.id} frame={frame} start={scene.startFrame} end={scene.endFrame}>
             {(f) => <Scene f={f} fps={fps} />}

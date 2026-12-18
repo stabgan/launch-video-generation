@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the v2 voiceover: per-sentence Caramel-2, ASR QA, loudness and phrase timing."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -23,7 +24,7 @@ TAIL = 0.30
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('--engine', choices=('edge', 'caramel'), default='edge')
-    parser.add_argument('--voice', default='en-US-GuyNeural')
+    parser.add_argument('--voice', default=None)
     parser.add_argument('--rate', default='+8%')
     parser.add_argument('--pitch', default='-4Hz')
     parser.add_argument('--best-of', type=int, default=1, choices=(1, 2, 3, 4))
@@ -111,7 +112,7 @@ def normalize_clip(src: Path, dst: Path):
 
 def run_asr(args, path: Path, expected: str):
     if args.skip_qa:
-        return {'wer': 0.0, 'critical_missing': [], 'leading_filler': False, 'trailing_filler': False, 'text': '(skipped)'}
+        return {'wer': None, 'critical_missing': [], 'leading_filler': False, 'trailing_filler': False, 'text': '(skipped)', 'skipped': True}
     if not Path(args.asr_python).exists():
         raise SystemExit(f'ASR python missing: {args.asr_python}; use --skip-qa only offline')
     result = subprocess.run([
@@ -127,6 +128,8 @@ def run_asr(args, path: Path, expected: str):
 
 
 def quality_ok(qa):
+    if qa.get('skipped'):
+        return True
     return (
         qa['wer'] <= 0.05
         and not qa['critical_missing']
@@ -149,6 +152,9 @@ def write_vtt(cues, path: Path):
 
 def main():
     args = parse_args()
+    sentence_gap = 0.20 if args.engine == 'caramel' else SENTENCE_GAP
+    voice = args.voice or ('en-US-GuyNeural' if args.engine == 'edge' else 'caramel-2-female')
+    retries = 1 if args.engine == 'edge' else args.qa_retries
     engine = None
     if args.engine == 'caramel':
         repo = Path(os.environ.get('CARAMEL_REPO', '/tmp/caramel-2'))
@@ -168,7 +174,7 @@ def main():
     scene_data = []
     scene_chunks = []
     raw_cursor = LEAD
-    gap = np.zeros(int(SENTENCE_GAP * SR), dtype=np.float32)
+    gap = np.zeros(int(sentence_gap * SR), dtype=np.float32)
 
     for scene_index, scene in enumerate(scenes):
         scene_id = scene['id']
@@ -176,9 +182,11 @@ def main():
         clip_paths = []
         clip_durations = []
         for sentence_index, sentence in enumerate(sentences, 1):
-            clip = clip_dir / f'{scene_id}-{sentence_index:02d}.wav'
+            cache_key = f'{args.engine}|{voice}|{args.rate}|{args.pitch}|{args.seed}|{args.steps}|{args.tone}|{args.best_of}|{sentence}'
+            cache_hash = hashlib.sha1(cache_key.encode('utf-8')).hexdigest()[:10]
+            clip = clip_dir / f'{scene_id}-{sentence_index:02d}-{cache_hash}.wav'
             passed = False
-            for attempt in range(args.qa_retries):
+            for attempt in range(retries):
                 seed = args.seed + scene_index * 97 + sentence_index * 17 + attempt * 1009
                 if args.force or attempt > 0 or not clip.exists():
                     trimmed = raw_dir / f'{scene_id}-{sentence_index:02d}-trim.wav'
@@ -187,7 +195,7 @@ def main():
                         raw_wav = raw_mp3.with_suffix('.wav')
                         edge_cmd = os.environ.get('EDGE_TTS_CMD', 'uvx edge-tts').split()
                         subprocess.run([
-                            *edge_cmd, '--voice', args.voice, f'--rate={args.rate}', f'--pitch={args.pitch}',
+                            *edge_cmd, '--voice', voice, f'--rate={args.rate}', f'--pitch={args.pitch}',
                             '--no-progress', '-t', sentence, '--write-media', str(raw_mp3),
                         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                         subprocess.run([
@@ -201,14 +209,14 @@ def main():
                             samples = samples.mean(axis=1)
                         sf.write(trimmed, trim_and_smooth(samples, sr), sr, subtype='PCM_24')
                         normalize_clip(trimmed, clip)
-                        print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: Edge {args.voice} {args.rate}', flush=True)
+                        print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: Edge {voice} {args.rate}', flush=True)
                     else:
                         if engine is None:
                             engine = CaramelEngine()
                         raw = raw_dir / f'{scene_id}-{sentence_index:02d}-a{attempt}.wav'
                         _, duration, elapsed = engine.generate(
                             sentence,
-                            voice='caramel-2-female',
+                            voice=voice,
                             seed=seed,
                             steps=args.steps,
                             style=args.tone,
@@ -224,6 +232,7 @@ def main():
                         normalize_clip(trimmed, clip)
                         print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: {duration:.2f}s in {elapsed:.2f}s', flush=True)
                 qa = run_asr(args, clip, sentence)
+                skipped = qa.get('skipped', False)
                 qa_rows.append({
                     'scene': scene_id,
                     'sentence': sentence_index,
@@ -234,21 +243,31 @@ def main():
                     'leading_filler': qa['leading_filler'],
                     'trailing_filler': qa['trailing_filler'],
                     'text': qa.get('text', ''),
-                    'pass': quality_ok(qa),
+                    'skipped': skipped,
+                    'pass': (not skipped) and quality_ok(qa),
                 })
-                status = 'PASS' if quality_ok(qa) else 'FAIL'
-                print(f'  QA {status} WER={qa["wer"]:.3f} missing={qa["critical_missing"]} heard="{qa.get("text", "")[:90]}"', flush=True)
+                status = 'SKIP' if skipped else ('PASS' if quality_ok(qa) else 'FAIL')
+                wer_label = 'skipped' if skipped else f'{qa["wer"]:.3f}'
+                print(f'  QA {status} WER={wer_label} missing={qa["critical_missing"]} heard="{qa.get("text", "")[:90]}"', flush=True)
                 if quality_ok(qa):
                     passed = True
                     break
             if not passed:
-                raise SystemExit(f'ASR QA failed for {scene_id} sentence {sentence_index} after {args.qa_retries} attempts')
-            final_passes.append(True)
+                raise SystemExit(f'ASR QA failed for {scene_id} sentence {sentence_index} after {retries} attempts')
+            final_passes.append(not skipped)
             samples, sr = sf.read(clip, dtype='float32')
             if samples.ndim > 1:
                 samples = samples.mean(axis=1)
             clip_paths.append(clip)
             clip_durations.append(len(samples) / sr)
+
+        clip_timeline = []
+        clip_cursor = raw_cursor
+        for i, clip_duration in enumerate(clip_durations):
+            clip_timeline.append((clip_cursor, clip_cursor + clip_duration))
+            clip_cursor += clip_duration
+            if i != len(clip_durations) - 1:
+                clip_cursor += sentence_gap
 
         pieces = []
         for i, clip in enumerate(clip_paths):
@@ -267,6 +286,7 @@ def main():
             'raw_start': raw_cursor,
             'raw_end': raw_cursor + scene_duration,
             'captions': scene['captions'],
+            'clips': clip_timeline,
         })
         scene_chunks.append(scene_audio)
         raw_cursor += scene_duration
@@ -315,22 +335,37 @@ def main():
         start = scene['raw_start'] / atempo
         end = scene['raw_end'] / atempo
         captions = scene['captions']
-        weights = [max(1, len(caption.split())) for caption in captions]
-        total_weight = sum(weights)
-        cursor = start
         phrases = []
-        for caption, weight in zip(captions, weights):
-            phrase_end = cursor + (end - start) * weight / total_weight
-            phrase = {
-                'text': caption,
-                'start': round(cursor, 3),
-                'end': round(phrase_end, 3),
-                'startFrame': int(round(cursor * FPS)),
-                'endFrame': int(round(phrase_end * FPS)),
-            }
-            phrases.append(phrase)
-            phrase_cues.append(phrase)
-            cursor = phrase_end
+        clips = scene.get('clips', [])
+        if len(captions) == len(clips):
+            for caption, (clip_start, clip_end) in zip(captions, clips):
+                phrase_start = clip_start / atempo
+                phrase_end = clip_end / atempo
+                phrase = {
+                    'text': caption,
+                    'start': round(phrase_start, 3),
+                    'end': round(phrase_end, 3),
+                    'startFrame': int(round(phrase_start * FPS)),
+                    'endFrame': int(round(phrase_end * FPS)),
+                }
+                phrases.append(phrase)
+                phrase_cues.append(phrase)
+        else:
+            weights = [max(1, len(caption.split())) for caption in captions]
+            total_weight = sum(weights)
+            cursor = start
+            for caption, weight in zip(captions, weights):
+                phrase_end = cursor + (end - start) * weight / total_weight
+                phrase = {
+                    'text': caption,
+                    'start': round(cursor, 3),
+                    'end': round(phrase_end, 3),
+                    'startFrame': int(round(cursor * FPS)),
+                    'endFrame': int(round(phrase_end * FPS)),
+                }
+                phrases.append(phrase)
+                phrase_cues.append(phrase)
+                cursor = phrase_end
         visual_start = 0 if index == 0 else max(0, start - 0.10)
         visual_end = film_duration if index == len(scene_data) - 1 else (scene_data[index + 1]['raw_start'] / atempo) - 0.10
         timing_scenes.append({
@@ -347,7 +382,7 @@ def main():
     payload = {
         'version': 2,
         'engine': args.engine,
-        'voice': args.voice if args.engine == 'edge' else 'caramel-2-female',
+        'voice': voice,
         'rate': args.rate if args.engine == 'edge' else None,
         'pitch': args.pitch if args.engine == 'edge' else None,
         'tone': args.tone if args.engine == 'caramel' else None,
