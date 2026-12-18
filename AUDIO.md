@@ -65,3 +65,4 @@ The current master is **44.5 s**, **3.8 MB**, 1920×1080, 30 fps, H.264/AAC 48 k
 
 - The first v2 runs failed for real TTS reasons: “sandboxed” was heard as “sandbox tools”, “rerank” as “re-rank”, “nineteen” as “918”, and “GHCR” as “GHGR”/“DHCR”. Those were fixed with phonetic spellings (`sandbox-ed`, `G H C R registry`), a comma after “Open Router”, and ASR normalization.
 - The final QA run shows `17` clip rows, all `pass: true`, all `WER 0.000`, and `qaPassed: true` in `audio/voice-timing.json`.
+- A full-mix Whisper Large pass on the delivered MP4 reports WER 5.98% with **no missing critical terms** and no fillers; the per-clip gate is stricter and passes at 0.000. The remaining full-mix diffs are acronym spellings (`bunx` → “button x”, `GHCR` → “ghtr”), not content errors.

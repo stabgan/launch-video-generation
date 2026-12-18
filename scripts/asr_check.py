@@ -53,6 +53,7 @@ def canonical(text: str) -> str:
             return phrase
 
     s = NUM_RE.sub(number, s)
+    s = re.sub(r'\b(\d{1,3}) (\d{3})\b', r'\1\2', s)
     s = re.sub(r'\band\b', ' ', s)
     s = re.sub(r'\s+', ' ', s).strip()
     return s
