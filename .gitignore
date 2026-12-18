@@ -1,5 +1,7 @@
 node_modules/
 out/
+.env
+.env.*
 audio/raw/
 audio/clips/
 audio/scenes/

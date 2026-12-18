@@ -41,7 +41,6 @@ def canonical(text: str) -> str:
     s = s.replace('6.1.1', ' vdot ')
     s = re.sub(r'[^a-z0-9\s]', ' ', s)
     s = s.replace(' vdot ', '6.1.1')
-    s = re.sub(r'\bsandbox\s+ed\b', 'sandboxed', s)
     for pattern, replacement in ACRONYMS:
         s = re.sub(pattern, replacement, s)
 

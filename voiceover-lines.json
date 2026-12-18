@@ -13,11 +13,10 @@
     "id": "capabilities",
     "spokenText": "Open Router, M C P multi modal: nineteen tools. All sandboxed. Seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command. One config.",
     "captions": [
-      "OpenRouter MCP Multimodal:",
-      "19 tools. All sandboxed.",
+      "OpenRouter MCP Multimodal: 19 tools.",
+      "All sandboxed.",
       "700+ models.",
-      "Chat, vision, audio, video, speech,",
-      "embeddings, rerank, decisions.",
+      "Chat, vision, audio, video, speech, embeddings, rerank, decisions.",
       "One command.",
       "One config."
     ]

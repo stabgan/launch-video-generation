@@ -6,15 +6,13 @@ Five API keys.
 
 Now, one.
 
-OpenRouter MCP Multimodal:
+OpenRouter MCP Multimodal: 19 tools.
 
-19 tools. All sandboxed.
+All sandboxed.
 
 700+ models.
 
-Chat, vision, audio, video, speech,
-
-embeddings, rerank, decisions.
+Chat, vision, audio, video, speech, embeddings, rerank, decisions.
 
 One command.
 

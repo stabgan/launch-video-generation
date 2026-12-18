@@ -6,7 +6,7 @@ The first case study is the **OpenRouter MCP Multimodal** launch film. The pipel
 
 ## Reference film
 
-**Watch:** `openrouter-mcp-demo.mp4` — **4.5 MB**, 1920×1080, 30 fps, H.264/AAC, 60 s.  
+**Watch:** `openrouter-mcp-demo.mp4` — **4.2 MB**, 1920×1080, 30 fps, H.264/AAC, 60 s.
 **Poster:** `poster.png`  
 **Narration:** `audio/voice.mp3` + `audio/voice.vtt`  
 **QA:** `audio/qa-report.json` — 32 clips, all `WER 0.000`.
@@ -14,10 +14,10 @@ The first case study is the **OpenRouter MCP Multimodal** launch film. The pipel
 ### The male-voice cut
 
 - **Voice:** `en-US-GuyNeural` — deeper US male, +8% rate, −4 Hz pitch.
-- **Script:** 122 words / 32 short sentences / 33 caption cues.
+- **Script:** 122 words / 32 short sentences / 32 caption cues.
 - **Pauses:** **0.35 s** between sentences, **0.45 s** between scenes, 0.20 s lead, 0.30 s tail.
 - **Timing:** 65.39 s raw → 1.1274× `atempo` → **58.0 s voice** + 2.0 s music tail = **60.0 s film**.
-- **Final mix:** **−14.14 LUFS**, **−2.67 dBTP**, **1.50 LU**.
+- **Final mix:** **−14.15 LUFS**, **−2.80 dBTP**, **1.70 LU**.
 - **ASR QA:** 32 clips, all **WER 0.000**; full-mix ASR **WER 0.92%**, no missing critical terms.
 - **Music:** original synthesized bed at **0.50 level** with **sidechain ducking** (8:1) so it is audible in pauses but stays under the voice.
 
