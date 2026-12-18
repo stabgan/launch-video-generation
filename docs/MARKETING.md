@@ -1,7 +1,7 @@
 # Marketing and advertising a launch video
 
 **Study date:** 2026-12-18  
-**Reference asset:** `openrouter-mcp-demo.mp4` — 60.0 s, 4.5 MB, 1920×1080, 30 fps, H.264/AAC, US male voice, original music.
+**Reference asset:** `openrouter-mcp-demo.mp4` — 60.0 s, 4.2 MB, 1920×1080, 30 fps, H.264/AAC, US male voice, original music.
 
 This study is for launch videos like this one: a 60-second product film that has to work as an organic post, a paid ad, a short vertical clip and a warm WhatsApp share. It is written for the OpenRouter MCP Multimodal film but the structure applies to any developer product launch.
 
@@ -88,7 +88,7 @@ The 30-second cut is the workhorse for Instagram, WhatsApp, Shorts and paid soci
 | **WhatsApp** | Status up to 90 s; older pages said 30 s; chat video 64 MB (100 MB on faster connections) or 2 GB as a document; no HD guarantee for Status. | 9:16, 1080×1920 | 30 s 9:16 Status; 15 s teaser | Warm network; close circles; group and channel shares | 30 s Status; 15 s DM teaser |
 | **YouTube Shorts / TikTok** (optional) | Vertical 9:16; Shorts and TikTok both reward the first 1–3 s | 9:16 | 30 s vertical | Additional discovery; searchable demo | 30 s vertical |
 
-**Why these cuts fit:** the 60 s master is 4.5 MB — far below X's 512 MB, LinkedIn's 500 MB ad cap, Instagram's 300 MB API cap and WhatsApp's 64 MB chat cap. The risk is not file size; it is the first 3 seconds, the shape and the sound-off experience.
+**Why these cuts fit:** the 60 s master is 4.2 MB — far below X's 512 MB, LinkedIn's 500 MB ad cap, Instagram's 300 MB API cap and WhatsApp's 64 MB chat cap. The risk is not file size; it is the first 3 seconds, the shape and the sound-off experience.
 
 ---
 
