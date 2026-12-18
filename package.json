@@ -5,9 +5,9 @@
   "description": "Pastel launch-film pipeline for OpenRouter MCP Multimodal, built with Remotion",
   "scripts": {
     "render": "./render.sh",
-    "voice": "\"${CARAMEL_PYTHON:-/tmp/caramel-2/.venv/bin/python}\" scripts/make-voiceover.py --best-of 4 --force",
+    "voice": "\"${CARAMEL_PYTHON:-/tmp/caramel-2/.venv/bin/python}\" scripts/make-voiceover.py --best-of 1 --force",
     "music": "python3 scripts/make-music.py out/music.wav",
-    "poster": "remotion still src/Root.tsx ProductDemo poster.png --frame=1076 --bundle-cache=false",
+    "poster": "remotion still src/Root.tsx ProductDemo poster.png --frame=1450 --bundle-cache=false",
     "typecheck": "tsc --noEmit",
     "compositions": "remotion compositions src/Root.tsx"
   },

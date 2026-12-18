@@ -1,163 +1,156 @@
 export const CUES: Array<{ start: number; end: number; startFrame: number; endFrame: number; text: string }> = [
   {
-    "start": 0.091,
-    "end": 1.521,
-    "startFrame": 3,
-    "endFrame": 46,
-    "text": "Chat, vision, audio, and video"
+    "start": 0.167,
+    "end": 2.828,
+    "startFrame": 5,
+    "endFrame": 85,
+    "text": "Your agent needs chat, vision, audio, and video."
   },
   {
-    "start": 1.521,
-    "end": 3.809,
-    "startFrame": 46,
-    "endFrame": 114,
-    "text": "usually takes 5 servers and 5 API keys."
+    "start": 2.828,
+    "end": 5.488,
+    "startFrame": 85,
+    "endFrame": 165,
+    "text": "Usually that's 5 servers and 5 API keys."
   },
   {
-    "start": 3.809,
-    "end": 4.953,
-    "startFrame": 114,
-    "endFrame": 149,
-    "text": "Now, it takes one."
+    "start": 5.488,
+    "end": 6.153,
+    "startFrame": 165,
+    "endFrame": 185,
+    "text": "Now, one."
   },
   {
-    "start": 5.166,
-    "end": 6.45,
-    "startFrame": 155,
-    "endFrame": 194,
+    "start": 6.53,
+    "end": 8.381,
+    "startFrame": 196,
+    "endFrame": 251,
     "text": "Meet OpenRouter MCP Multimodal:"
   },
   {
-    "start": 6.45,
-    "end": 8.698,
-    "startFrame": 194,
-    "endFrame": 261,
-    "text": "19 sandboxed tools across 700+ models \u2014"
+    "start": 8.381,
+    "end": 11.157,
+    "startFrame": 251,
+    "endFrame": 335,
+    "text": "19 sandboxed tools across 700+ models."
   },
   {
-    "start": 8.698,
-    "end": 10.303,
-    "startFrame": 261,
-    "endFrame": 309,
-    "text": "chat, vision, audio, video, speech,"
+    "start": 11.157,
+    "end": 13.471,
+    "startFrame": 335,
+    "endFrame": 404,
+    "text": "Chat, vision, audio, video, speech,"
   },
   {
-    "start": 10.303,
-    "end": 11.266,
-    "startFrame": 309,
-    "endFrame": 338,
+    "start": 13.471,
+    "end": 14.859,
+    "startFrame": 404,
+    "endFrame": 446,
     "text": "embeddings, rerank, decisions."
   },
   {
-    "start": 11.266,
-    "end": 12.55,
-    "startFrame": 338,
-    "endFrame": 377,
+    "start": 14.859,
+    "end": 16.71,
+    "startFrame": 446,
+    "endFrame": 501,
     "text": "One command, one config."
   },
   {
-    "start": 12.763,
-    "end": 14.329,
-    "startFrame": 383,
-    "endFrame": 430,
+    "start": 17.087,
+    "end": 19.085,
+    "startFrame": 513,
+    "endFrame": 573,
     "text": "Inside your agent: inspect screenshots,"
   },
   {
-    "start": 14.329,
-    "end": 15.581,
-    "startFrame": 430,
-    "endFrame": 467,
+    "start": 19.085,
+    "end": 20.683,
+    "startFrame": 573,
+    "endFrame": 620,
     "text": "generate images and video,"
   },
   {
-    "start": 15.581,
-    "end": 16.833,
-    "startFrame": 467,
-    "endFrame": 505,
+    "start": 20.683,
+    "end": 22.281,
+    "startFrame": 620,
+    "endFrame": 668,
     "text": "run durable async jobs,"
   },
   {
-    "start": 16.833,
-    "end": 18.398,
-    "startFrame": 505,
-    "endFrame": 552,
+    "start": 22.281,
+    "end": 24.278,
+    "startFrame": 668,
+    "endFrame": 728,
     "text": "and track exact generation costs."
   },
   {
-    "start": 18.398,
-    "end": 19.337,
-    "startFrame": 552,
-    "endFrame": 580,
-    "text": "One clean interface."
-  },
-  {
-    "start": 19.55,
-    "end": 21.758,
-    "startFrame": 587,
-    "endFrame": 653,
+    "start": 24.655,
+    "end": 27.947,
+    "startFrame": 740,
+    "endFrame": 838,
     "text": "Built on Bun with 0 runtime dependencies,"
   },
   {
-    "start": 21.758,
-    "end": 23.965,
-    "startFrame": 653,
-    "endFrame": 719,
+    "start": 27.947,
+    "end": 31.239,
+    "startFrame": 838,
+    "endFrame": 937,
     "text": "56 KB entry point, ~17 ms startup,"
   },
   {
-    "start": 23.965,
-    "end": 24.911,
-    "startFrame": 719,
-    "endFrame": 747,
+    "start": 31.239,
+    "end": 32.65,
+    "startFrame": 937,
+    "endFrame": 980,
     "text": "and 159 tests."
   },
   {
-    "start": 25.125,
-    "end": 27.039,
-    "startFrame": 754,
-    "endFrame": 811,
+    "start": 33.027,
+    "end": 36.16,
+    "startFrame": 991,
+    "endFrame": 1085,
     "text": "Secure by design: sandboxed files,"
   },
   {
-    "start": 27.039,
-    "end": 28.954,
-    "startFrame": 811,
-    "endFrame": 869,
+    "start": 36.16,
+    "end": 39.293,
+    "startFrame": 1085,
+    "endFrame": 1179,
     "text": "SSRF-guarded media, strict spend budgets,"
   },
   {
-    "start": 28.954,
-    "end": 30.486,
-    "startFrame": 869,
-    "endFrame": 915,
-    "text": "and safe, idempotent retries."
+    "start": 39.293,
+    "end": 41.173,
+    "startFrame": 1179,
+    "endFrame": 1235,
+    "text": "safe, idempotent retries."
   },
   {
-    "start": 30.699,
-    "end": 33.697,
-    "startFrame": 921,
-    "endFrame": 1011,
+    "start": 41.549,
+    "end": 45.934,
+    "startFrame": 1246,
+    "endFrame": 1378,
     "text": "66,120+ downloads across Docker, npm, and PyPI."
   },
   {
-    "start": 33.697,
-    "end": 37.98,
-    "startFrame": 1011,
-    "endFrame": 1139,
-    "text": "Version 6.1.1 is live now \u2014 including the GHCR registry."
+    "start": 45.934,
+    "end": 51.57,
+    "startFrame": 1378,
+    "endFrame": 1547,
+    "text": "Version 6.1.1 is live \u2014 including the GHCR registry."
   },
   {
-    "start": 38.193,
-    "end": 39.916,
-    "startFrame": 1146,
-    "endFrame": 1197,
+    "start": 51.947,
+    "end": 54.336,
+    "startFrame": 1558,
+    "endFrame": 1630,
     "text": "Every model. Every modality. One MCP server."
   },
   {
-    "start": 39.916,
-    "end": 42.378,
-    "startFrame": 1197,
-    "endFrame": 1271,
+    "start": 54.336,
+    "end": 57.749,
+    "startFrame": 1630,
+    "endFrame": 1732,
     "text": "Run it with bunx, and star the repo on GitHub."
   }
 ];

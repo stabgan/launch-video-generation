@@ -10,7 +10,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Giving your agent chat, vision, audio, and video usually takes five servers and five API keys.",
+      "text": "Your agent needs chat, vision, audio, and video.",
       "pass": true
     },
     {
@@ -22,7 +22,19 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Now one?",
+      "text": "Usually that's five servers and five API keys.",
+      "pass": true
+    },
+    {
+      "scene": "hook",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 748,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Now one.",
       "pass": true
     },
     {
@@ -70,19 +82,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Inside your agent, inspect screenshots, generate images and video, and run durable async jobs.",
-      "pass": true
-    },
-    {
-      "scene": "workflow",
-      "sentence": 2,
-      "attempt": 1,
-      "seed": 925,
-      "wer": 0.0,
-      "missing": [],
-      "leading_filler": false,
-      "trailing_filler": false,
-      "text": "track exact generation costs through one interface.",
+      "text": "Inside your agent, inspect screenshots, generate images and video, run durable async jobs, and track exact generation costs.",
       "pass": true
     },
     {
@@ -94,19 +94,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Built on Bunn, zero runtime dependencies, 56 kilobyte entry point, 17 millisecond startup.",
-      "pass": true
-    },
-    {
-      "scene": "performance",
-      "sentence": 2,
-      "attempt": 1,
-      "seed": 1022,
-      "wer": 0.0,
-      "missing": [],
-      "leading_filler": false,
-      "trailing_filler": false,
-      "text": "159 tests.",
+      "text": "Built-on BUN, zero runtime dependencies, 56 kilobyte entry point, 17 millisecond startup, 159 tests.",
       "pass": true
     },
     {
@@ -118,19 +106,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "secure by design, sandboxed file access, SSRF guarded media, strict spend budgets,",
-      "pass": true
-    },
-    {
-      "scene": "security",
-      "sentence": 2,
-      "attempt": 1,
-      "seed": 1119,
-      "wer": 0.0,
-      "missing": [],
-      "leading_filler": false,
-      "trailing_filler": false,
-      "text": "safe, idempotent retries.",
+      "text": "secure by design sandboxed files SSRF guarded media strict spend budgets, safe, idempotent retries.",
       "pass": true
     },
     {

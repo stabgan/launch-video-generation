@@ -1,93 +1,89 @@
 WEBVTT
 
 1
-00:00:00.091 --> 00:00:01.521
-Chat, vision, audio, and video
+00:00:00.167 --> 00:00:02.828
+Your agent needs chat, vision, audio, and video.
 
 2
-00:00:01.521 --> 00:00:03.809
-usually takes 5 servers and 5 API keys.
+00:00:02.828 --> 00:00:05.488
+Usually that's 5 servers and 5 API keys.
 
 3
-00:00:03.809 --> 00:00:04.953
-Now, it takes one.
+00:00:05.488 --> 00:00:06.153
+Now, one.
 
 4
-00:00:05.166 --> 00:00:06.450
+00:00:06.530 --> 00:00:08.381
 Meet OpenRouter MCP Multimodal:
 
 5
-00:00:06.450 --> 00:00:08.698
-19 sandboxed tools across 700+ models —
+00:00:08.381 --> 00:00:11.157
+19 sandboxed tools across 700+ models.
 
 6
-00:00:08.698 --> 00:00:10.303
-chat, vision, audio, video, speech,
+00:00:11.157 --> 00:00:13.471
+Chat, vision, audio, video, speech,
 
 7
-00:00:10.303 --> 00:00:11.266
+00:00:13.471 --> 00:00:14.859
 embeddings, rerank, decisions.
 
 8
-00:00:11.266 --> 00:00:12.550
+00:00:14.859 --> 00:00:16.710
 One command, one config.
 
 9
-00:00:12.763 --> 00:00:14.329
+00:00:17.087 --> 00:00:19.085
 Inside your agent: inspect screenshots,
 
 10
-00:00:14.329 --> 00:00:15.581
+00:00:19.085 --> 00:00:20.683
 generate images and video,
 
 11
-00:00:15.581 --> 00:00:16.833
+00:00:20.683 --> 00:00:22.281
 run durable async jobs,
 
 12
-00:00:16.833 --> 00:00:18.398
+00:00:22.281 --> 00:00:24.278
 and track exact generation costs.
 
 13
-00:00:18.398 --> 00:00:19.337
-One clean interface.
-
-14
-00:00:19.550 --> 00:00:21.758
+00:00:24.655 --> 00:00:27.947
 Built on Bun with 0 runtime dependencies,
 
-15
-00:00:21.758 --> 00:00:23.965
+14
+00:00:27.947 --> 00:00:31.239
 56 KB entry point, ~17 ms startup,
 
-16
-00:00:23.965 --> 00:00:24.911
+15
+00:00:31.239 --> 00:00:32.650
 and 159 tests.
 
-17
-00:00:25.125 --> 00:00:27.039
+16
+00:00:33.027 --> 00:00:36.160
 Secure by design: sandboxed files,
 
-18
-00:00:27.039 --> 00:00:28.954
+17
+00:00:36.160 --> 00:00:39.293
 SSRF-guarded media, strict spend budgets,
 
-19
-00:00:28.954 --> 00:00:30.486
-and safe, idempotent retries.
+18
+00:00:39.293 --> 00:00:41.173
+safe, idempotent retries.
 
-20
-00:00:30.699 --> 00:00:33.697
+19
+00:00:41.549 --> 00:00:45.934
 66,120+ downloads across Docker, npm, and PyPI.
 
-21
-00:00:33.697 --> 00:00:37.980
-Version 6.1.1 is live now — including the GHCR registry.
+20
+00:00:45.934 --> 00:00:51.570
+Version 6.1.1 is live — including the GHCR registry.
 
-22
-00:00:38.193 --> 00:00:39.916
+21
+00:00:51.947 --> 00:00:54.336
 Every model. Every modality. One MCP server.
 
-23
-00:00:39.916 --> 00:00:42.378
+22
+00:00:54.336 --> 00:00:57.749
 Run it with bunx, and star the repo on GitHub.

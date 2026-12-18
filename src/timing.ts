@@ -1,39 +1,39 @@
-export const TOTAL_FRAMES = 1335;
+export const TOTAL_FRAMES = 1800;
 export const FPS = 30;
 export const SCENES: Array<{ id: string; startFrame: number; endFrame: number }> = [
   {
     "id": "hook",
     "startFrame": 0,
-    "endFrame": 152
+    "endFrame": 193
   },
   {
     "id": "capabilities",
-    "startFrame": 152,
-    "endFrame": 380
+    "startFrame": 193,
+    "endFrame": 510
   },
   {
     "id": "workflow",
-    "startFrame": 380,
-    "endFrame": 584
+    "startFrame": 510,
+    "endFrame": 737
   },
   {
     "id": "performance",
-    "startFrame": 584,
-    "endFrame": 751
+    "startFrame": 737,
+    "endFrame": 988
   },
   {
     "id": "security",
-    "startFrame": 751,
-    "endFrame": 918
+    "startFrame": 988,
+    "endFrame": 1243
   },
   {
     "id": "traction",
-    "startFrame": 918,
-    "endFrame": 1143
+    "startFrame": 1243,
+    "endFrame": 1555
   },
   {
     "id": "outro",
-    "startFrame": 1143,
-    "endFrame": 1335
+    "startFrame": 1555,
+    "endFrame": 1800
   }
 ];

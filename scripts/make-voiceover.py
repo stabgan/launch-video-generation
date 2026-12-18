@@ -14,19 +14,19 @@ import soundfile as sf
 DEMO = Path(__file__).resolve().parent.parent
 FPS = 30
 SR = 48000
-SCENE_GAP = 0.35
-SENTENCE_GAP = 0.06
-LEAD = 0.15
-TAIL = 0.20
+SCENE_GAP = 0.45
+SENTENCE_GAP = 0.08
+LEAD = 0.20
+TAIL = 0.30
 
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--best-of', type=int, default=4, choices=(1, 2, 3, 4))
+    parser.add_argument('--best-of', type=int, default=1, choices=(1, 2, 3, 4))
     parser.add_argument('--steps', type=int, default=16)
     parser.add_argument('--tone', default='normal')
     parser.add_argument('--seed', type=int, default=697)
-    parser.add_argument('--target', type=float, default=42.5, help='Voice target before the 2s music tail')
+    parser.add_argument('--target', type=float, default=58.0, help='Voice target before the 2s music tail')
     parser.add_argument('--atempo', type=float, default=0.0, help='0 = fit to target')
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--skip-qa', action='store_true', help='Offline emergency only')
@@ -159,6 +159,7 @@ def main():
 
     engine = None
     qa_rows = []
+    final_passes = []
     scene_data = []
     scene_chunks = []
     raw_cursor = LEAD
@@ -216,6 +217,7 @@ def main():
                     break
             if not passed:
                 raise SystemExit(f'ASR QA failed for {scene_id} sentence {sentence_index} after {args.qa_retries} attempts')
+            final_passes.append(True)
             samples, sr = sf.read(clip, dtype='float32')
             if samples.ndim > 1:
                 samples = samples.mean(axis=1)
@@ -253,7 +255,7 @@ def main():
     sf.write(audio_dir / 'voice-precut.wav', combined, SR, subtype='PCM_24')
 
     atempo = args.atempo if args.atempo > 0 else raw_total / args.target
-    if not 0.8 <= atempo <= 1.7:
+    if not 0.8 <= atempo <= 1.25:
         raise SystemExit(f'atempo {atempo:.3f} is outside the safe range')
     print(f'raw={raw_total:.2f}s atempo={atempo:.3f} voice_target={raw_total / atempo:.2f}s', flush=True)
 
@@ -325,7 +327,8 @@ def main():
         'duration': round(voice_duration, 3),
         'filmDuration': round(film_duration, 3),
         'totalFrames': total_frames,
-        'qaPassed': all(row['pass'] for row in qa_rows),
+        'qaPassed': all(final_passes) and len(final_passes) == sum(len(split_sentences(s['spokenText'])) for s in scenes),
+        'qaClipCount': len(final_passes),
         'qa': qa_rows,
         'scenes': timing_scenes,
     }

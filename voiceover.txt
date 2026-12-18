@@ -1,14 +1,14 @@
-Chat, vision, audio, and video
+Your agent needs chat, vision, audio, and video.
 
-usually takes 5 servers and 5 API keys.
+Usually that's 5 servers and 5 API keys.
 
-Now, it takes one.
+Now, one.
 
 Meet OpenRouter MCP Multimodal:
 
-19 sandboxed tools across 700+ models —
+19 sandboxed tools across 700+ models.
 
-chat, vision, audio, video, speech,
+Chat, vision, audio, video, speech,
 
 embeddings, rerank, decisions.
 
@@ -22,8 +22,6 @@ run durable async jobs,
 
 and track exact generation costs.
 
-One clean interface.
-
 Built on Bun with 0 runtime dependencies,
 
 56 KB entry point, ~17 ms startup,
@@ -34,11 +32,11 @@ Secure by design: sandboxed files,
 
 SSRF-guarded media, strict spend budgets,
 
-and safe, idempotent retries.
+safe, idempotent retries.
 
 66,120+ downloads across Docker, npm, and PyPI.
 
-Version 6.1.1 is live now — including the GHCR registry.
+Version 6.1.1 is live — including the GHCR registry.
 
 Every model. Every modality. One MCP server.
 

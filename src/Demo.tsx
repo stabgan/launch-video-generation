@@ -235,8 +235,9 @@ const HOOK_PILLS: Array<{ label: string; icon: IconName; color: string; soft: st
 function HookScene({ f }: { f: number }) {
   const collapse = anim(f, 28, 34, easeInOut);
   const hubA = anim(f, 54, 22);
-  const nowA = anim(f, 108, 18);
-  const tagA = anim(f, 124, 18);
+  const nowStart = CUES.find((c) => c.text.startsWith('Now, one'))?.startFrame ?? 165;
+  const nowA = anim(f, Math.max(0, nowStart - 4), 14);
+  const tagA = anim(f, nowStart + 8, 12);
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <div style={{ position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', opacity: anim(f, 0, 18) }}>

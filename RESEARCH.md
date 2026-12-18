@@ -59,3 +59,7 @@ The chart uses cumulative snapshots from 2026-05-04 to 2026-12-17. npm and Docke
 ## Speed baseline
 
 The speed scene compares the v1 baseline of **47 ms** (Node.js / v5) with the current **~17 ms** (Bun / v6.1), which is about **2.8×** faster. The same verified product facts are **0 runtime dependencies**, a **56 KB** entry point, **~17 ms** startup, and **159 tests**. The scene labels both sides explicitly because the earlier pale bar was not readable after H.264 compression.
+
+## Natural 60-second cut
+
+The 44.5 s v2 edit kept the right structure but pushed Caramel-2 to 1.64×, which sounded too fast. The natural cut keeps the seven-scene storyboard and every v2 visual fix, shortens the script to **127 words / 15 sentences**, and gives it a **58.0 s voice** with a **2.0 s music tail**: a **60.0 s film** at **1.1945×** tempo. The script is written to breathe: strong problem hook, product promise, authentic tool trace, speed proof, four security guarantees, traction, and one star CTA.

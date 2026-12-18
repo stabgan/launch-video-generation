@@ -1,11 +1,11 @@
 [
   {
     "id": "hook",
-    "spokenText": "Giving your agent chat, vision, audio, and video usually takes five servers and five A P I keys. Now, one.",
+    "spokenText": "Your agent needs chat, vision, audio, and video. Usually that's five servers and five A P I keys. Now, one.",
     "captions": [
-      "Chat, vision, audio, and video",
-      "usually takes 5 servers and 5 API keys.",
-      "Now, it takes one."
+      "Your agent needs chat, vision, audio, and video.",
+      "Usually that's 5 servers and 5 API keys.",
+      "Now, one."
     ]
   },
   {
@@ -13,26 +13,25 @@
     "spokenText": "Meet Open Router, M C P multi modal: nineteen sandbox-ed tools, seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command, one config.",
     "captions": [
       "Meet OpenRouter MCP Multimodal:",
-      "19 sandboxed tools across 700+ models —",
-      "chat, vision, audio, video, speech,",
+      "19 sandboxed tools across 700+ models.",
+      "Chat, vision, audio, video, speech,",
       "embeddings, rerank, decisions.",
       "One command, one config."
     ]
   },
   {
     "id": "workflow",
-    "spokenText": "Inside your agent: inspect screenshots, generate images and video, and run durable A sync jobs. Track exact generation costs through one interface.",
+    "spokenText": "Inside your agent: inspect screenshots, generate images and video, run durable A sync jobs, and track exact generation costs.",
     "captions": [
       "Inside your agent: inspect screenshots,",
       "generate images and video,",
       "run durable async jobs,",
-      "and track exact generation costs.",
-      "One clean interface."
+      "and track exact generation costs."
     ]
   },
   {
     "id": "performance",
-    "spokenText": "Built on Bun: zero runtime dependencies, fifty-six kilobyte entry point, seventeen millisecond startup. One hundred fifty-nine tests.",
+    "spokenText": "Built on Bun: zero runtime dependencies, fifty-six kilobyte entry point, seventeen millisecond startup, one hundred fifty-nine tests.",
     "captions": [
       "Built on Bun with 0 runtime dependencies,",
       "56 KB entry point, ~17 ms startup,",
@@ -41,11 +40,11 @@
   },
   {
     "id": "security",
-    "spokenText": "Secure by design: sandbox-ed file access, S S R F guarded media, strict spend budgets. Safe, idempotent retries.",
+    "spokenText": "Secure by design: sandbox-ed files, S S R F guarded media, strict spend budgets, safe, idempotent retries.",
     "captions": [
       "Secure by design: sandboxed files,",
       "SSRF-guarded media, strict spend budgets,",
-      "and safe, idempotent retries."
+      "safe, idempotent retries."
     ]
   },
   {
@@ -53,7 +52,7 @@
     "spokenText": "Over sixty-six thousand one hundred twenty downloads across Docker, N P M, and Pie P I. Version six point one point one is live, including G H C R registry.",
     "captions": [
       "66,120+ downloads across Docker, npm, and PyPI.",
-      "Version 6.1.1 is live now — including the GHCR registry."
+      "Version 6.1.1 is live — including the GHCR registry."
     ]
   },
   {
