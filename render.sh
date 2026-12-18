@@ -23,7 +23,7 @@ FILM_DURATION=$(python3 -c "import json; t=json.load(open('audio/voice-timing.js
 FADE_START=$(python3 -c "import json; t=json.load(open('audio/voice-timing.json')); print(round(t['filmDuration']-1.5,3))")
 ffmpeg -y -hide_banner -loglevel error \
   -i out/video-silent.mp4 -i audio/voice.mp3 -i out/music.wav \
-  -filter_complex "[1:a]aresample=48000,volume=1.0[v];[2:a]aresample=48000,volume=0.12,afade=t=in:st=0:d=0.8,afade=t=out:st=${FADE_START}:d=1.5[m];[v][m]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[a]" \
+  -filter_complex "[1:a]aresample=48000,volume=1.0,asplit=2[v][sc];[2:a]aresample=48000,volume=0.50,afade=t=in:st=0:d=0.8,afade=t=out:st=${FADE_START}:d=1.5[m0];[m0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=10:release=220:makeup=1[m];[v][m]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=7[a]" \
   -map 0:v -map "[a]" -c:v libx264 -preset slow -crf 23 -tune animation -profile:v high -level 4.1 -pix_fmt yuv420p \
   -c:a aac -ar 48000 -ac 2 -b:a 128k -t "${FILM_DURATION}" -movflags +faststart "$OUTPUT_NAME"
 ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 "$OUTPUT_NAME"

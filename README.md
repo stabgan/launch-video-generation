@@ -6,7 +6,7 @@ The first case study is the **OpenRouter MCP Multimodal** launch film. The pipel
 
 ## Reference film
 
-**Watch:** `openrouter-mcp-demo.mp4` — **4.3 MB**, 1920×1080, 30 fps, H.264/AAC, 60 s.  
+**Watch:** `openrouter-mcp-demo.mp4` — **4.5 MB**, 1920×1080, 30 fps, H.264/AAC, 60 s.  
 **Poster:** `poster.png`  
 **Narration:** `audio/voice.mp3` + `audio/voice.vtt`  
 **QA:** `audio/qa-report.json` — 31 clips, all `WER 0.000`.
@@ -17,8 +17,9 @@ The first case study is the **OpenRouter MCP Multimodal** launch film. The pipel
 - **Script:** 121 words / 31 short sentences / 33 caption cues.
 - **Pauses:** **0.35 s** between sentences, **0.45 s** between scenes, 0.20 s lead, 0.30 s tail.
 - **Timing:** 64.75 s raw → 1.1164× `atempo` → **58.0 s voice** + 2.0 s music tail = **60.0 s film**.
-- **Final mix:** **−14.15 LUFS**, **−2.56 dBTP**, **2.10 LU**.
+- **Final mix:** **−14.14 LUFS**, **−2.57 dBTP**, **1.70 LU**.
 - **ASR QA:** 31 clips, all **WER 0.000**; full-mix ASR **WER 1.85%**, no missing critical terms.
+- **Music:** original synthesized bed at **0.50 level** with **sidechain ducking** (8:1) so it is audible in pauses but stays under the voice.
 
 The reference film has seven beats: problem hook, capabilities + config, authentic agent workflow, Bun speed proof, four security cards, traction + availability, and one star CTA.
 

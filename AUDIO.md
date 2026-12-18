@@ -23,6 +23,7 @@
 | **Limiter** | Caps peaks; here 0.95 before the loudness pass. |
 | **loudnorm** | FFmpeg's EBU R128 loudness normalizer; per-clip target `I=-14:TP=-1.0:LRA=7`, final mix target `I=-14:TP=-1.0:LRA=7`. |
 | **amix normalize=0** | Sums voice and music without dividing by the number of inputs, then loudness-normalizes the sum. |
+| **Sidechain ducking** | Music is compressed by the voice signal (8:1) so it lifts in pauses and stays under narration. |
 | **WER** | Word Error Rate between the expected spoken text and the ASR transcript; the gate requires ≤ 5%. |
 | **ASR gate** | Whisper Large v3 Turbo transcribes each clip; the gate retries when WER > 5% or a critical term is missing. |
 
@@ -36,17 +37,17 @@
 6. **Retry loop.** A failed clip is regenerated with a new take up to four attempts. The final male cut passes all **31 clips at WER 0.000**.
 7. **Pacing.** Raw narration is 64.75 s; `atempo=1.1164` brings it to **58.00 s**; the film is **60.00 s** including a 2.0 s music tail.
 8. **Tone and dynamics.** `highpass=70`, −1.2 dB at 220 Hz, +1.2 dB at 3.2 kHz, 2.5:1 compression, limiter 0.95, then `loudnorm=I=-14:TP=-1.0:LRA=7`.
-9. **Music and final mix.** The original music bed is synthesized to `filmDuration` and set at `volume=0.12` (about −18 dB), with a 0.8 s fade-in and a 1.5 s fade-out at the end. `amix` uses `normalize=0`; the sum goes through `loudnorm` to −14 LUFS / −1.0 dBTP. Final AAC is 48 kHz stereo at 128 kbps.
+9. **Music and final mix.** The original music bed is synthesized to `filmDuration` and set at `volume=0.50`, then sidechain-ducked under the voice (`sidechaincompress`: threshold 0.02, ratio 8:1, attack 10 ms, release 220 ms). It fades in over 0.8 s and out over 1.5 s. `amix` uses `normalize=0`; the sum goes through `loudnorm` to −14 LUFS / −1.0 dBTP. Final AAC is 48 kHz stereo at 128 kbps.
 
 ## Measured result
 
-The male-voice master is **60.0 s**, **4.3 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
+The male-voice master is **60.0 s**, **4.5 MB**, 1920×1080, 30 fps, H.264/AAC 48 kHz stereo.
 
 | Measure | Voice master | Final mix |
 | :--- | ---: | ---: |
-| Integrated loudness | −14.76 LUFS | **−14.15 LUFS** |
-| True peak | −0.99 dBTP | **−2.56 dBTP** |
-| Loudness range | 1.70 LU | **2.10 LU** |
+| Integrated loudness | −14.76 LUFS | **−14.14 LUFS** |
+| True peak | −0.99 dBTP | **−2.57 dBTP** |
+| Loudness range | 1.70 LU | **1.70 LU** |
 | Duration | 58.00 s | **60.00 s** |
 | Tempo lift | 1.1164× | — |
 | ASR QA | 31 clips, **WER 0.000**, all critical terms present | — |

@@ -64,6 +64,6 @@ The speed scene compares the v1 baseline of **47 ms** (Node.js / v5) with the cu
 
 The 44.5 s v2 edit pushed Caramel-2 to 1.64× and sounded rushed. The 60 s Caramel female cut slowed it down, but the accent, modulation and sentence pauses were still wrong. The final cut switches to Microsoft Edge TTS **`en-US-GuyNeural`** — a deeper US male — at **+8% rate / −4 Hz pitch**, and rewrites the script into **121 words / 31 short sentences / 33 captions**.
 
-Real pauses now carry the pace: **0.35 s between sentences**, **0.45 s between scenes**, 0.20 s lead and 0.30 s tail. Raw narration is 64.75 s; `atempo=1.1164` brings it to **58.0 s voice**, and a 2.0 s music tail makes a **60.0 s film**. All 31 clips pass ASR QA at **WER 0.000**. The final mix measures **−14.15 LUFS / −2.56 dBTP / 2.10 LU**.
+Real pauses now carry the pace: **0.35 s between sentences**, **0.45 s between scenes**, 0.20 s lead and 0.30 s tail. Raw narration is 64.75 s; `atempo=1.1164` brings it to **58.0 s voice**, and a 2.0 s music tail makes a **60.0 s film**. All 31 clips pass ASR QA at **WER 0.000**. The final mix measures **−14.14 LUFS / −2.57 dBTP / 1.70 LU**, with the music bed at 0.50 and sidechain-ducked under the voice.
 
 See `docs/PUBLIC_SPEAKING.md` for the delivery principles: tension first, one idea per sentence, rule of three, pause before the number, downward inflection, one thing on screen, one ask.
