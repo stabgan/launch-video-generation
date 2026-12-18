@@ -55,3 +55,7 @@ Downloads are from the project's metrics history, captured 2026-12-17:
 - GitHub stars: **105**
 
 The chart uses cumulative snapshots from 2026-05-04 to 2026-12-17. npm and Docker are cumulative all-time values; PyPI is the mirror-inclusive daily series from 2026-07-01, summed through 2026-12-16, matching the snapshot value of 8,990. The final 2026-12-17 snapshot adds the all-channel total of 66,120. The raw chart points are in `src/metrics.ts`.
+
+## Speed baseline
+
+The speed scene compares the v1 baseline of **47 ms** (Node.js / v5) with the current **~17 ms** (Bun / v6.1), which is about **2.8×** faster. The same verified product facts are **0 runtime dependencies**, a **56 KB** entry point, **~17 ms** startup, and **159 tests**. The scene labels both sides explicitly because the earlier pale bar was not readable after H.264 compression.
