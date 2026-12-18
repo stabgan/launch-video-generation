@@ -1,0 +1,19 @@
+Every model. Every modality. One MCP server.
+
+Meet OpenRouter MCP Multimodal: chat, vision, audio, video, speech, embeddings, and decisions — one lean server for your agents.
+
+Nineteen sandboxed tools. Seven hundred plus models. One clean install.
+
+The community is showing up: 66,120 downloads and 105 GitHub stars.
+
+If it helps you, star the repo on GitHub. It really makes a difference.
+
+Ask any model, analyze media, generate images and video, run durable async jobs, and track generation costs.
+
+Built on Bun, with zero runtime dependencies, 17 ms startup, and a 56 KB entry point.
+
+Secure by design: sandboxed files, SSRF-guarded media, strict spend budgets, and safe retries.
+
+Version 6.1.1 is out on npm, PyPI, Docker Hub, and GHCR.
+
+All your models. Every modality. One server. Install it today, and star the repo on GitHub.

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.285 --> 00:00:03.184
+Every model. Every modality. One MCP server.
+
+2
+00:00:03.431 --> 00:00:11.825
+Meet OpenRouter MCP Multimodal: chat, vision, audio, video, speech, embeddings, and decisions — one lean server for your agents.
+
+3
+00:00:12.072 --> 00:00:16.131
+Nineteen sandboxed tools. Seven hundred plus models. One clean install.
+
+4
+00:00:16.378 --> 00:00:21.558
+The community is showing up: 66,120 downloads and 105 GitHub stars.
+
+5
+00:00:21.805 --> 00:00:25.722
+If it helps you, star the repo on GitHub. It really makes a difference.
+
+6
+00:00:25.969 --> 00:00:32.100
+Ask any model, analyze media, generate images and video, run durable async jobs, and track generation costs.
+
+7
+00:00:32.347 --> 00:00:39.143
+Built on Bun, with zero runtime dependencies, 17 ms startup, and a 56 KB entry point.
+
+8
+00:00:39.390 --> 00:00:46.519
+Secure by design: sandboxed files, SSRF-guarded media, strict spend budgets, and safe retries.
+
+9
+00:00:46.767 --> 00:00:52.460
+Version 6.1.1 is out on npm, PyPI, Docker Hub, and GHCR.
+
+10
+00:00:52.707 --> 00:00:58.620
+All your models. Every modality. One server. Install it today, and star the repo on GitHub.
