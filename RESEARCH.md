@@ -11,7 +11,7 @@ This repo is the home for the video pipeline and the research that informs it. T
 | [Impeccable](https://github.com/pbakaus/impeccable) | The final-frame polish checklist: spacing, contrast, alignment, typography and transition rhythm. |
 | [Lemo-Opuscar](https://github.com/lemomo-ai/Lemo) | Reference for cinematic colour looks and title-card pacing. |
 | [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | Reference for repeatable motion-graphics styles; useful for future scene templates. |
-| [Caramel-2](https://github.com/naklecha/caramel-2) | Local female narration: natural pacing, short-line generation, four-take selection. |
+| [Caramel-2](https://github.com/naklecha/caramel-2) | Local female narration: sentence-level generation, phonetic fixes and ASR-checked retries. |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Reference for writing HTML that becomes video; not used because the project is already Remotion-native. |
 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | Reference for timeline-style motion; good future option for long-form explainers. |
 | [Manim](https://github.com/ManimCommunity/manim) | Future option for math-first explainers; not needed for this product film. |
@@ -24,7 +24,7 @@ This repo is the home for the video pipeline and the research that informs it. T
 
 ## What we rejected for this cut
 
-- **Blender / headless Blender** — not installed, and a full 3D pipeline would add render time and file size for a 60-second flat-graphics film. The soft glass orb and aurora backdrop are original SVG/CSS, so the source stays portable and the encode stays small.
+- **Blender / headless Blender** — not installed, and a full 3D pipeline would add render time and file size for a 44.5-second flat-graphics film. The soft glass orb and aurora backdrop are original SVG/CSS, so the source stays portable and the encode stays small.
 - **Manim** — excellent for mathematical animation, unnecessary for a product launch.
 - **Motion Canvas** — a strong alternative engine, but switching would mean rebuilding the scene graph and losing the Remotion still/MP4 pipeline already in place.
 - **Lemo-Opuscar and mg-styles-15** — useful look references, not runtime dependencies. Their ideas were folded into the palette and transition language rather than imported as assets.
@@ -32,9 +32,13 @@ This repo is the home for the video pipeline and the research that informs it. T
 
 ## Colour direction
 
-The launch-film palette is deliberately lower-chroma than the first pass. The background is warm porcelain `#F7F2EA`, with deep ink `#1C1B19`. Supporting shades are muted terracotta `#B36B58`, blush `#E3B8AB`, sage `#637E66`, powder blue `#5F7B95`, soft lilac `#76698B` and butter `#95803F`. The pastel fills are `#F2E1DA`, `#E5EEE4`, `#E5EEF5`, `#EAE5F0` and `#F3EEDD`.
+The launch-film palette is Pastel Editorial: Orchid Paper `#F8F2F7`, Aubergine Ink `#2B2145`, and balanced pastel blocks from Iris `#E3E7FF`, Sky `#DAF2FC`, Jade `#D9F5E8`, Butter `#FFEFC9`, Coral `#FFDDD2`, Rose `#FFDDEC`, Lilac `#EBE0FF` and Berry `#F4DFF9`. Deep inks carry text and numerals; pastel fills carry surfaces. Terminal cards are light (`#FCF9FF` → `#F2ECF7`) rather than dark.
 
-The visual goal is a product launch, not a dashboard: large Poppins 850 statements, generous space, glass panels, slow glass-orb motion, a single editorial chart and two unambiguous GitHub star calls-to-action.
+The visual goal is a product launch, not a dashboard: large Poppins 850 statements, generous space, light terminal cards, a single editorial chart and one unambiguous GitHub star CTA at the outro.
+
+## v2 pacing audit
+
+The v1 cut was 60 s and 9 scenes. v2 cuts the redundant stats slide and the mid-video star ask, removes the `105 stars` callout from traction, uses the unpinned install command everywhere, and ends at 44.5 s with 7 scenes. The chart now uses a true calendar-linear x-axis, `pathLength` line drawing, a separate area clip and independent spring-scaled dots. Captions are phrase-level and confined above the bottom 135 px safe zone. Terminal cards are light, the `mcp.json` card fills the right column, and the scrolling marquee is gone. Security is strictly four cards.
 
 ## X post: MCP token efficiency
 

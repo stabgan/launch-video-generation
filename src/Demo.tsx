@@ -4,47 +4,44 @@ import {
   Easing,
   Img,
   interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import { CUES } from './cues';
-import {
-  CHANNELS,
-  DOWNLOAD_POINTS,
-  MILESTONES,
-  TOTALS,
-} from './metrics';
+import { CHANNELS, DOWNLOAD_POINTS, TOTALS } from './metrics';
+import { SCENES, TOTAL_FRAMES } from './timing';
 
 const C = {
-  bg: '#F7F2EA',
-  bg2: '#EEEAF2',
-  bg3: '#EAF0EB',
-  ink: '#1C1B19',
-  inkSoft: '#4A443F',
-  muted: '#77706A',
-  dim: '#A89E95',
-  line: 'rgba(28,27,25,0.10)',
-  card: 'rgba(255,252,247,0.78)',
-  cardStrong: 'rgba(255,252,247,0.94)',
-  peach: '#E3B8AB',
-  peachDeep: '#B36B58',
-  peachSoft: '#F2E1DA',
-  sky: '#B9CBDD',
-  skyDeep: '#5F7B95',
-  skySoft: '#E5EEF5',
-  mint: '#BFD2C1',
-  mintDeep: '#637E66',
-  mintSoft: '#E5EEE4',
-  lavender: '#C6BBD6',
-  lavenderDeep: '#76698B',
-  lavenderSoft: '#EAE5F0',
-  butter: '#E3D5A8',
-  butterDeep: '#95803F',
-  butterSoft: '#F3EEDD',
-  rose: '#E1BDC6',
-  roseDeep: '#A26370',
-  roseSoft: '#F3E4E8',
+  bg: '#F8F2F7',
+  bg2: '#F2ECF7',
+  bg3: '#EFF6F8',
+  ink: '#2B2145',
+  inkSoft: '#5A5178',
+  muted: '#5A5178',
+  dim: '#6E6588',
+  line: '#E6DDEF',
+  card: 'rgba(255,255,255,0.88)',
+  cardStrong: '#FFFFFF',
+  peach: '#FFDDD2',
+  peachDeep: '#BF3D1A',
+  peachSoft: '#FFDDD2',
+  sky: '#DAF2FC',
+  skyDeep: '#0E729F',
+  skySoft: '#DAF2FC',
+  mint: '#D9F5E8',
+  mintDeep: '#0C7A5B',
+  mintSoft: '#D9F5E8',
+  lavender: '#EBE0FF',
+  lavenderDeep: '#6E3DCE',
+  lavenderSoft: '#EBE0FF',
+  butter: '#FFEFC9',
+  butterDeep: '#9E5E05',
+  butterSoft: '#FFEFC9',
+  rose: '#FFDDEC',
+  roseDeep: '#B83276',
+  roseSoft: '#FFDDEC',
 };
 
 const FONT = 'Poppins, Arial, sans-serif';
@@ -116,9 +113,7 @@ const ICONS: Record<IconName, React.ReactNode> = {
     </>
   ),
   decide: (
-    <>
-      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-    </>
+    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
   ),
   star: (
     <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="currentColor" />
@@ -149,44 +144,26 @@ function Icon({ name, color, size = 28 }: { name: IconName; color: string; size?
 }
 
 function Backdrop({ frame }: { frame: number }) {
-  const drift = (frame * 0.22) % 80;
+  const float = Math.sin(frame / 55) * 10;
   return (
     <AbsoluteFill style={{ background: `linear-gradient(145deg, ${C.bg} 0%, ${C.bg2} 48%, ${C.bg3} 100%)`, overflow: 'hidden' }}>
       <div style={{
         position: 'absolute', inset: 0,
-        background: `radial-gradient(ellipse 980px 680px at 10% 2%, rgba(227,184,171,0.42), transparent 68%),
-          radial-gradient(ellipse 860px 620px at 94% 10%, rgba(185,203,221,0.34), transparent 66%),
-          radial-gradient(ellipse 820px 580px at 72% 96%, rgba(191,210,193,0.32), transparent 68%),
-          radial-gradient(ellipse 760px 520px at 12% 90%, rgba(198,187,214,0.30), transparent 70%)`,
+        background: `radial-gradient(ellipse 1000px 720px at 8% 0%, rgba(255,221,210,0.78), transparent 68%),
+          radial-gradient(ellipse 900px 660px at 96% 8%, rgba(227,231,255,0.72), transparent 66%),
+          radial-gradient(ellipse 850px 600px at 78% 100%, rgba(255,239,201,0.68), transparent 68%),
+          radial-gradient(ellipse 780px 560px at 8% 95%, rgba(235,224,255,0.66), transparent 70%)`,
       }} />
       <div style={{
-        position: 'absolute', width: 1180, height: 1180, left: '50%', top: '50%',
-        borderRadius: '50%', filter: 'blur(86px)', opacity: 0.60,
-        background: 'conic-gradient(from 210deg, rgba(227,184,171,0.26), rgba(198,187,214,0.26), rgba(191,210,193,0.22), rgba(185,203,221,0.24), rgba(227,184,171,0.26))',
-        transform: `translate(-50%, -50%) translate(${Math.sin(frame / 90) * 34}px, ${Math.cos(frame / 110) * 24}px) rotate(${frame * 0.05}deg)`,
+        position: 'absolute', width: 760, height: 760, right: -340, top: -470, borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(227,231,255,0.72) 0%, rgba(235,224,255,0.34) 46%, transparent 70%)',
+        transform: `translateY(${float}px) rotate(${frame * 0.08}deg)`,
       }} />
       <div style={{
-        position: 'absolute', width: 820, height: 820, right: -280, top: -460,
-        borderRadius: '50%', border: '2px solid rgba(118,105,139,0.12)',
-        boxShadow: '0 0 0 70px rgba(255,255,255,0.10), 0 0 0 150px rgba(227,184,171,0.10)',
-        transform: `rotate(${frame * 0.11}deg)`,
+        position: 'absolute', width: 680, height: 680, left: -300, bottom: -420, borderRadius: 210,
+        background: 'linear-gradient(145deg, rgba(217,245,232,0.50), rgba(255,239,201,0.26))',
+        transform: `rotate(${-18 + frame * 0.035}deg)`,
       }} />
-      <div style={{
-        position: 'absolute', width: 560, height: 560, left: -200, bottom: -360,
-        borderRadius: 160, background: 'linear-gradient(145deg, rgba(185,203,221,0.22), rgba(198,187,214,0.16))',
-        transform: `rotate(${-16 + frame * 0.04}deg)`,
-      }} />
-      <div style={{
-        position: 'absolute', inset: -90,
-        backgroundImage: 'linear-gradient(rgba(28,27,25,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(28,27,25,0.028) 1px, transparent 1px)',
-        backgroundSize: '88px 88px', transform: `translateY(${drift}px)`,
-        maskImage: 'radial-gradient(ellipse at center, black 14%, transparent 76%)',
-        WebkitMaskImage: 'radial-gradient(ellipse at center, black 14%, transparent 76%)',
-      }} />
-      <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0, opacity: 0.8 }}>
-        <path d="M-80 760 C 300 540, 630 880, 1030 690 S 1710 530, 2030 610" fill="none" stroke="#D9B3A7" strokeOpacity="0.30" strokeWidth="3" strokeDasharray="14 16" strokeDashoffset={-frame * 0.65} />
-        <path d="M-40 840 C 340 640, 760 940, 1160 750 S 1700 620, 2020 710" fill="none" stroke="#B8C9DA" strokeOpacity="0.26" strokeWidth="2.5" />
-      </svg>
     </AbsoluteFill>
   );
 }
@@ -195,7 +172,7 @@ function BrandBar({ frame }: { frame: number }) {
   return (
     <>
       <div style={{ position: 'absolute', top: 44, left: 64, display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ width: 54, height: 54, borderRadius: 17, overflow: 'hidden', border: '1px solid rgba(25,23,22,0.12)', boxShadow: '0 12px 30px rgba(102,73,58,0.16)' }}>
+        <div style={{ width: 54, height: 54, borderRadius: 17, overflow: 'hidden', border: '1px solid #E6DDEF', boxShadow: '0 12px 30px rgba(43,33,69,0.14)' }}>
           <Img src={staticFile('logo.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <div style={{ fontFamily: FONT, fontSize: 21, fontWeight: 800, letterSpacing: 3.2, color: C.ink }}>
@@ -204,35 +181,32 @@ function BrandBar({ frame }: { frame: number }) {
       </div>
       <div style={{
         position: 'absolute', top: 54, right: 68, padding: '10px 20px', borderRadius: 999,
-        border: '1px solid rgba(47,163,123,0.30)', background: 'rgba(225,247,238,0.92)',
+        border: '1px solid #B7EAD7', background: C.mintSoft,
         color: C.mintDeep, fontFamily: MONO, fontSize: 17, letterSpacing: 1.2, fontWeight: 700,
       }}>● v6.1.1</div>
-      <div style={{ position: 'absolute', left: 64, right: 64, bottom: 30, height: 4, borderRadius: 99, background: 'rgba(25,23,22,0.08)', overflow: 'hidden' }}>
-        <div style={{ width: `${(frame / 1799) * 100}%`, height: '100%', background: `linear-gradient(90deg, ${C.peachDeep}, ${C.lavenderDeep}, ${C.mintDeep})` }} />
+      <div style={{ position: 'absolute', left: 64, right: 64, bottom: 30, height: 4, borderRadius: 99, background: '#E6DDEF', overflow: 'hidden' }}>
+        <div style={{ width: `${(frame / (TOTAL_FRAMES - 1)) * 100}%`, height: '100%', background: `linear-gradient(90deg, ${C.peachDeep}, ${C.lavenderDeep}, ${C.mintDeep})` }} />
       </div>
     </>
   );
 }
 
-function Caption({ time }: { time: number }) {
-  const cue = CUES.find((c) => time >= c.start - 0.06 && time <= c.end + 0.16);
+function Caption({ frame, show }: { frame: number; show: boolean }) {
+  if (!show) return null;
+  const cue = CUES.find((c) => frame >= c.startFrame && frame < c.endFrame);
   if (!cue) return null;
-  const op = Math.min(
-    anim(time, cue.start - 0.06, 0.16),
-    1 - anim(time, cue.end - 0.04, 0.20, easeIn),
-  );
-  const short = cue.end - cue.start < 4.2;
+  const op = Math.min(anim(frame, cue.startFrame, 4), 1 - anim(frame, cue.endFrame - 4, 4, easeIn));
   return (
     <div style={{
       position: 'absolute', left: 0, right: 0, bottom: 58, display: 'flex', justifyContent: 'center',
-      padding: '0 120px', opacity: op, transform: `translateY(${(1 - op) * 10}px)`,
+      padding: '0 120px', opacity: op, transform: `translateY(${(1 - op) * 8}px)`,
     }}>
       <div style={{
-        maxWidth: 1580, padding: short ? '14px 30px' : '15px 32px', borderRadius: 18,
-        background: 'rgba(255,255,255,0.90)', border: '1px solid rgba(25,23,22,0.09)',
-        color: C.ink, fontFamily: FONT, fontSize: short ? 27 : 24, fontWeight: 600,
-        textAlign: 'center', lineHeight: 1.34, boxShadow: '0 14px 40px rgba(92,64,51,0.12)',
-        backdropFilter: 'blur(14px)',
+        maxWidth: 1700, padding: '14px 30px', borderRadius: 18,
+        background: 'rgba(255,255,255,0.94)', border: '1px solid #E6DDEF',
+        color: C.ink, fontFamily: FONT, fontSize: 27, fontWeight: 600,
+        textAlign: 'center', lineHeight: 1.32, boxShadow: '0 14px 38px rgba(43,33,69,0.12)',
+        whiteSpace: 'nowrap',
       }}>{cue.text}</div>
     </div>
   );
@@ -242,64 +216,86 @@ function SceneWindow({ frame, start, end, children }: { frame: number; start: nu
   if (frame < start || frame >= end) return null;
   const f = frame - start;
   const dur = end - start;
-  const opacity = Math.min(
-    anim(f, 0, 14),
-    1 - anim(f, dur - 14, 14, easeIn),
-  );
+  const opacity = Math.min(anim(f, 0, 12), 1 - anim(f, Math.max(0, dur - 12), 12, easeIn));
   return (
-    <AbsoluteFill style={{ opacity, transform: `translateY(${(1 - opacity) * 22}px) scale(${0.992 + opacity * 0.008})` }}>
+    <AbsoluteFill style={{ opacity, transform: `translateY(${(1 - opacity) * 16}px)` }}>
       {children(f)}
     </AbsoluteFill>
   );
 }
 
-function Scene1({ f }: { f: number }) {
-  const words = ['EVERY MODEL.', 'EVERY MODALITY.', 'ONE MCP SERVER.'];
+const HOOK_PILLS: Array<{ label: string; icon: IconName; color: string; soft: string }> = [
+  { label: 'Chat', icon: 'chat', color: C.peachDeep, soft: C.peachSoft },
+  { label: 'Vision', icon: 'vision', color: C.skyDeep, soft: C.skySoft },
+  { label: 'Audio', icon: 'audio', color: C.butterDeep, soft: C.butterSoft },
+  { label: 'Video', icon: 'video', color: C.roseDeep, soft: C.roseSoft },
+  { label: 'Speech', icon: 'speech', color: C.lavenderDeep, soft: C.lavenderSoft },
+];
+
+function HookScene({ f }: { f: number }) {
+  const collapse = anim(f, 28, 34, easeInOut);
+  const hubA = anim(f, 54, 22);
+  const nowA = anim(f, 108, 18);
+  const tagA = anim(f, 124, 18);
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <div style={{ position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', opacity: anim(f, 0, 18) }}>
+        <div style={{ color: C.peachDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>THE OLD WAY · 5 SERVERS + 5 API KEYS</div>
+        <div style={{ color: C.ink, fontSize: 72, fontWeight: 850, letterSpacing: -2.4, marginTop: 8 }}>Five moving parts. One agent.</div>
+      </div>
+      {HOOK_PILLS.map((pill, i) => {
+        const left = 224 + i * 298;
+        const top = 288;
+        const enter = anim(f, i * 4, 14);
+        return (
+          <div key={pill.label} style={{
+            position: 'absolute', left, top, width: 280, height: 136, borderRadius: 24,
+            background: pill.soft, border: `1px solid ${pill.color}33`,
+            boxShadow: '0 14px 34px rgba(43,33,69,0.10)', padding: '17px 18px',
+            opacity: enter * (1 - collapse * 0.92),
+            transform: `translate(${(960 - (left + 140)) * collapse}px, ${(480 - (top + 68)) * collapse}px) scale(${1 - collapse * 0.62})`,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 42, height: 42, borderRadius: 13, background: 'rgba(255,255,255,0.72)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name={pill.icon} color={pill.color} size={24} />
+              </div>
+              <div>
+                <div style={{ color: C.ink, fontSize: 25, fontWeight: 800 }}>{pill.label}</div>
+                <div style={{ color: C.inkSoft, fontSize: 18, marginTop: 1 }}>MCP server</div>
+              </div>
+            </div>
+            <div style={{ marginTop: 13, display: 'flex', alignItems: 'center', gap: 8, color: C.inkSoft, fontFamily: MONO, fontSize: 16 }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: pill.color }} />
+              API key · config · schema
+            </div>
+          </div>
+        );
+      })}
       <div style={{
-        position: 'absolute', width: 1040, height: 1040, borderRadius: '50%', opacity: 0.82,
-        background: 'radial-gradient(circle at 36% 30%, rgba(255,255,255,0.94), rgba(227,184,171,0.42) 34%, rgba(198,187,214,0.20) 58%, transparent 72%)',
-        filter: 'blur(2px)', transform: `translateY(${Math.sin(f / 40) * 10}px) scale(${1 + Math.sin(f / 60) * 0.015})`,
-      }} />
-      <div style={{
-        position: 'absolute', width: 1120, height: 1120, borderRadius: '50%',
-        border: '1px solid rgba(255,255,255,0.72)',
-        boxShadow: '0 0 90px rgba(255,255,255,0.55), inset 0 0 110px rgba(227,184,171,0.18)',
-        opacity: 0.8, transform: `rotate(${f * 0.08}deg)`,
-      }} />
-      <div style={{ position: 'absolute', top: 150, opacity: anim(f, 0, 20), transform: `translateY(${(1 - anim(f, 0, 20)) * 18}px)` }}>
-        <div style={{ width: 126, height: 126, borderRadius: 36, overflow: 'hidden', border: '1px solid rgba(25,23,22,0.10)', boxShadow: '0 22px 60px rgba(102,73,58,0.18)' }}>
+        position: 'absolute', left: 480, top: 442, width: 960, height: 168, borderRadius: 32,
+        background: C.cardStrong, border: '1px solid #E6DDEF', boxShadow: '0 22px 56px rgba(43,33,69,0.14)',
+        opacity: hubA, transform: `translateY(${(1 - hubA) * 20}px) scale(${0.92 + hubA * 0.08})`,
+        display: 'flex', alignItems: 'center', gap: 24, padding: '0 34px',
+      }}>
+        <div style={{ width: 96, height: 96, borderRadius: 28, overflow: 'hidden', border: '1px solid #E6DDEF' }}>
           <Img src={staticFile('logo.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
+        <div>
+          <div style={{ color: C.ink, fontSize: 38, fontWeight: 850, letterSpacing: -1.2 }}>OpenRouter MCP Multimodal</div>
+          <div style={{ color: C.inkSoft, fontFamily: BODY, fontSize: 24, marginTop: 4 }}>one server · one API key · every modality</div>
+        </div>
       </div>
-      <div style={{ marginTop: 70, textAlign: 'center', lineHeight: 0.94, letterSpacing: -4.5 }}>
-        {words.map((word, i) => {
-          const st = i === 0 ? 0 : i === 1 ? 22 : 44;
-          const a = anim(f, st, 18);
-          return (
-            <div key={word} style={{
-              fontSize: 138, fontWeight: 850,
-              background: i === 2
-                ? `linear-gradient(100deg, ${C.peachDeep} 0%, ${C.lavenderDeep} 48%, ${C.mintDeep} 100%)`
-                : `linear-gradient(100deg, ${C.ink} 10%, ${C.inkSoft} 100%)`,
-              WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-              opacity: a, transform: `translateY(${(1 - a) * 30}px) scale(${0.96 + a * 0.04})`,
-            }}>{word}</div>
-          );
-        })}
+      <div style={{ position: 'absolute', top: 632, left: 0, right: 0, textAlign: 'center', opacity: nowA, transform: `translateY(${(1 - nowA) * 18}px)` }}>
+        <div style={{ color: C.ink, fontSize: 104, fontWeight: 850, letterSpacing: -4 }}>Now, one.</div>
       </div>
-      <div style={{ position: 'absolute', bottom: 210, color: C.muted, fontFamily: BODY, fontSize: 30, fontWeight: 500, opacity: anim(f, 62, 18) }}>
-        A new standard for agent tools.
-      </div>
-      <div style={{ position: 'absolute', bottom: 158, display: 'flex', gap: 12, opacity: anim(f, 72, 18) }}>
-        {['chat', 'vision', 'audio', 'video', 'speech', 'embeddings', 'rerank', 'decide'].map((x, i) => (
-          <div key={x} style={{
-            padding: '8px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.66)',
-            border: '1px solid rgba(25,23,22,0.07)', color: C.muted, fontFamily: MONO, fontSize: 14,
-            transform: `translateY(${Math.sin((f - 94) / 12 + i * 0.7) * 3}px)`,
-          }}>{x}</div>
-        ))}
+      <div style={{ position: 'absolute', top: 766, left: 0, right: 0, textAlign: 'center', opacity: tagA }}>
+        <div style={{
+          fontSize: 42, fontWeight: 750, letterSpacing: -1,
+          background: `linear-gradient(100deg, ${C.peachDeep}, ${C.roseDeep}, ${C.lavenderDeep})`,
+          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+        }}>
+          Every model. Every modality. One MCP server.
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -316,157 +312,311 @@ const FEATURES: Array<{ name: string; sub: string; icon: IconName; color: string
   { name: 'Decide', sub: 'calibrated choices', icon: 'decide', color: C.peachDeep, soft: C.peachSoft },
 ];
 
-const TICKER = [
-  'chat_completion', 'analyze_image', 'generate_image', 'analyze_audio', 'generate_audio',
-  'speech_to_text', 'analyze_video', 'generate_video', 'get_video_status', 'embed_text',
-  'rerank_documents', 'decide', 'search_models', 'get_generation', 'health_check',
+const MCP_LINES = [
+  '{',
+  '  "mcpServers": {',
+  '    "openrouter": {',
+  '      "command": "bunx",',
+  '      "args": ["@stabgan/openrouter-mcp-multimodal"],',
+  '      "env": {"OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"}',
+  '    }',
+  '  }',
+  '}',
 ];
 
-function Scene2({ f }: { f: number }) {
-  const titleA = anim(f, 0, 20);
-  const lanes = ['chat', 'vision', 'audio', 'video', 'speech', 'embeddings', 'rerank', 'decisions'];
-  const cmd = 'bunx @stabgan/openrouter-mcp-multimodal@6.1.1';
-  const typed = cmd.slice(0, Math.min(cmd.length, Math.max(0, Math.floor((f - 28) * 0.95))));
+function JsonLine({ text }: { text: string }) {
+  const parts = text.split(/(".*?")/g);
   return (
-    <AbsoluteFill style={{ padding: '150px 88px 150px', fontFamily: FONT }}>
-      <div style={{ width: 1040, opacity: titleA, transform: `translateY(${(1 - titleA) * 22}px)` }}>
-        <div style={{ color: C.peachDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.4 }}>ONE SERVER · EVERY CAPABILITY</div>
-        <div style={{ color: C.ink, fontSize: 82, fontWeight: 850, letterSpacing: -3, lineHeight: 1.01, marginTop: 14 }}>
-          Bring OpenRouter<br />into your agents.
-        </div>
-        <div style={{ color: C.muted, fontSize: 28, lineHeight: 1.45, marginTop: 24, maxWidth: 900 }}>
-          Chat, vision, audio, video, speech, vectors and decisions — one clean MCP interface.
-        </div>
+    <div style={{ color: C.muted, whiteSpace: 'pre' }}>
+      {parts.map((part, i) => {
+        if (!part.startsWith('"')) return <span key={i}>{part}</span>;
+        const key = parts[i + 1]?.trimStart().startsWith(':');
+        return <span key={i} style={{ color: key ? C.skyDeep : C.mintDeep }}>{part}</span>;
+      })}
+    </div>
+  );
+}
+
+function CapabilitiesScene({ f }: { f: number }) {
+  const titleA = anim(f, 0, 18);
+  const mcpA = anim(f, 10, 20);
+  return (
+    <AbsoluteFill style={{ padding: '142px 80px 160px', fontFamily: FONT }}>
+      <div style={{ opacity: titleA, transform: `translateY(${(1 - titleA) * 18}px)` }}>
+        <div style={{ color: C.peachDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>CAPABILITIES + CONFIG</div>
+        <div style={{ color: C.ink, fontSize: 66, fontWeight: 850, letterSpacing: -2.2, marginTop: 8 }}>One server. Every capability.</div>
       </div>
-      <div style={{ position: 'absolute', left: 88, top: 510, width: 1020, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 15 }}>
+      <div style={{ position: 'absolute', left: 80, top: 310, width: 1000, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
         {FEATURES.map((feature, i) => {
-          const a = anim(f, 8 + i * 4, 16);
+          const a = anim(f, 10 + i * 3, 14);
           return (
             <div key={feature.name} style={{
-              padding: '17px 17px 16px', borderRadius: 20, background: feature.soft,
+              height: 150, padding: '14px 15px', borderRadius: 20, background: feature.soft,
               border: `1px solid ${feature.color}30`, opacity: a,
-              transform: `translateY(${(1 - a) * 22}px) scale(${0.96 + a * 0.04})`,
-              boxShadow: '0 12px 30px rgba(92,64,51,0.08)',
+              transform: `translateY(${(1 - a) * 16}px)`,
             }}>
-              <div style={{
-                width: 44, height: 44, borderRadius: 14, background: 'rgba(255,255,255,0.72)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                border: `1px solid ${feature.color}26`,
-              }}>
-                <Icon name={feature.icon} color={feature.color} size={25} />
+              <div style={{ width: 38, height: 38, borderRadius: 12, background: 'rgba(255,255,255,0.78)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${feature.color}26` }}>
+                <Icon name={feature.icon} color={feature.color} size={22} />
               </div>
-              <div style={{ color: C.ink, fontSize: 23, fontWeight: 800, marginTop: 13 }}>{feature.name}</div>
-              <div style={{ color: C.inkSoft, fontFamily: BODY, fontSize: 15, marginTop: 4 }}>{feature.sub}</div>
+              <div style={{ color: C.ink, fontSize: 26, fontWeight: 800, marginTop: 8 }}>{feature.name}</div>
+              <div style={{ color: C.inkSoft, fontFamily: FONT, fontSize: 20, marginTop: 2 }}>{feature.sub}</div>
             </div>
           );
         })}
       </div>
       <div style={{
-        position: 'absolute', right: 76, top: 190, width: 620, padding: '24px 26px', borderRadius: 26,
-        background: 'linear-gradient(160deg, #211E31 0%, #171521 100%)',
-        border: '1px solid rgba(25,23,22,0.18)', boxShadow: '0 24px 70px rgba(66,44,80,0.24)',
-        opacity: anim(f, 8, 22), transform: `rotate(${(1 - anim(f, 8, 22)) * 1.2}deg) translateY(${(1 - anim(f, 8, 22)) * 18}px)`,
+        position: 'absolute', left: 80, top: 650, display: 'flex', gap: 12,
+        opacity: anim(f, 34, 18),
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.peachDeep }} />
-          <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.butter }} />
-          <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.mint }} />
-          <span style={{ color: '#AFA7C8', fontFamily: MONO, fontSize: 15, marginLeft: 8 }}>TERMINAL</span>
-        </div>
-        <div style={{ color: C.mint, fontFamily: MONO, fontSize: 21, marginTop: 20, lineHeight: 1.5 }}>
-          $ {typed}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>▋</span>
-        </div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 22, flexWrap: 'wrap' }}>
-          {['19 tools', '700+ models', '1 install'].map((x, i) => (
-            <div key={x} style={{
-              padding: '9px 13px', borderRadius: 10, background: 'rgba(255,255,255,0.09)',
-              color: i === 0 ? C.peach : i === 1 ? C.sky : C.mint, fontFamily: MONO, fontSize: 15,
-              opacity: anim(f, 50 + i * 5, 15),
-            }}>{x}</div>
-          ))}
-        </div>
-        <div style={{ marginTop: 26, color: '#C8C0DB', fontFamily: BODY, fontSize: 20, lineHeight: 1.45, opacity: anim(f, 68, 18) }}>
-          One install. One interface. Every modality your agents need.
-        </div>
-      </div>
-      <div style={{
-        position: 'absolute', left: 88, right: 88, bottom: 150, height: 48, overflow: 'hidden',
-        opacity: anim(f, 68, 20),
-        maskImage: 'linear-gradient(90deg, transparent, black 10%, black 90%, transparent)',
-        WebkitMaskImage: 'linear-gradient(90deg, transparent, black 10%, black 90%, transparent)',
-      }}>
-        <div style={{ display: 'flex', gap: 14, transform: `translateX(${-((f * 2.4) % 1500)}px)`, whiteSpace: 'nowrap' }}>
-          {[...TICKER, ...TICKER].map((name, i) => (
-            <div key={i} style={{
-              padding: '10px 18px', borderRadius: 12, background: 'rgba(255,255,255,0.72)',
-              border: '1px solid rgba(25,23,22,0.08)', color: C.muted, fontFamily: MONO, fontSize: 16,
-            }}>{name}</div>
-          ))}
-        </div>
-      </div>
-      <div style={{ position: 'absolute', left: 88, bottom: 208, display: 'flex', gap: 10, opacity: anim(f, 40, 18) }}>
-        {lanes.map((x, i) => (
-          <span key={x} style={{
-            width: 8, height: 8, borderRadius: '50%',
-            background: [C.peachDeep, C.skyDeep, C.butterDeep, C.roseDeep, C.lavenderDeep, C.mintDeep, C.skyDeep, C.peachDeep][i],
-          }} />
+        {['19 sandboxed tools', '700+ models', '1 install'].map((x, i) => (
+          <div key={x} style={{
+            padding: '12px 18px', borderRadius: 999, background: i === 0 ? C.peachSoft : i === 1 ? C.skySoft : C.mintSoft,
+            border: `1px solid ${i === 0 ? C.peachDeep : i === 1 ? C.skyDeep : C.mintDeep}30`,
+            color: i === 0 ? C.peachDeep : i === 1 ? C.skyDeep : C.mintDeep,
+            fontFamily: FONT, fontSize: 22, fontWeight: 750,
+          }}>{x}</div>
         ))}
       </div>
+      <div style={{
+        position: 'absolute', right: 80, top: 310, width: 680, height: 138, borderRadius: 26,
+        background: 'linear-gradient(160deg, #FCF9FF 0%, #F2ECF7 100%)',
+        border: '1px solid #E6DDEF', boxShadow: '0 20px 50px rgba(110,61,206,0.14)',
+        opacity: mcpA, transform: `translateY(${(1 - mcpA) * 18}px)`,
+        fontFamily: MONO,
+      }}>
+        <div style={{ height: 48, display: 'flex', alignItems: 'center', gap: 9, padding: '0 20px', background: '#FFFFFF', borderBottom: '1px solid #E6DDEF', borderRadius: '26px 26px 0 0' }}>
+          <span style={{ width: 10, height: 10, borderRadius: '50%', background: C.peachDeep }} />
+          <span style={{ width: 10, height: 10, borderRadius: '50%', background: C.butterDeep }} />
+          <span style={{ width: 10, height: 10, borderRadius: '50%', background: C.mintDeep }} />
+          <span style={{ marginLeft: 10, color: C.muted, fontSize: 16 }}>TERMINAL</span>
+        </div>
+        <div style={{ padding: '28px 22px 0', color: C.ink, fontSize: 19, whiteSpace: 'nowrap' }}>
+          $ bunx @stabgan/openrouter-mcp-multimodal
+        </div>
+      </div>
+      <div style={{
+        position: 'absolute', right: 80, top: 468, width: 680, height: 360, borderRadius: 26,
+        background: C.cardStrong, border: '1px solid #E6DDEF', boxShadow: '0 20px 50px rgba(43,33,69,0.10)',
+        opacity: mcpA, transform: `translateY(${(1 - mcpA) * 20}px)`, overflow: 'hidden',
+      }}>
+        <div style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 22px', background: '#F2ECF7', borderBottom: '1px solid #E6DDEF' }}>
+          <span style={{ color: C.ink, fontFamily: MONO, fontSize: 18, fontWeight: 700 }}>mcp.json</span>
+          <span style={{ color: C.muted, fontFamily: FONT, fontSize: 16 }}>one clean config</span>
+        </div>
+        <div style={{ padding: '18px 22px', fontFamily: MONO, fontSize: 18, lineHeight: 1.42 }}>
+          {MCP_LINES.map((line, i) => <JsonLine key={i} text={line} />)}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 }
 
-function Scene3({ f }: { f: number }) {
+const WORKFLOW_LINES = [
+  { t: 'Claude Code  › analyze_image ./screenshot.png', c: C.peachDeep, at: 0 },
+  { t: '  vision    ✓ OCR 128 lines · low-contrast UI issue', c: C.mintDeep, at: 16 },
+  { t: '  cost      $0.0011', c: C.muted, at: 24 },
+  { t: '› generate_image "isometric launch icon"', c: C.skyDeep, at: 34 },
+  { t: '  image     ✓ ./out/launch-icon.png · cost $0.04', c: C.mintDeep, at: 50 },
+  { t: '› generate_video "orbital sunrise"', c: C.roseDeep, at: 64 },
+  { t: '  video     ✓ job_id "vid_832" · queued', c: C.lavenderDeep, at: 78 },
+  { t: '  poll      ✓ status "completed" · cost $0.42', c: C.mintDeep, at: 92 },
+  { t: '› get_generation "vid_832"', c: C.butterDeep, at: 104 },
+  { t: '  usage     ✓ video output · 8.0 s', c: C.mintDeep, at: 116 },
+];
+
+function WorkflowScene({ f }: { f: number }) {
+  const titleA = anim(f, 0, 18);
+  const stages = [0, 28, 56, 84];
+  const active = stages.reduce((acc, stage, index) => (f >= stage ? index : acc), 0);
   const cards = [
-    { big: '19', label: 'SANDBOXED TOOLS', sub: 'one clean interface', color: C.peachDeep, soft: C.peachSoft, at: 0 },
-    { big: '700+', label: 'MODELS', sub: 'chat · vision · audio · video', color: C.skyDeep, soft: C.skySoft, at: 30 },
-    { big: '1', label: 'CLEAN INSTALL', sub: 'bunx or uvx', color: C.mintDeep, soft: C.mintSoft, at: 60 },
+    { name: 'VISION', sub: 'OCR + UI issue', color: C.peachDeep, soft: C.peachSoft, icon: 'vision' as IconName },
+    { name: 'IMAGE', sub: 'isometric launch icon', color: C.skyDeep, soft: C.skySoft, icon: 'vision' as IconName },
+    { name: 'VIDEO', sub: 'job vid_832 · completed', color: C.roseDeep, soft: C.roseSoft, icon: 'video' as IconName },
+    { name: 'ASYNC JOBS', sub: 'poll + exact cost', color: C.lavenderDeep, soft: C.lavenderSoft, icon: 'spark' as IconName },
   ];
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
-      <div style={{ textAlign: 'center', opacity: anim(f, 0, 18), transform: `translateY(${(1 - anim(f, 0, 18)) * 18}px)` }}>
-        <div style={{ color: C.lavenderDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.5 }}>SMALL SURFACE · HUGE RANGE</div>
-        <div style={{ color: C.ink, fontSize: 64, fontWeight: 850, letterSpacing: -2.2, marginTop: 8 }}>Everything you need. Nothing you don't.</div>
+    <AbsoluteFill style={{ padding: '142px 80px 160px', fontFamily: FONT }}>
+      <div style={{ opacity: titleA, transform: `translateY(${(1 - titleA) * 18}px)` }}>
+        <div style={{ color: C.skyDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>AUTHENTIC MCP TRACE</div>
+        <div style={{ color: C.ink, fontSize: 66, fontWeight: 850, letterSpacing: -2.2, marginTop: 8 }}>Inside your agent.</div>
       </div>
-      <div style={{ display: 'flex', gap: 28, marginTop: 42 }}>
-        {cards.map((card) => {
-          const a = anim(f, card.at, 18);
-          return (
-            <div key={card.label} style={{
-              width: 500, height: 480, borderRadius: 30, padding: '44px 34px',
-              background: `linear-gradient(155deg, ${card.soft} 0%, rgba(255,255,255,0.92) 72%)`,
-              border: `1px solid ${card.color}30`, boxShadow: '0 22px 58px rgba(92,64,51,0.11)',
-              textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 38}px) scale(${0.95 + a * 0.05})`,
-            }}>
-              <div style={{
-                fontSize: 176, fontWeight: 850, letterSpacing: -7, lineHeight: 0.95,
-                color: card.color,
-              }}>{card.big}</div>
-              <div style={{ marginTop: 22, color: C.ink, fontSize: 29, fontWeight: 800, letterSpacing: 2 }}>{card.label}</div>
-              <div style={{ marginTop: 14, color: C.muted, fontFamily: BODY, fontSize: 20 }}>{card.sub}</div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ marginTop: 30, color: C.muted, fontFamily: MONO, fontSize: 20, opacity: anim(f, 85, 18) }}>
-        $ bunx @stabgan/openrouter-mcp-multimodal
+      <div style={{ display: 'flex', gap: 30, marginTop: 28 }}>
+        <div style={{
+          width: 1030, height: 610, borderRadius: 28, background: 'linear-gradient(160deg, #FCF9FF 0%, #F2ECF7 100%)',
+          border: '1px solid #E6DDEF', boxShadow: '0 24px 58px rgba(110,61,206,0.14)',
+          overflow: 'hidden', opacity: anim(f, 0, 20), transform: `translateY(${(1 - anim(f, 0, 20)) * 18}px)`,
+          fontFamily: MONO,
+        }}>
+          <div style={{ height: 56, display: 'flex', alignItems: 'center', gap: 10, padding: '0 24px', background: '#FFFFFF', borderBottom: '1px solid #E6DDEF' }}>
+            <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.peachDeep }} />
+            <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.butterDeep }} />
+            <span style={{ width: 11, height: 11, borderRadius: '50%', background: C.mintDeep }} />
+            <span style={{ marginLeft: 12, color: C.muted, fontSize: 16 }}>openrouter-mcp — MCP host</span>
+          </div>
+          <div style={{ padding: '22px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {WORKFLOW_LINES.map((line, i) => {
+              const a = anim(f, line.at, 12);
+              return (
+                <div key={i} style={{ color: line.c, fontSize: 19, lineHeight: 1.35, opacity: a, transform: `translateX(${(1 - a) * 10}px)` }}>
+                  {line.t}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div style={{ width: 650, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+          {cards.map((card, i) => {
+            const a = anim(f, i * 14, 16);
+            const on = i === active;
+            return (
+              <div key={card.name} style={{
+                height: 292, borderRadius: 26, padding: '22px 20px', background: card.soft,
+                border: `2px solid ${on ? card.color : `${card.color}26`}`,
+                boxShadow: on ? `0 18px 44px ${card.color}22` : '0 12px 30px rgba(43,33,69,0.07)',
+                opacity: a, transform: `translateY(${(1 - a) * 20}px) scale(${on ? 1.02 : 1})`,
+              }}>
+                <div style={{ width: 52, height: 52, borderRadius: 17, background: 'rgba(255,255,255,0.76)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${card.color}28` }}>
+                  <Icon name={card.icon} color={card.color} size={29} />
+                </div>
+                <div style={{ color: C.ink, fontSize: 27, fontWeight: 850, letterSpacing: 0.8, marginTop: 18 }}>{card.name}</div>
+                <div style={{ color: C.inkSoft, fontFamily: FONT, fontSize: 21, marginTop: 8, lineHeight: 1.3 }}>{card.sub}</div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </AbsoluteFill>
   );
 }
 
-const SERIES = DOWNLOAD_POINTS.map((p) => ({ ...p, t: Date.parse(p.date) }));
-const CHART_W = 1130;
-const CHART_H = 470;
-const CHART = { w: CHART_W, h: CHART_H, pl: 86, pr: 34, pt: 42, pb: 56 };
-const MAX_DOWNLOADS = 70000;
-const MIN_T = SERIES[0].t;
-const MAX_T = SERIES[SERIES.length - 1].t;
+function SpeedScene({ f }: { f: number }) {
+  const titleA = anim(f, 0, 18);
+  const bar1 = anim(f, 18, 26, easeInOut);
+  const bar2 = anim(f, 38, 26, easeInOut);
+  const stats = [
+    { big: '0', label: 'runtime deps', color: C.mintDeep, soft: C.mintSoft, at: 4 },
+    { big: '56 KB', label: 'entry point', color: C.lavenderDeep, soft: C.lavenderSoft, at: 20 },
+    { big: '2.8×', label: 'faster startup', color: C.skyDeep, soft: C.skySoft, at: 36 },
+    { big: '159', label: 'tests', color: C.butterDeep, soft: C.butterSoft, at: 52 },
+  ];
+  return (
+    <AbsoluteFill style={{ padding: '142px 100px 160px', fontFamily: FONT }}>
+      <div style={{ opacity: titleA }}>
+        <div style={{ color: C.mintDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>BUILT FOR SPEED</div>
+        <div style={{ color: C.ink, fontSize: 72, fontWeight: 850, letterSpacing: -2.4, marginTop: 8 }}>Born lean. Built on Bun.</div>
+      </div>
+      <div style={{ display: 'flex', gap: 54, marginTop: 36 }}>
+        <div style={{ width: 790, opacity: anim(f, 0, 20), transform: `translateY(${(1 - anim(f, 0, 20)) * 18}px)` }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+            <div style={{ fontSize: 204, fontWeight: 850, letterSpacing: -8, lineHeight: 0.9, color: C.ink }}>~17</div>
+            <div style={{ fontSize: 64, fontWeight: 800, color: C.mintDeep }}>ms</div>
+          </div>
+          <div style={{ color: C.muted, fontFamily: BODY, fontSize: 25, marginTop: 2 }}>initialize + tools/list · median startup</div>
+          <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: C.ink, fontSize: 20, fontWeight: 700, marginBottom: 7 }}><span>Before (Node.js / v5): 47 ms</span><span>47 ms</span></div>
+              <div style={{ height: 32, background: '#E2E8F0', borderRadius: 10, overflow: 'hidden' }}>
+                <div style={{ width: `${bar1 * 100}%`, height: '100%', background: '#94A3B8', borderRadius: 10 }} />
+              </div>
+            </div>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: C.ink, fontSize: 20, fontWeight: 700, marginBottom: 7 }}><span>Now (Bun / v6.1): ~17 ms</span><span>~17 ms</span></div>
+              <div style={{ height: 32, background: C.mintSoft, borderRadius: 10, overflow: 'hidden' }}>
+                <div style={{ width: `${bar2 * 36.2}%`, height: '100%', background: `linear-gradient(90deg, ${C.mintDeep}, ${C.skyDeep})`, borderRadius: 10 }} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+          {stats.map((stat) => {
+            const a = anim(f, stat.at, 18);
+            return (
+              <div key={stat.label} style={{
+                minHeight: 232, borderRadius: 28, background: stat.soft,
+                border: `1px solid ${stat.color}30`, padding: '26px 24px',
+                opacity: a, transform: `translateY(${(1 - a) * 20}px)`,
+              }}>
+                <div style={{ fontSize: 62, fontWeight: 850, letterSpacing: -2, color: stat.color }}>{stat.big}</div>
+                <div style={{ marginTop: 12, color: C.ink, fontSize: 26, fontWeight: 800 }}>{stat.label}</div>
+                <div style={{ marginTop: 12, width: 44, height: 6, borderRadius: 6, background: stat.color, opacity: 0.7 }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}
 
+function SecurityScene({ f }: { f: number }) {
+  const titleA = anim(f, 0, 18);
+  const rows = [
+    { title: 'Sandboxed files', sub: 'reads, writes & secret names guarded', color: C.peachDeep, soft: C.peachSoft, at: 2 },
+    { title: 'SSRF-guarded media', sub: 'pinned DNS, private ranges, redirect checks', color: C.skyDeep, soft: C.skySoft, at: 24 },
+    { title: 'Strict spend budgets', sub: 'serialized paid calls, pending video guard', color: C.mintDeep, soft: C.mintSoft, at: 46 },
+    { title: 'Safe idempotent retries', sub: 'ambiguous paid POSTs never replayed', color: C.butterDeep, soft: C.butterSoft, at: 60 },
+  ];
+  const shield = anim(f, 0, 24, easeInOut);
+  return (
+    <AbsoluteFill style={{ padding: '142px 100px 160px', fontFamily: FONT }}>
+      <div style={{ display: 'flex', gap: 80, alignItems: 'center', height: '100%' }}>
+        <div style={{ width: 560, opacity: anim(f, 0, 20), transform: `translateY(${(1 - anim(f, 0, 20)) * 20}px)` }}>
+          <div style={{ color: C.lavenderDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>SECURE BY DESIGN</div>
+          <div style={{ color: C.ink, fontSize: 78, fontWeight: 850, letterSpacing: -2.6, lineHeight: 1.02, marginTop: 10 }}>Trust is<br />a feature.</div>
+          <div style={{ marginTop: 28, width: 300, height: 300, position: 'relative' }}>
+            <div style={{ position: 'absolute', inset: 14, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,221,210,0.48), rgba(255,239,201,0.22) 60%, transparent 72%)' }} />
+            <svg width="300" height="300" viewBox="0 0 330 330">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#BF3D1A" />
+                  <stop offset="50%" stopColor="#B83276" />
+                  <stop offset="100%" stopColor="#6E3DCE" />
+                </linearGradient>
+              </defs>
+              <path d="M165 24 L272 68 V160 C272 230 222 281 165 306 C108 281 58 230 58 160 V68 Z" fill="rgba(255,255,255,0.66)" stroke="url(#shieldGrad)" strokeWidth="8" />
+              <path d="M112 160 L149 198 L222 117" fill="none" stroke={C.mintDeep} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="260" strokeDashoffset={260 - shield * 260} />
+            </svg>
+          </div>
+        </div>
+        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+          {rows.map((row) => {
+            const a = anim(f, row.at, 16);
+            return (
+              <div key={row.title} style={{
+                minHeight: 268, padding: '26px 26px', borderRadius: 26, background: row.soft,
+                border: `1px solid ${row.color}30`, opacity: a, transform: `translateY(${(1 - a) * 20}px)`,
+                boxShadow: '0 14px 34px rgba(43,33,69,0.08)',
+              }}>
+                <div style={{ width: 48, height: 48, borderRadius: 16, background: 'rgba(255,255,255,0.78)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${row.color}38` }}>
+                  <Icon name="check" color={row.color} size={26} />
+                </div>
+                <div style={{ color: C.ink, fontSize: 29, fontWeight: 850, marginTop: 18 }}>{row.title}</div>
+                <div style={{ color: C.inkSoft, fontFamily: FONT, fontSize: 21, lineHeight: 1.32, marginTop: 8 }}>{row.sub}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+const MONTH_INDEX = (date: string) => {
+  const d = new Date(`${date}T00:00:00Z`);
+  return (d.getUTCFullYear() - 2026) * 12 + d.getUTCMonth() - 4 + (d.getUTCDate() - 1) / 30;
+};
+const MAY = 0;
+const DEC = 7.6;
+const CHART = { w: 1030, h: 400, pl: 64, pr: 24, pt: 28, pb: 44 };
+const PLOT_W = CHART.w - CHART.pl - CHART.pr;
+const PLOT_H = CHART.h - CHART.pt - CHART.pb;
+const MAX_DOWNLOADS = 70000;
+
+const SERIES = DOWNLOAD_POINTS.map((p) => ({ ...p, month: MONTH_INDEX(p.date) }));
 const PLOT = SERIES.map((p) => {
-  const x = CHART.pl + ((p.t - MIN_T) / (MAX_T - MIN_T)) * (CHART.w - CHART.pl - CHART.pr);
-  const y = CHART.pt + (1 - p.total / MAX_DOWNLOADS) * (CHART.h - CHART.pt - CHART.pb);
-  return { ...p, x, y };
+  const x = CHART.pl + ((p.month - MAY) / (DEC - MAY)) * PLOT_W;
+  const y = CHART.pt + (1 - p.total / MAX_DOWNLOADS) * PLOT_H;
+  return { ...p, x, y, xRatio: (x - CHART.pl) / PLOT_W };
 });
 
 function smoothPath(points: Array<{ x: number; y: number }>) {
@@ -488,535 +638,241 @@ function smoothPath(points: Array<{ x: number; y: number }>) {
 
 const LINE_PATH = smoothPath(PLOT);
 const AREA_PATH = `${LINE_PATH} L ${PLOT[PLOT.length - 1].x.toFixed(2)} ${CHART.h - CHART.pb} L ${PLOT[0].x.toFixed(2)} ${CHART.h - CHART.pb} Z`;
-const SEGMENTS = PLOT.slice(1).map((p, i) => {
-  const a = PLOT[i];
-  return { a, b: p, len: Math.hypot(p.x - a.x, p.y - a.y) };
-});
-const TOTAL_LEN = SEGMENTS.reduce((sum, s) => sum + s.len, 0);
+const MONTH_TICKS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, month) => ({
+  label,
+  x: CHART.pl + ((month - MAY) / (DEC - MAY)) * PLOT_W,
+}));
 
-function pointAtProgress(progress: number) {
-  let target = Math.max(0, Math.min(1, progress)) * TOTAL_LEN;
-  for (const seg of SEGMENTS) {
-    if (target <= seg.len) {
-      const t = seg.len === 0 ? 0 : target / seg.len;
-      return { x: seg.a.x + (seg.b.x - seg.a.x) * t, y: seg.a.y + (seg.b.y - seg.a.y) * t };
-    }
-    target -= seg.len;
-  }
-  return { x: PLOT[PLOT.length - 1].x, y: PLOT[PLOT.length - 1].y };
-}
-
-const X_TICKS = [
-  { label: 'May', date: '2026-05-04' },
-  { label: 'Jul', date: '2026-07-06' },
-  { label: 'Aug', date: '2026-08-27' },
-  { label: 'Oct', date: '2026-10-22' },
-  { label: 'Dec', date: '2026-12-17' },
-].map((tick) => {
-  const t = Date.parse(tick.date);
-  return {
-    ...tick,
-    x: CHART.pl + ((t - MIN_T) / (MAX_T - MIN_T)) * (CHART.w - CHART.pl - CHART.pr),
-  };
-});
-
-function GrowthChart({ f }: { f: number }) {
-  const a = anim(f, 0, 20);
-  const draw = anim(f, 8, 88, easeInOut);
-  const dot = pointAtProgress(draw);
-  const showDot = draw > 0.015;
+function DownloadsChart({ f, fps }: { f: number; fps: number }) {
+  const a = anim(f, 0, 16);
+  const lineProgress = anim(f, 6, 76, easeInOut);
+  const lineStart = 6;
+  const lineDuration = 76;
   return (
     <div style={{
-      width: 1180, height: 610, borderRadius: 30, padding: '24px 24px 18px',
-      background: C.card, border: '1px solid rgba(25,23,22,0.09)',
-      boxShadow: '0 24px 68px rgba(92,64,51,0.12)', opacity: a,
-      transform: `translateY(${(1 - a) * 30}px)`,
+      width: 1030, height: 512, borderRadius: 30, padding: '22px 22px 16px',
+      background: C.cardStrong, border: '1px solid #E6DDEF',
+      boxShadow: '0 22px 56px rgba(43,33,69,0.11)', opacity: a,
+      transform: `translateY(${(1 - a) * 20}px)`,
     }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '0 8px' }}>
         <div>
-          <div style={{ color: C.peachDeep, fontFamily: FONT, fontSize: 18, fontWeight: 700, letterSpacing: 2.6 }}>CUMULATIVE DOWNLOADS</div>
-          <div style={{ color: C.ink, fontFamily: FONT, fontSize: 32, fontWeight: 800, letterSpacing: -0.8, marginTop: 4 }}>The community is showing up.</div>
+          <div style={{ color: C.peachDeep, fontFamily: FONT, fontSize: 18, fontWeight: 750, letterSpacing: 2.4 }}>CUMULATIVE DOWNLOADS</div>
+          <div style={{ color: C.ink, fontFamily: FONT, fontSize: 32, fontWeight: 850, letterSpacing: -0.8, marginTop: 3 }}>The community is showing up.</div>
         </div>
         <div style={{ display: 'flex', gap: 8, paddingTop: 2 }}>
-          {MILESTONES.filter((m) => m.label !== 'Jul').map((m, i) => (
-            <div key={m.date} style={{
-              padding: '7px 11px', borderRadius: 10, background: i === 3 ? C.peachSoft : 'rgba(238,234,242,0.72)',
-              border: `1px solid ${i === 3 ? 'rgba(179,107,88,0.26)' : 'rgba(118,105,139,0.16)'}`,
-              color: i === 3 ? C.peachDeep : C.inkSoft, fontFamily: MONO, fontSize: 14, fontWeight: 600,
-            }}>{m.label} · {m.value.toLocaleString('en-US')}</div>
+          {[['May', '4,831'], ['Aug', '21,914'], ['Oct', '39,862'], ['Dec', '66,120']].map(([month, value], i) => (
+            <div key={month} style={{
+              padding: '7px 10px', borderRadius: 10,
+              background: i === 3 ? C.peachSoft : C.lavenderSoft,
+              border: `1px solid ${i === 3 ? '#FFC4B4' : '#D6C2FF'}`,
+              color: i === 3 ? C.peachDeep : C.lavenderDeep,
+              fontFamily: MONO, fontSize: 14, fontWeight: 650,
+            }}>{month} · {value}</div>
           ))}
         </div>
       </div>
-      <svg width={CHART.w} height={CHART.h} viewBox={`0 0 ${CHART.w} ${CHART.h}`} style={{ marginTop: 12 }}>
+      <svg width={CHART.w} height={CHART.h} viewBox={`0 0 ${CHART.w} ${CHART.h}`} style={{ marginTop: 10 }}>
         <defs>
           <linearGradient id="downloadArea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#B36B58" stopOpacity="0.24" />
-            <stop offset="58%" stopColor="#D9B3A7" stopOpacity="0.13" />
-            <stop offset="100%" stopColor="#D9B3A7" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#BF3D1A" stopOpacity="0.20" />
+            <stop offset="60%" stopColor="#FFDDD2" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#FFDDD2" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id="downloadLine" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#B36B58" />
-            <stop offset="55%" stopColor="#A26370" />
-            <stop offset="100%" stopColor="#76698B" />
+            <stop offset="0%" stopColor="#BF3D1A" />
+            <stop offset="55%" stopColor="#B83276" />
+            <stop offset="100%" stopColor="#6E3DCE" />
           </linearGradient>
-          <clipPath id="chartReveal">
-            <rect x={0} y={0} width={CHART.w * draw} height={CHART.h} />
+          <clipPath id="areaReveal">
+            <rect x={0} y={0} width={CHART.pl + PLOT_W * lineProgress + 4} height={CHART.h} />
           </clipPath>
         </defs>
         {[20000, 40000, 60000].map((v) => {
-          const y = CHART.pt + (1 - v / MAX_DOWNLOADS) * (CHART.h - CHART.pt - CHART.pb);
+          const y = CHART.pt + (1 - v / MAX_DOWNLOADS) * PLOT_H;
           return (
             <g key={v}>
-              <line x1={CHART.pl} x2={CHART.w - CHART.pr} y1={y} y2={y} stroke="rgba(25,23,22,0.08)" strokeWidth="1.5" strokeDasharray="5 8" />
-              <text x={CHART.pl - 16} y={y + 5} textAnchor="end" fill={C.dim} fontFamily={MONO} fontSize="14">{v / 1000}K</text>
+              <line x1={CHART.pl} x2={CHART.w - CHART.pr} y1={y} y2={y} stroke="#E6DDEF" strokeWidth="1.5" />
+              <text x={CHART.pl - 14} y={y + 5} textAnchor="end" fill={C.muted} fontFamily={MONO} fontSize="16">{v / 1000}K</text>
             </g>
           );
         })}
-        <line x1={CHART.pl} x2={CHART.w - CHART.pr} y1={CHART.h - CHART.pb} y2={CHART.h - CHART.pb} stroke="rgba(25,23,22,0.16)" strokeWidth="1.5" />
-        {X_TICKS.map((tick) => (
+        <line x1={CHART.pl} x2={CHART.w - CHART.pr} y1={CHART.h - CHART.pb} y2={CHART.h - CHART.pb} stroke="#D9CCE6" strokeWidth="1.5" />
+        {MONTH_TICKS.map((tick) => (
           <g key={tick.label}>
-            <line x1={tick.x} x2={tick.x} y1={CHART.h - CHART.pb} y2={CHART.h - CHART.pb + 8} stroke="rgba(25,23,22,0.18)" strokeWidth="1.5" />
-            <text x={tick.x} y={CHART.h - 18} textAnchor="middle" fill={C.muted} fontFamily={FONT} fontSize="16" fontWeight="600">{tick.label}</text>
+            <line x1={tick.x} x2={tick.x} y1={CHART.h - CHART.pb} y2={CHART.h - CHART.pb + 7} stroke="#D9CCE6" strokeWidth="1.5" />
+            <text x={tick.x} y={CHART.h - 16} textAnchor="middle" fill={C.muted} fontFamily={FONT} fontSize="17" fontWeight="600">{tick.label}</text>
           </g>
         ))}
-        <g clipPath="url(#chartReveal)">
+        <g clipPath="url(#areaReveal)">
           <path d={AREA_PATH} fill="url(#downloadArea)" />
-          <path d={LINE_PATH} fill="none" stroke="url(#downloadLine)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-          {[0, 15, 24].map((idx) => (
-            <circle key={idx} cx={PLOT[idx].x} cy={PLOT[idx].y} r="7" fill="#FFFDF9" stroke={C.peachDeep} strokeWidth="4" />
-          ))}
         </g>
-        {showDot && (
-          <>
-            <circle cx={dot.x} cy={dot.y} r="15" fill="#B36B58" opacity="0.16" />
-            <circle cx={dot.x} cy={dot.y} r="8" fill="#FFFDF9" stroke={C.peachDeep} strokeWidth="4" />
-          </>
-        )}
+        <path
+          d={LINE_PATH}
+          fill="none"
+          stroke="url(#downloadLine)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={1 - lineProgress}
+        />
+        {PLOT.map((point, i) => {
+          const pointStart = lineStart + point.xRatio * lineDuration;
+          if (f < pointStart) return null;
+          const s = spring({
+            frame: Math.max(0, f - pointStart),
+            fps,
+            config: { damping: 200, stiffness: 110, mass: 0.7 },
+          });
+          const milestone = i === 0 || i === 15 || i === 24;
+          return (
+            <circle key={point.date} cx={point.x} cy={point.y} r={(milestone ? 6 : 4) * s} fill="#FFFDF9" stroke={i === 0 ? C.peachDeep : i === 15 ? C.roseDeep : C.lavenderDeep} strokeWidth="3" />
+          );
+        })}
         <text x={CHART.pl} y={CHART.pt - 10} fill={C.dim} fontFamily={MONO} fontSize="13">ALL-TIME CUMULATIVE · NPM + PYPI + DOCKER</text>
       </svg>
     </div>
   );
 }
 
-function ChannelCard({ f }: { f: number }) {
-  const a = anim(f, 20, 20);
-  const max = Math.max(...CHANNELS.map((c) => c.value));
-  return (
-    <div style={{
-      width: 520, height: 280, borderRadius: 26, padding: '22px 24px',
-      background: C.card, border: '1px solid rgba(25,23,22,0.09)',
-      boxShadow: '0 18px 50px rgba(92,64,51,0.10)', opacity: a,
-      transform: `translateY(${(1 - a) * 20}px)`,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ color: C.lavenderDeep, fontFamily: FONT, fontSize: 16, fontWeight: 700, letterSpacing: 2.3 }}>BY CHANNEL</div>
-        <div style={{ color: C.ink, fontFamily: MONO, fontSize: 15, fontWeight: 700 }}>66,120</div>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 17, marginTop: 18 }}>
-        {CHANNELS.map((channel, i) => {
-          const bar = anim(f, 28 + i * 8, 34, easeInOut);
-          return (
-            <div key={channel.name}>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ width: 9, height: 9, borderRadius: '50%', background: channel.color }} />
-                  <span style={{ color: C.ink, fontFamily: FONT, fontSize: 18, fontWeight: 700 }}>{channel.name}</span>
-                </div>
-                <span style={{ color: C.ink, fontFamily: MONO, fontSize: 16, fontWeight: 700 }}>{channel.value.toLocaleString('en-US')}</span>
-              </div>
-              <div style={{ height: 9, borderRadius: 99, background: channel.soft, marginTop: 7, overflow: 'hidden' }}>
-                <div style={{ width: `${(channel.value / max) * 100 * bar}%`, height: '100%', borderRadius: 99, background: channel.color }} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function StarCard({ f }: { f: number }) {
-  const a = anim(f, 110, 24);
-  const pulse = 0.5 + Math.sin(Math.max(0, f - 130) / 9) * 0.5;
-  return (
-    <div style={{
-      width: 520, height: 312, borderRadius: 26, padding: '24px 26px',
-      background: 'linear-gradient(145deg, #F0E9FF 0%, #FFF6FB 100%)',
-      border: '1px solid rgba(118,105,139,0.24)',
-      boxShadow: '0 20px 54px rgba(105,72,150,0.14)', opacity: a,
-      transform: `translateY(${(1 - a) * 24}px) scale(${0.92 + a * 0.08 + pulse * 0.01})`,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <div style={{
-          width: 58, height: 58, borderRadius: 18, background: C.butterSoft,
-          border: '1px solid rgba(216,155,43,0.24)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <Icon name="star" color={C.butterDeep} size={34} />
-        </div>
-        <div>
-          <div style={{ color: C.ink, fontFamily: FONT, fontSize: 34, fontWeight: 850, letterSpacing: -0.8 }}>105 GitHub stars</div>
-          <div style={{ color: C.muted, fontFamily: BODY, fontSize: 16, marginTop: 2 }}>and one hundred five people already starred.</div>
-        </div>
-      </div>
-      <div style={{
-        marginTop: 22, padding: '17px 20px', borderRadius: 16,
-        background: 'linear-gradient(105deg, #EDE3C7 0%, #E3B8AB 100%)',
-        border: '1px solid rgba(179,107,88,0.22)', display: 'flex', alignItems: 'center', gap: 12,
-        boxShadow: '0 12px 30px rgba(179,107,88,0.16)',
-      }}>
-        <Icon name="github" color={C.ink} size={28} />
-        <div style={{ color: C.ink, fontFamily: FONT, fontSize: 23, fontWeight: 800 }}>Star the repo on GitHub</div>
-        <div style={{ marginLeft: 'auto', color: C.ink, fontFamily: MONO, fontSize: 18, fontWeight: 700 }}>→</div>
-      </div>
-      <div style={{ marginTop: 16, color: C.inkSoft, fontFamily: MONO, fontSize: 13, letterSpacing: 0.2 }}>
-        github.com/stabgan/openrouter-mcp-multimodal
-      </div>
-    </div>
-  );
-}
-
-function Scene4({ f }: { f: number }) {
+function TractionScene({ f, fps }: { f: number; fps: number }) {
   const titleA = anim(f, 0, 18);
-  const count = TOTALS.downloads;
   return (
-    <AbsoluteFill style={{ padding: '135px 80px 150px', fontFamily: FONT }}>
-      <div style={{ opacity: titleA, transform: `translateY(${(1 - titleA) * 20}px)` }}>
-        <div style={{ color: C.peachDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.4 }}>DOWNLOADS OVER TIME · MAY → DEC 2026</div>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 22, marginTop: 4 }}>
-          <div style={{ color: C.ink, fontSize: 112, fontWeight: 850, letterSpacing: -5, lineHeight: 1 }}>{count.toLocaleString('en-US')}</div>
-          <div style={{ color: C.ink, fontSize: 44, fontWeight: 750, letterSpacing: -1.2 }}>downloads and counting.</div>
-        </div>
-      </div>
-      <div style={{ display: 'flex', gap: 28, marginTop: 22 }}>
-        <GrowthChart f={f} />
-        <div style={{ width: 520, display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <ChannelCard f={f} />
-          <StarCard f={f} />
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-const TERMINAL_LINES = [
-  { t: '› chat_completion   « Explain quantum tunneling »', c: C.peach, at: 4 },
-  { t: '  ✓ reply · 312 ms · 700+ models', c: C.mint, at: 16 },
-  { t: '› analyze_image   ./screenshot.png', c: C.sky, at: 30 },
-  { t: '  ✓ caption + OCR + detail', c: C.mint, at: 42 },
-  { t: '› generate_video   « orbital sunrise »', c: C.lavender, at: 54 },
-  { t: '  ✓ durable async job · progress 64%', c: C.mint, at: 66 },
-  { t: '› get_generation   gen_01J…', c: C.butter, at: 78 },
-  { t: '  ✓ cost $0.0042 · tokens 1,284', c: C.mint, at: 90 },
-];
-
-function Scene5({ f }: { f: number }) {
-  const titleA = anim(f, 0, 18);
-  const cards = [
-    { name: 'CHAT', sub: '700+ models', color: C.peachDeep, soft: C.peachSoft, icon: 'chat' as IconName, at: 6 },
-    { name: 'VISION', sub: 'images + frames', color: C.skyDeep, soft: C.skySoft, icon: 'vision' as IconName, at: 22 },
-    { name: 'VIDEO', sub: 'analyze + generate', color: C.roseDeep, soft: C.roseSoft, icon: 'video' as IconName, at: 38 },
-    { name: 'JOBS', sub: 'durable async + cost', color: C.lavenderDeep, soft: C.lavenderSoft, icon: 'spark' as IconName, at: 54 },
-  ];
-  return (
-    <AbsoluteFill style={{ padding: '145px 88px 150px', fontFamily: FONT }}>
-      <div style={{ opacity: titleA, transform: `translateY(${(1 - titleA) * 18}px)` }}>
-        <div style={{ color: C.lavenderDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.4 }}>FROM PROMPT TO RESULT</div>
-        <div style={{ color: C.ink, fontSize: 74, fontWeight: 850, letterSpacing: -2.4, marginTop: 10 }}>One interface. Every modality.</div>
-      </div>
-      <div style={{ display: 'flex', gap: 30, marginTop: 34 }}>
-        <div style={{
-          width: 1030, height: 610, borderRadius: 28, background: 'linear-gradient(160deg, #211E31 0%, #171521 100%)',
-          border: '1px solid rgba(25,23,22,0.18)', boxShadow: '0 24px 68px rgba(66,44,80,0.24)',
-          overflow: 'hidden', opacity: anim(f, 0, 22), transform: `translateY(${(1 - anim(f, 0, 22)) * 24}px)`,
-          fontFamily: MONO,
-        }}>
-          <div style={{ height: 58, display: 'flex', alignItems: 'center', gap: 10, padding: '0 24px', background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.peachDeep }} />
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.butter }} />
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.mint }} />
-            <span style={{ marginLeft: 12, color: '#B9B0D0', fontSize: 16 }}>openrouter-multimodal — MCP client</span>
-          </div>
-          <div style={{ padding: '24px 30px', display: 'flex', flexDirection: 'column', gap: 13 }}>
-            {TERMINAL_LINES.map((line, i) => {
-              const a = anim(f, line.at, 12);
-              return (
-                <div key={i} style={{ opacity: a, transform: `translateX(${(1 - a) * 14}px)`, color: line.c, fontSize: 20, lineHeight: 1.35 }}>
-                  {line.t}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div style={{ width: 660, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 17 }}>
-          {cards.map((card) => {
-            const a = anim(f, card.at, 18);
-            return (
-              <div key={card.name} style={{
-                height: 292, borderRadius: 26, padding: '24px 22px', background: card.soft,
-                border: `1px solid ${card.color}30`, boxShadow: '0 16px 42px rgba(92,64,51,0.09)',
-                opacity: a, transform: `translateY(${(1 - a) * 24}px) scale(${0.96 + a * 0.04})`,
-              }}>
-                <div style={{
-                  width: 52, height: 52, borderRadius: 17, background: 'rgba(255,255,255,0.74)',
-                  border: `1px solid ${card.color}26`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <Icon name={card.icon} color={card.color} size={29} />
-                </div>
-                <div style={{ color: C.ink, fontSize: 27, fontWeight: 800, letterSpacing: 1.2, marginTop: 20 }}>{card.name}</div>
-                <div style={{ color: C.inkSoft, fontFamily: BODY, fontSize: 16, marginTop: 6 }}>{card.sub}</div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-function Scene6({ f }: { f: number }) {
-  const titleA = anim(f, 0, 20);
-  const bar1 = anim(f, 20, 28, easeInOut);
-  const bar2 = anim(f, 42, 28, easeInOut);
-  const stats = [
-    { big: '0', label: 'runtime deps', color: C.mintDeep, soft: C.mintSoft, at: 28 },
-    { big: '56 KB', label: 'entry point', color: C.lavenderDeep, soft: C.lavenderSoft, at: 88 },
-    { big: '2.8×', label: 'faster startup', color: C.skyDeep, soft: C.skySoft, at: 68 },
-    { big: '159', label: 'tests', color: C.butterDeep, soft: C.butterSoft, at: 110 },
-  ];
-  return (
-    <AbsoluteFill style={{ padding: '150px 100px 150px', fontFamily: FONT }}>
+    <AbsoluteFill style={{ padding: '132px 80px 160px', fontFamily: FONT }}>
       <div style={{ opacity: titleA }}>
-        <div style={{ color: C.mintDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.4 }}>BUILT FOR SPEED</div>
-        <div style={{ color: C.ink, fontSize: 78, fontWeight: 850, letterSpacing: -2.8, marginTop: 10 }}>Born lean. Built on Bun.</div>
-      </div>
-      <div style={{ display: 'flex', gap: 54, marginTop: 42, alignItems: 'stretch' }}>
-        <div style={{ width: 790, opacity: anim(f, 0, 22), transform: `translateY(${(1 - anim(f, 0, 22)) * 24}px)` }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-            <div style={{ fontSize: 224, fontWeight: 850, letterSpacing: -9, lineHeight: 0.9, color: C.ink }}>~17</div>
-            <div style={{ fontSize: 68, fontWeight: 800, color: C.mintDeep }}>ms</div>
-          </div>
-          <div style={{ color: C.muted, fontFamily: BODY, fontSize: 27, marginTop: 4 }}>initialize + tools/list · median startup</div>
-          <div style={{ marginTop: 38, display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: C.muted, fontSize: 18, marginBottom: 7 }}><span>Before</span><span>47 ms</span></div>
-              <div style={{ height: 32, background: '#F1E8DF', borderRadius: 12, overflow: 'hidden' }}>
-                <div style={{ width: `${bar1 * 100}%`, height: '100%', background: 'linear-gradient(90deg, #D8CEC4, #BFB3A8)', borderRadius: 12 }} />
-              </div>
-            </div>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: C.ink, fontSize: 18, fontWeight: 700, marginBottom: 7 }}><span>Now</span><span>~17 ms</span></div>
-              <div style={{ height: 32, background: '#E7F4EF', borderRadius: 12, overflow: 'hidden' }}>
-                <div style={{ width: `${bar2 * 38}%`, height: '100%', background: `linear-gradient(90deg, ${C.mintDeep}, ${C.skyDeep})`, borderRadius: 12 }} />
-              </div>
-            </div>
-          </div>
+        <div style={{ color: C.peachDeep, fontSize: 22, fontWeight: 750, letterSpacing: 3.2 }}>TRACTION + AVAILABILITY · 2026</div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 20, marginTop: 2 }}>
+          <div style={{ color: C.ink, fontSize: 104, fontWeight: 850, letterSpacing: -4.5, lineHeight: 1 }}>66,120+</div>
+          <div style={{ color: C.ink, fontSize: 40, fontWeight: 750, letterSpacing: -1 }}>downloads across Docker, npm, and PyPI.</div>
         </div>
-        <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
-          {stats.map((stat) => {
-            const a = anim(f, stat.at, 18);
-            return (
-              <div key={stat.label} style={{
-                minHeight: 232, borderRadius: 28, background: stat.soft,
-                border: `1px solid ${stat.color}30`, padding: '28px 26px',
-                opacity: a, transform: `translateY(${(1 - a) * 22}px) scale(${0.97 + a * 0.03})`,
-                boxShadow: '0 14px 38px rgba(92,64,51,0.08)',
-              }}>
-                <div style={{ fontSize: 64, fontWeight: 850, letterSpacing: -2, color: stat.color }}>{stat.big}</div>
-                <div style={{ marginTop: 14, color: C.ink, fontSize: 24, fontWeight: 750 }}>{stat.label}</div>
-                <div style={{ marginTop: 12, width: 44, height: 6, borderRadius: 6, background: stat.color, opacity: 0.7 }} />
-              </div>
-            );
-          })}
+      </div>
+      <div style={{ display: 'flex', gap: 28, marginTop: 20 }}>
+        <DownloadsChart f={f} fps={fps} />
+        <div style={{ width: 620, display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{
+            height: 250, borderRadius: 26, padding: '20px 22px', background: C.cardStrong,
+            border: '1px solid #E6DDEF', boxShadow: '0 16px 40px rgba(43,33,69,0.09)',
+            opacity: anim(f, 18, 18), transform: `translateY(${(1 - anim(f, 18, 18)) * 16}px)`,
+          }}>
+            <div style={{ color: C.lavenderDeep, fontSize: 18, fontWeight: 750, letterSpacing: 2.3 }}>BY CHANNEL</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 15, marginTop: 16 }}>
+              {CHANNELS.map((channel, i) => {
+                const bar = anim(f, 26 + i * 8, 30, easeInOut);
+                const max = Math.max(...CHANNELS.map((c) => c.value));
+                return (
+                  <div key={channel.name}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                      <span style={{ color: C.ink, fontSize: 22, fontWeight: 750 }}>{channel.name}</span>
+                      <span style={{ color: C.inkSoft, fontFamily: MONO, fontSize: 18, fontWeight: 700 }}>{channel.value.toLocaleString('en-US')}</span>
+                    </div>
+                    <div style={{ height: 12, borderRadius: 99, background: channel.soft, marginTop: 5, overflow: 'hidden' }}>
+                      <div style={{ width: `${(channel.value / max) * 100 * bar}%`, height: '100%', borderRadius: 99, background: channel.color }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div style={{
+            height: 250, borderRadius: 26, padding: '20px 22px', background: C.butterSoft,
+            border: '1px solid #FFDD9E', boxShadow: '0 16px 40px rgba(158,94,5,0.10)',
+            opacity: anim(f, 36, 18), transform: `translateY(${(1 - anim(f, 36, 18)) * 16}px)`,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ color: C.butterDeep, fontSize: 18, fontWeight: 750, letterSpacing: 2.3 }}>AVAILABLE NOW</div>
+              <div style={{ padding: '7px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.7)', border: '1px solid #FFDD9E', color: C.ink, fontFamily: MONO, fontSize: 17, fontWeight: 700 }}>v6.1.1</div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 18 }}>
+              {['npm', 'PyPI', 'Docker Hub', 'GHCR'].map((name) => (
+                <div key={name} style={{
+                  padding: '12px 14px', borderRadius: 14, background: 'rgba(255,255,255,0.68)',
+                  border: '1px solid #FFDD9E', color: C.ink, fontFamily: FONT, fontSize: 22, fontWeight: 750,
+                }}>{name}</div>
+              ))}
+            </div>
+            <div style={{ color: C.inkSoft, fontFamily: BODY, fontSize: 19, marginTop: 15 }}>Version 6.1.1 is live now — including GHCR.</div>
+          </div>
         </div>
       </div>
     </AbsoluteFill>
   );
 }
 
-function Scene7({ f }: { f: number }) {
-  const titleA = anim(f, 0, 20);
-  const rows = [
-    { title: 'Sandboxed files', sub: 'reads, writes and secret names guarded', color: C.peachDeep, soft: C.peachSoft, at: 8 },
-    { title: 'SSRF-guarded media', sub: 'pinned DNS, private ranges, redirect checks', color: C.skyDeep, soft: C.skySoft, at: 34 },
-    { title: 'Strict spend budgets', sub: 'serialized paid calls, pending video guard', color: C.mintDeep, soft: C.mintSoft, at: 60 },
-    { title: 'Safe retries', sub: 'ambiguous paid POSTs are never replayed', color: C.butterDeep, soft: C.butterSoft, at: 86 },
-    { title: 'Durable async jobs', sub: 'leases, caps, stale-owner recovery', color: C.lavenderDeep, soft: C.lavenderSoft, at: 112 },
-  ];
-  const shield = anim(f, 0, 26, easeInOut);
-  return (
-    <AbsoluteFill style={{ padding: '150px 100px 150px', fontFamily: FONT }}>
-      <div style={{ display: 'flex', gap: 88, alignItems: 'center', height: '100%' }}>
-        <div style={{ width: 560, opacity: anim(f, 0, 20), transform: `translateY(${(1 - anim(f, 0, 20)) * 24}px)` }}>
-          <div style={{ color: C.lavenderDeep, fontSize: 22, fontWeight: 700, letterSpacing: 3.4 }}>SECURE BY DESIGN</div>
-          <div style={{ color: C.ink, fontSize: 82, fontWeight: 850, letterSpacing: -2.8, lineHeight: 1.02, marginTop: 12 }}>Trust is<br />a feature.</div>
-          <div style={{ marginTop: 36, width: 330, height: 330, position: 'relative' }}>
-            <div style={{
-              position: 'absolute', inset: 20, borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(191,210,193,0.36), rgba(198,187,214,0.12) 62%, transparent 70%)',
-            }} />
-            <svg width="330" height="330" viewBox="0 0 330 330">
-              <defs>
-                <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#5F7B95" />
-                  <stop offset="50%" stopColor="#76698B" />
-                  <stop offset="100%" stopColor="#637E66" />
-                </linearGradient>
-              </defs>
-              <path d="M165 24 L272 68 V160 C272 230 222 281 165 306 C108 281 58 230 58 160 V68 Z" fill="rgba(255,255,255,0.62)" stroke="url(#shieldGrad)" strokeWidth="8" />
-              <path d="M112 160 L149 198 L222 117" fill="none" stroke={C.mintDeep} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="260" strokeDashoffset={260 - shield * 260} />
-            </svg>
-          </div>
-        </div>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {rows.map((row) => {
-            const a = anim(f, row.at, 16);
-            return (
-              <div key={row.title} style={{
-                display: 'flex', alignItems: 'center', gap: 20, padding: '18px 24px', borderRadius: 22,
-                background: row.soft, border: `1px solid ${row.color}30`,
-                opacity: a, transform: `translateX(${(1 - a) * 26}px)`,
-                boxShadow: '0 10px 28px rgba(92,64,51,0.07)',
-              }}>
-                <div style={{
-                  width: 42, height: 42, borderRadius: 14, background: 'rgba(255,255,255,0.74)',
-                  border: `1px solid ${row.color}38`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <Icon name="check" color={row.color} size={23} />
-                </div>
-                <div>
-                  <div style={{ color: C.ink, fontSize: 28, fontWeight: 800 }}>{row.title}</div>
-                  <div style={{ color: C.inkSoft, fontFamily: BODY, fontSize: 17, marginTop: 3 }}>{row.sub}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-function Scene8({ f }: { f: number }) {
-  const titleA = anim(f, 0, 20);
-  const channels = [
-    { name: 'npm', id: '@stabgan/openrouter-mcp-multimodal', color: C.peachDeep, soft: C.peachSoft, at: 22 },
-    { name: 'PyPI', id: 'mcp-server-openrouter-multimodal', color: C.skyDeep, soft: C.skySoft, at: 44 },
-    { name: 'Docker Hub', id: 'stabgan/openrouter-mcp-multimodal', color: C.mintDeep, soft: C.mintSoft, at: 66 },
-    { name: 'GHCR', id: 'ghcr.io/stabgan/openrouter-mcp-multimodal', color: C.lavenderDeep, soft: C.lavenderSoft, at: 88 },
-  ];
+function OutroScene({ f }: { f: number }) {
+  const a = anim(f, 0, 20);
+  const cmd = 'bunx @stabgan/openrouter-mcp-multimodal';
+  const starA = anim(f, 46, 18);
+  const pulse = 0.5 + Math.sin(Math.max(0, f - 62) / 10) * 0.5;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
-      <div style={{ textAlign: 'center', opacity: titleA, transform: `translateY(${(1 - titleA) * 22}px)` }}>
-        <div style={{ color: C.mintDeep, fontSize: 24, fontWeight: 750, letterSpacing: 3.6 }}>● AVAILABLE NOW</div>
-        <div style={{
-          fontSize: 202, fontWeight: 850, letterSpacing: -8, lineHeight: 0.94, marginTop: 8,
-          background: `linear-gradient(105deg, ${C.ink} 4%, ${C.peachDeep} 42%, ${C.lavenderDeep} 70%, ${C.mintDeep} 96%)`,
-          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-        }}>v6.1.1</div>
-        <div style={{ color: C.muted, fontFamily: BODY, fontSize: 27, marginTop: 4 }}>Security, budgets and reliability hardening — shipped everywhere.</div>
-      </div>
-      <div style={{ display: 'flex', gap: 18, marginTop: 46 }}>
-        {channels.map((channel) => {
-          const a = anim(f, channel.at, 18);
-          return (
-            <div key={channel.name} style={{
-              width: 400, padding: '22px 22px 21px', borderRadius: 24, background: channel.soft,
-              border: `1px solid ${channel.color}30`, opacity: a,
-              transform: `translateY(${(1 - a) * 26}px) scale(${0.97 + a * 0.03})`,
-              boxShadow: '0 14px 38px rgba(92,64,51,0.08)',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: channel.color }} />
-                <span style={{ color: C.ink, fontSize: 25, fontWeight: 800 }}>{channel.name}</span>
-              </div>
-              <div style={{ color: C.inkSoft, fontFamily: MONO, fontSize: 13.5, marginTop: 13, lineHeight: 1.45 }}>{channel.id}</div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ marginTop: 32, color: C.muted, fontFamily: FONT, fontSize: 21, opacity: anim(f, 112, 18) }}>
-        Provenance, attestations and signed images included.
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-function Scene9({ f }: { f: number }) {
-  const a = anim(f, 0, 22);
-  const cmd = 'bunx @stabgan/openrouter-mcp-multimodal@6.1.1';
-  const typed = cmd.slice(0, Math.min(cmd.length, Math.max(0, Math.floor((f - 30) * 1.65))));
-  const starA = anim(f, 72, 20);
-  const pulse = 0.5 + Math.sin(Math.max(0, f - 90) / 10) * 0.5;
-  return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
-      <div style={{
-        position: 'absolute', width: 1080, height: 1080, borderRadius: '50%', opacity: 0.78,
-        background: 'radial-gradient(circle at 38% 32%, rgba(255,255,255,0.94), rgba(198,187,214,0.34) 36%, rgba(191,210,193,0.18) 60%, transparent 72%)',
-        filter: 'blur(2px)', transform: `scale(${1 + Math.sin(f / 55) * 0.02}) rotate(${f * 0.06}deg)`,
-      }} />
-      <div style={{ textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 22}px) scale(${0.96 + a * 0.04})` }}>
-        <div style={{ width: 128, height: 128, margin: '0 auto 24px', borderRadius: 36, overflow: 'hidden', border: '1px solid rgba(25,23,22,0.10)', boxShadow: '0 20px 56px rgba(102,73,58,0.18)' }}>
+      <div style={{ textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 18}px) scale(${0.96 + a * 0.04})` }}>
+        <div style={{ width: 120, height: 120, margin: '0 auto 22px', borderRadius: 34, overflow: 'hidden', border: '1px solid #E6DDEF', boxShadow: '0 20px 52px rgba(43,33,69,0.16)' }}>
           <Img src={staticFile('logo.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
-        <div style={{ fontSize: 82, fontWeight: 850, letterSpacing: -3.2, color: C.ink, lineHeight: 0.98 }}>
-          OpenRouter MCP Multimodal
-        </div>
+        <div style={{ fontSize: 76, fontWeight: 850, letterSpacing: -3, color: C.ink, lineHeight: 0.98 }}>OpenRouter MCP Multimodal</div>
         <div style={{
-          fontSize: 40, fontWeight: 750, letterSpacing: -1, marginTop: 22,
-          background: `linear-gradient(100deg, ${C.peachDeep}, ${C.lavenderDeep}, ${C.mintDeep})`,
+          fontSize: 36, fontWeight: 750, letterSpacing: -0.8, marginTop: 18,
+          background: `linear-gradient(100deg, ${C.peachDeep}, ${C.roseDeep}, ${C.lavenderDeep})`,
           WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
         }}>
-          All your models. Every modality. One server.
+          Every model. Every modality. One MCP server.
         </div>
         <div style={{
-          margin: '34px auto 0', width: 1060, padding: '18px 26px', borderRadius: 17,
-          background: 'linear-gradient(160deg, #211E31 0%, #171521 100%)',
-          border: '1px solid rgba(25,23,22,0.18)', fontFamily: MONO, fontSize: 23, color: C.mint, textAlign: 'left',
-          boxShadow: '0 18px 48px rgba(66,44,80,0.20)',
+          margin: '30px auto 0', width: 980, padding: '18px 24px', borderRadius: 17,
+          background: 'linear-gradient(160deg, #FCF9FF 0%, #F2ECF7 100%)',
+          border: '1px solid #E6DDEF', fontFamily: MONO, fontSize: 20, color: C.ink, textAlign: 'center',
+          boxShadow: '0 16px 40px rgba(110,61,206,0.14)', whiteSpace: 'nowrap',
         }}>
-          $ {typed || ' '}<span style={{ opacity: f % 20 < 10 ? 1 : 0 }}>▋</span>
+          $ {cmd}
         </div>
         <div style={{
-          margin: '24px auto 0', width: 760, padding: '17px 22px', borderRadius: 18,
-          background: 'linear-gradient(105deg, #EDE3C7 0%, #E3B8AB 100%)',
-          border: '1px solid rgba(179,107,88,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14,
-          opacity: starA, transform: `translateY(${(1 - starA) * 18}px) scale(${0.94 + starA * 0.06 + pulse * 0.012})`,
-          boxShadow: '0 14px 34px rgba(179,107,88,0.18)',
+          margin: '22px auto 0', width: 720, padding: '17px 22px', borderRadius: 18,
+          background: 'linear-gradient(105deg, #FFEFC9 0%, #FFDDEC 100%)',
+          border: '1px solid #FFDD9E', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14,
+          opacity: starA, transform: `translateY(${(1 - starA) * 16}px) scale(${0.94 + starA * 0.06 + pulse * 0.012})`,
+          boxShadow: '0 14px 34px rgba(158,94,5,0.14)',
         }}>
           <Icon name="github" color={C.ink} size={30} />
           <div style={{ color: C.ink, fontFamily: FONT, fontSize: 26, fontWeight: 850 }}>Star on GitHub</div>
-          <div style={{ padding: '7px 13px', borderRadius: 999, background: 'rgba(255,255,255,0.55)', color: C.ink, fontFamily: MONO, fontSize: 16, fontWeight: 700 }}>★ 105</div>
         </div>
-        <div style={{ marginTop: 20, color: C.muted, fontFamily: MONO, fontSize: 13, opacity: anim(f, 92, 18) }}>
+        <div style={{ marginTop: 18, color: C.muted, fontFamily: MONO, fontSize: 18, opacity: anim(f, 62, 18) }}>
           github.com/stabgan/openrouter-mcp-multimodal
-        </div>
-        <div style={{ marginTop: 14, color: C.dim, fontFamily: BODY, fontSize: 15, opacity: anim(f, 110, 18) }}>
-          Narrated by Caramel-2 · female voice
         </div>
       </div>
     </AbsoluteFill>
   );
 }
 
-export const Demo: React.FC = () => {
+const SCENE_COMPONENTS: Record<string, React.FC<{ f: number; fps: number }>> = {
+  hook: HookScene,
+  capabilities: CapabilitiesScene,
+  workflow: WorkflowScene,
+  performance: SpeedScene,
+  security: SecurityScene,
+  traction: TractionScene,
+  outro: OutroScene,
+};
+
+export const Demo: React.FC<{ showCaptions?: boolean }> = ({ showCaptions = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const time = frame / fps;
 
   return (
     <AbsoluteFill style={{ background: C.bg, color: C.ink }}>
       <Backdrop frame={frame} />
       <BrandBar frame={frame} />
-      <SceneWindow frame={frame} start={0} end={105}>{(f) => <Scene1 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={105} end={360}>{(f) => <Scene2 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={360} end={492}>{(f) => <Scene3 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={492} end={779}>{(f) => <Scene4 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={779} end={962}>{(f) => <Scene5 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={962} end={1175}>{(f) => <Scene6 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={1175} end={1400}>{(f) => <Scene7 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={1400} end={1580}>{(f) => <Scene8 f={f} />}</SceneWindow>
-      <SceneWindow frame={frame} start={1580} end={1800}>{(f) => <Scene9 f={f} />}</SceneWindow>
-      <Caption time={time} />
+      {SCENES.map((scene) => {
+        const Scene = SCENE_COMPONENTS[scene.id];
+        if (!Scene) return null;
+        return (
+          <SceneWindow key={scene.id} frame={frame} start={scene.startFrame} end={scene.endFrame}>
+            {(f) => <Scene f={f} fps={fps} />}
+          </SceneWindow>
+        );
+      })}
+      <Caption frame={frame} show={showCaptions} />
     </AbsoluteFill>
   );
 };

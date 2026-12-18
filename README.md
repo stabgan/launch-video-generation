@@ -1,79 +1,107 @@
-# OpenRouter MCP Multimodal — launch video
+# OpenRouter MCP Multimodal — launch video v2
 
-A 60-second pastel product film for [OpenRouter MCP Multimodal](https://github.com/stabgan/openrouter-mcp-multimodal), built with Remotion, Caramel-2 and original synthesized music.
+A **44.5-second, 7-scene** pastel product launch film for [OpenRouter MCP Multimodal](https://github.com/stabgan/openrouter-mcp-multimodal), built with Remotion, Caramel-2, Whisper QA and original synthesized music.
 
-**Watch:** `openrouter-mcp-demo.mp4` — 5.3 MB, 1920×1080, 30 fps, H.264/AAC, 60 s.  
+**Watch:** `openrouter-mcp-demo.mp4` — **3.8 MB**, 1920×1080, 30 fps, H.264/AAC, 44.5 s.  
 **Poster:** `poster.png`  
-**Narration:** `audio/voice.mp3` + `audio/voice.vtt`
+**Narration:** `audio/voice.mp3` + `audio/voice.vtt`  
+**Audio QA:** `audio/qa-report.json` — 17 clips, all `WER 0.000`.
 
-## What the film says
+## The seven scenes
 
-- Every model. Every modality. One MCP server.
-- 19 sandboxed tools, 700+ models, one clean install.
-- 66,120 all-time downloads and 105 GitHub stars.
-- A GitHub star call-out at 0:21 and again on the final card.
-- Built on Bun: 0 runtime dependencies, ~17 ms startup, 56 KB entry point.
-- Secure by design: sandboxed files, SSRF-guarded media, strict spend budgets, safe retries, durable async jobs.
-- v6.1.1 is available on npm, PyPI, Docker Hub and GHCR.
+| Time | Scene | What it shows |
+| :--- | :--- | :--- |
+| 0:00 | **Problem hook** | Five fragmented MCP/API-key pills collapse into one OpenRouter MCP Multimodal hub. |
+| 0:05 | **Capabilities + config** | Eight modality cards, `19 sandboxed tools · 700+ models`, one-line `bunx` terminal and the `mcp.json` config. |
+| 0:13 | **Agent workflow** | Authentic MCP host trace: `analyze_image` → `generate_image` → `generate_video` async job → poll → generation costs. |
+| 0:19.5 | **Built on Bun** | `~17 ms` startup, the explicit `Before (Node.js / v5): 47 ms` baseline, and the four metrics in row-first order. |
+| 0:25 | **Security** | Shield plus **exactly four** cards: sandboxed files, SSRF-guarded media, strict spend budgets, safe idempotent retries. |
+| 0:30.6 | **Traction + availability** | `66,120+` downloads, true calendar-linear growth chart, Docker/npm/PyPI split, compact v6.1.1 registry row. |
+| 0:38.1 | **Outro CTA** | One install command and one bold **Star on GitHub** CTA. No star-count callout, no micro-credit. |
 
-## Look and motion
+## What changed from v1
 
-The launch-film system uses warm porcelain `#F7F2EA`, deep ink `#1C1B19`, and a muted pastel range: terracotta, blush, sage, powder blue, soft lilac and butter. Large Poppins 850 headlines carry the spot; Lora handles supporting text. A slow glass-orb and aurora backdrop links the scenes, while soft glass panels, rounded shapes and cross-fades keep the motion gentle.
+- **60 s → 44.5 s**, **9 scenes → 7**.
+- Cut the redundant stats slide and the mid-video star ask. There is now **one star CTA**, at the outro.
+- Removed the `105 GitHub stars` callout from traction; the traction scene leads with downloads only.
+- One tagline use as the hook payoff and one on the end card.
+- Every install command is the unpinned `bunx @stabgan/openrouter-mcp-multimodal`; `v6.1.1` appears only in the status pill and release row.
+- The downloads chart uses a true calendar-linear x-axis, `pathLength`-normalized line drawing, a separate area clip, and independent spring-scaled point dots.
+- Captions are phrase-level, one at a time, driven by `CUES` frame ranges (`startFrame` / `endFrame`), with the bottom 135 px reserved for captions + progress.
+- Terminal cards are light; the mcp.json card fills the right column; the scrolling marquee is gone.
+- Security is exactly four cards, 1:1 with the narration.
+- Audio is per-sentence Caramel-2 with an ASR gate and a 2-second music tail.
 
-- **0:00** Hero — 3.5 s
-- **0:03.5** One server, every capability — 8.5 s
-- **0:12** 19 tools / 700+ models / 1 install — 4.4 s
-- **0:16.4** 66,120 downloads over time + GitHub stars — 9.6 s
-- **0:26** One interface, every modality — 6.1 s
-- **0:32** Built on Bun, born lean — 7.1 s
-- **0:39.2** Trust is a feature — 7.5 s
-- **0:46.7** v6.1.1 release card — 6 s
-- **0:52.7** Install + star the repo — 7.3 s
+## Look
 
-The download chart uses real cumulative data from the project's metrics history. See [RESEARCH.md](RESEARCH.md) for the motion references and [AUDIO.md](AUDIO.md) for the LUFS and voice pipeline.
+Pastel Editorial: Orchid Paper `#F8F2F7`, Aubergine Ink `#2B2145`, and balanced pastel blocks from Iris `#E3E7FF`, Sky `#DAF2FC`, Jade `#D9F5E8`, Butter `#FFEFC9`, Coral `#FFDDD2`, Rose `#FFDDEC`, Lilac `#EBE0FF` and Berry `#F4DFF9`. Poppins 850 headlines, Lora supporting text, light terminal cards, soft flat pastel forms and 12-frame crossfades.
+
+See [RESEARCH.md](RESEARCH.md) for motion references and [AUDIO.md](AUDIO.md) for the full LUFS/ASR method.
 
 ## Rebuild
 
 ```bash
 bun install --frozen-lockfile
+bunx tsc --noEmit
 BROWSER_EXECUTABLE="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" bun run render
 ```
 
-`render.sh` renders the 1,800-frame silent film at CRF 18, synthesizes the original music bed, mixes voice and music, normalizes to −16 LUFS and encodes the final H.264/AAC MP4 at CRF 25 with fast-start for the web. The current 60 s master is 5.3 MB, down from the first 13.5 MB cut; the final mix measures −16.21 LUFS integrated, −4.0 dBTP true peak and 2.3 LU loudness range.
+`render.sh` renders 1,335 frames at CRF 18, sizes the music bed to the voice timing, mixes music at about −18 dB under the voice, normalizes the final mix to −14 LUFS / −1.0 dBTP, and encodes H.264 High@4.1 CRF 23 with a 128 kbps stereo AAC track. The current master is 3.8 MB and measures −14.29 LUFS integrated, −2.53 dBTP true peak and 2.1 LU loudness range.
 
-`BROWSER_EXECUTABLE` is optional; Remotion downloads its own headless browser when omitted.
+### Rebuild the voice
 
-### Rebuild the voiceover
-
-The narration uses [Caramel-2](https://github.com/naklecha/caramel-2), `caramel-2-female` with the `normal` tone and four-take selection. The model runs locally on Apple Silicon; weights are not stored in this repo.
+The narration uses [Caramel-2](https://github.com/naklecha/caramel-2), `caramel-2-female`, one take per sentence with up to four QA retries, plus a local Whisper Large v3 Turbo QA gate.
 
 ```bash
-git clone https://github.com/naklecha/caramel-2.git /tmp/caramel-2
+git clone --depth 1 https://github.com/naklecha/caramel-2.git /tmp/caramel-2
 cd /tmp/caramel-2
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/hf download naklecha/caramel-2 config.json tokenizer.json model.safetensors vocoder.safetensors voices.safetensors --local-dir weights
+mkdir -p weights && cd weights
+for f in config.json tokenizer.json vocoder.safetensors voices.safetensors model.safetensors; do
+  curl -L --fail -C - -o "$f" "https://huggingface.co/naklecha/caramel-2/resolve/main/$f"
+done
 cd -
 
-CARAMEL_REPO=/tmp/caramel-2 /tmp/caramel-2/.venv/bin/python scripts/make-voiceover.py --best-of 4 --force
+uv venv --python 3.12 /tmp/asr-venv
+uv pip install --python /tmp/asr-venv/bin/python mlx-whisper word2number
+mkdir -p /tmp/whisper-large-v3-turbo
+for f in config.json weights.safetensors; do
+  curl -L --fail -C - -o "/tmp/whisper-large-v3-turbo/$f" \
+    "https://huggingface.co/mlx-community/whisper-large-v3-turbo/resolve/main/$f"
+done
+
+CARAMEL_REPO=/tmp/caramel-2 ASR_PYTHON=/tmp/asr-venv/bin/python \
+  /tmp/caramel-2/.venv/bin/python scripts/make-voiceover.py --best-of 4 --force
 ```
 
-`make-voiceover.py` generates `voiceover-lines.json` as short lines, trims edges, shortens long internal pauses to 0.22 s, adds 0.26 s between lines, applies a small 1.05× `atempo` lift, EQ/compression, and loudness normalization. It writes `audio/voice.mp3`, `audio/voice.vtt`, `audio/voice-timing.json`, `src/cues.ts` and `voiceover.txt`. The current track is 59.0 s and measures about −16.3 LUFS integrated, −1.47 dBTP true peak and 1.9 LU loudness range; a second loudness pass reports −16.16 LUFS, −1.50 dBTP and 1.7 LU.
+`make-voiceover.py` reads `voiceover-lines.json` (`spokenText` for Caramel, `captions` for VTT/visuals), generates each sentence separately, trims to a −42 dBFS threshold, checks each clip with Whisper Large, retries up to four times when WER > 5% or a critical term is missing, compensates 1.641× with `atempo`, and writes `audio/voice.mp3`, `audio/voice.vtt`, `audio/voice-timing.json`, `audio/qa-report.json`, `src/cues.ts` and `src/timing.ts`. The current voice is 42.50 s, the film is 44.50 s, and `qa-report.json` shows 17 clips with all WER 0.000.
+
+## Caption-free export
+
+`showCaptions` is a composition prop, default `true`. For a clean version without burned-in captions, keep the `.vtt` sidecar:
+
+```bash
+bunx remotion render src/Root.tsx ProductDemo openrouter-mcp-demo-clean.mp4 \
+  --props='{"showCaptions":false}' --bundle-cache=false
+```
 
 ## Files
 
 | Path | Purpose |
 | :--- | :--- |
-| `src/Demo.tsx` | All scenes, chart, call-outs and motion |
-| `src/Root.tsx` | Remotion composition and bundled Poppins/Lora fonts |
-| `src/metrics.ts` | Real 2026-12-17 download and star snapshots |
-| `src/cues.ts` | Generated caption timings |
-| `scripts/make-voiceover.py` | Caramel-2 narration + pause smoothing + loudness pass |
-| `scripts/make-music.py` | Original music-bed synthesizer |
-| `render.sh` | Render, mix and compress pipeline |
-| `AUDIO.md` | LUFS, true peak, LRA, K-weighting and mix notes |
+| `src/Demo.tsx` | Seven scenes, fixed chart, captions and star outro |
+| `src/timing.ts` | Generated film duration + seven scene windows |
+| `src/cues.ts` | Generated phrase-level caption frames |
+| `src/metrics.ts` | Real 2026-12-17 download snapshots |
+| `scripts/make-voiceover.py` | Caramel-2 + ASR gate + timing export |
+| `scripts/asr_check.py` | Whisper WER + critical-term verification |
+| `scripts/make-music.py` | Original music, sized to `filmDuration` |
+| `audio/qa-report.json` | 17-clip ASR report, all WER 0.000 |
+| `render.sh` | Render, mix, loudness and compression pipeline |
+| `AUDIO.md` | LUFS, true peak, LRA, K-weighting and ASR notes |
 | `RESEARCH.md` | Motion references and what we kept or rejected |
 
-## Music and credits
+## Credits
 
-Motion graphics and music are original code in this repository. The narration is generated locally with Caramel-2; its Apache-2.0 license and NOTICE apply to the model and its output. Poppins and Lora are bundled under the SIL Open Font License. The product logo belongs to the OpenRouter MCP Multimodal project.
+Motion graphics and music are original code in this repo. Narration is generated locally with Caramel-2; its Apache-2.0 license and NOTICE apply to the model and its output. Poppins and Lora are bundled under the SIL Open Font License. The product logo belongs to the OpenRouter MCP Multimodal project.

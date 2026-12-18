@@ -1,6 +1,8 @@
 node_modules/
 out/
 audio/raw/
+audio/clips/
+audio/scenes/
 audio/voice-precut.wav
 audio/voice.wav
 .DS_Store

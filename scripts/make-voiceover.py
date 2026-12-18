@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the female demo narration with Caramel-2, then trim, smooth, and mix it."""
+"""Build the v2 voiceover: per-sentence Caramel-2, ASR QA, loudness and phrase timing."""
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -11,6 +12,12 @@ import numpy as np
 import soundfile as sf
 
 DEMO = Path(__file__).resolve().parent.parent
+FPS = 30
+SR = 48000
+SCENE_GAP = 0.35
+SENTENCE_GAP = 0.06
+LEAD = 0.15
+TAIL = 0.20
 
 
 def parse_args():
@@ -19,11 +26,18 @@ def parse_args():
     parser.add_argument('--steps', type=int, default=16)
     parser.add_argument('--tone', default='normal')
     parser.add_argument('--seed', type=int, default=697)
-    parser.add_argument('--atempo', type=float, default=0.0, help='0 = auto-fit to target duration')
-    parser.add_argument('--target', type=float, default=59.0)
+    parser.add_argument('--target', type=float, default=42.5, help='Voice target before the 2s music tail')
+    parser.add_argument('--atempo', type=float, default=0.0, help='0 = fit to target')
     parser.add_argument('--force', action='store_true')
-    parser.add_argument('--raw-only', action='store_true')
+    parser.add_argument('--skip-qa', action='store_true', help='Offline emergency only')
+    parser.add_argument('--qa-retries', type=int, default=4)
+    parser.add_argument('--asr-python', default=os.environ.get('ASR_PYTHON', '/tmp/asr-venv/bin/python'))
+    parser.add_argument('--asr-model', default=os.environ.get('ASR_MODEL', '/tmp/whisper-large-v3-turbo'))
     return parser.parse_args()
+
+
+def split_sentences(text: str):
+    return [part.strip() for part in re.split(r'(?<=[.!?])\s+', text.strip()) if part.strip()]
 
 
 def rms_frames(samples: np.ndarray, sr: int, window_s: float = 0.02):
@@ -39,12 +53,9 @@ def trim_and_smooth(samples: np.ndarray, sr: int) -> np.ndarray:
     active = np.where(rms >= threshold)[0]
     if len(active) == 0:
         return samples
-    first = active[0]
-    last = active[-1] + 1
-    start = max(0, first * width - int(0.03 * sr))
-    end = min(len(samples), last * width + int(0.04 * sr))
+    start = max(0, active[0] * width - int(0.03 * sr))
+    end = min(len(samples), (active[-1] + 1) * width + int(0.04 * sr))
     trimmed = samples[start:end].copy()
-
     rms, width = rms_frames(trimmed, sr)
     silent = rms < threshold
     keep_frames = max(1, int(0.22 / 0.02))
@@ -52,29 +63,26 @@ def trim_and_smooth(samples: np.ndarray, sr: int) -> np.ndarray:
     out = []
     cursor = 0
     i = 0
-    n = len(silent)
-    while i < n:
+    while i < len(silent):
         if not silent[i]:
             i += 1
             continue
         j = i
-        while j < n and silent[j]:
+        while j < len(silent) and silent[j]:
             j += 1
         out.append(trimmed[cursor : i * width])
         run_end = min(len(trimmed), j * width)
-        keep = min(keep_frames, max_frames) * width
         if j - i <= max_frames:
             out.append(trimmed[i * width : run_end])
         else:
             mid = (i * width + run_end) // 2
-            half = keep // 2
+            half = keep_frames * width // 2
             out.append(trimmed[max(i * width, mid - half) : min(run_end, mid + half)])
         cursor = run_end
         i = j
     out.append(trimmed[cursor:])
     result = np.concatenate(out).astype(np.float32)
-
-    fade = min(len(result) // 2, int(0.012 * sr))
+    fade = min(len(result) // 2, int(0.020 * sr))
     if fade > 0:
         ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
         result[:fade] *= ramp
@@ -82,15 +90,57 @@ def trim_and_smooth(samples: np.ndarray, sr: int) -> np.ndarray:
     return result
 
 
-def write_vtt(items, cues, out_path: Path):
-    def stamp(seconds: float):
-        ms = int(round(seconds * 1000))
-        return f'{ms // 3600000:02d}:{(ms // 60000) % 60:02d}:{(ms // 1000) % 60:02d}.{ms % 1000:03d}'
+def normalize_clip(src: Path, dst: Path):
+    filters = (
+        'highpass=f=70,'
+        'equalizer=f=220:t=q:w=1:g=-1.2,'
+        'equalizer=f=3200:t=q:w=1:g=1.2,'
+        'acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120,'
+        'alimiter=limit=0.95,'
+        'loudnorm=I=-14:TP=-1.0:LRA=7'
+    )
+    subprocess.run([
+        'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error',
+        '-i', str(src), '-af', filters, '-ar', str(SR), '-ac', '1', '-c:a', 'pcm_s24le', str(dst),
+    ], check=True)
 
+
+def run_asr(args, path: Path, expected: str):
+    if args.skip_qa:
+        return {'wer': 0.0, 'critical_missing': [], 'leading_filler': False, 'trailing_filler': False, 'text': '(skipped)'}
+    if not Path(args.asr_python).exists():
+        raise SystemExit(f'ASR python missing: {args.asr_python}; use --skip-qa only offline')
+    result = subprocess.run([
+        args.asr_python, str(Path(__file__).with_name('asr_check.py')), str(path),
+        '--expected', expected, '--model', args.asr_model,
+    ], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise SystemExit(f'ASR failed for {path}: {result.stderr[-800:]}')
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f'ASR output was not JSON: {exc}: {result.stdout[:500]}')
+
+
+def quality_ok(qa):
+    return (
+        qa['wer'] <= 0.05
+        and not qa['critical_missing']
+        and not qa['leading_filler']
+        and not qa['trailing_filler']
+    )
+
+
+def stamp(seconds: float):
+    ms = int(round(seconds * 1000))
+    return f'{ms // 3600000:02d}:{(ms // 60000) % 60:02d}:{(ms // 1000) % 60:02d}.{ms % 1000:03d}'
+
+
+def write_vtt(cues, path: Path):
     lines = ['WEBVTT', '']
-    for index, cue in enumerate(cues, 1):
-        lines.extend([str(index), f"{stamp(cue['start'])} --> {stamp(cue['end'])}", cue['text'], ''])
-    out_path.write_text('\n'.join(lines), encoding='utf-8')
+    for i, cue in enumerate(cues, 1):
+        lines.extend([str(i), f"{stamp(cue['start'])} --> {stamp(cue['end'])}", cue['text'], ''])
+    path.write_text('\n'.join(lines), encoding='utf-8')
 
 
 def main():
@@ -99,65 +149,113 @@ def main():
     sys.path.insert(0, str(repo))
     from caramel import CaramelEngine
 
-    lines = json.loads((DEMO / 'voiceover-lines.json').read_text(encoding='utf-8'))
+    scenes = json.loads((DEMO / 'voiceover-lines.json').read_text(encoding='utf-8'))
     audio_dir = DEMO / 'audio'
     raw_dir = audio_dir / 'raw'
-    raw_dir.mkdir(parents=True, exist_ok=True)
+    clip_dir = audio_dir / 'clips'
+    scene_dir = audio_dir / 'scenes'
+    for directory in (raw_dir, clip_dir, scene_dir):
+        directory.mkdir(parents=True, exist_ok=True)
 
     engine = None
-    raw_paths = []
-    for i, line in enumerate(lines, 1):
-        raw_path = raw_dir / f'line-{i:02d}.wav'
-        raw_paths.append(raw_path)
-        if raw_path.exists() and not args.force:
-            print(f'have {raw_path.name}', flush=True)
-            continue
-        if engine is None:
-            engine = CaramelEngine()
-        path, duration, elapsed = engine.generate(
-            line['speech'],
-            voice='caramel-2-female',
-            seed=args.seed + i * 17,
-            steps=args.steps,
-            style=args.tone,
-            best_of=args.best_of,
-            output=raw_path,
-        )
-        print(f'{i:02d} {duration:.2f}s -> {path.name} ({elapsed:.2f}s)', flush=True)
+    qa_rows = []
+    scene_data = []
+    scene_chunks = []
+    raw_cursor = LEAD
+    gap = np.zeros(int(SENTENCE_GAP * SR), dtype=np.float32)
 
-    if args.raw_only:
-        return
+    for scene_index, scene in enumerate(scenes):
+        scene_id = scene['id']
+        sentences = split_sentences(scene['spokenText'])
+        clip_paths = []
+        clip_durations = []
+        for sentence_index, sentence in enumerate(sentences, 1):
+            clip = clip_dir / f'{scene_id}-{sentence_index:02d}.wav'
+            passed = False
+            for attempt in range(args.qa_retries):
+                seed = args.seed + scene_index * 97 + sentence_index * 17 + attempt * 1009
+                if args.force or attempt > 0 or not clip.exists():
+                    if engine is None:
+                        engine = CaramelEngine()
+                    raw = raw_dir / f'{scene_id}-{sentence_index:02d}-a{attempt}.wav'
+                    _, duration, elapsed = engine.generate(
+                        sentence,
+                        voice='caramel-2-female',
+                        seed=seed,
+                        steps=args.steps,
+                        style=args.tone,
+                        best_of=args.best_of,
+                        output=raw,
+                    )
+                    samples, sr = sf.read(raw, dtype='float32')
+                    if sr != SR:
+                        raise SystemExit(f'{raw} is {sr} Hz, expected {SR}')
+                    if samples.ndim > 1:
+                        samples = samples.mean(axis=1)
+                    trimmed = raw_dir / f'{scene_id}-{sentence_index:02d}-trim.wav'
+                    sf.write(trimmed, trim_and_smooth(samples, sr), sr, subtype='PCM_24')
+                    normalize_clip(trimmed, clip)
+                    print(f'{scene_id} s{sentence_index} attempt {attempt + 1}: {duration:.2f}s in {elapsed:.2f}s', flush=True)
+                qa = run_asr(args, clip, sentence)
+                qa_rows.append({
+                    'scene': scene_id,
+                    'sentence': sentence_index,
+                    'attempt': attempt + 1,
+                    'seed': seed,
+                    'wer': qa['wer'],
+                    'missing': qa['critical_missing'],
+                    'leading_filler': qa['leading_filler'],
+                    'trailing_filler': qa['trailing_filler'],
+                    'text': qa.get('text', ''),
+                    'pass': quality_ok(qa),
+                })
+                status = 'PASS' if quality_ok(qa) else 'FAIL'
+                print(f'  QA {status} WER={qa["wer"]:.3f} missing={qa["critical_missing"]} heard="{qa.get("text", "")[:90]}"', flush=True)
+                if quality_ok(qa):
+                    passed = True
+                    break
+            if not passed:
+                raise SystemExit(f'ASR QA failed for {scene_id} sentence {sentence_index} after {args.qa_retries} attempts')
+            samples, sr = sf.read(clip, dtype='float32')
+            if samples.ndim > 1:
+                samples = samples.mean(axis=1)
+            clip_paths.append(clip)
+            clip_durations.append(len(samples) / sr)
 
-    sr = 48000
-    gap = np.zeros(int(0.26 * sr), dtype=np.float32)
-    lead = np.zeros(int(0.30 * sr), dtype=np.float32)
-    tail = np.zeros(int(0.40 * sr), dtype=np.float32)
-    chunks = [lead]
-    raw_cues = []
-    cursor_s = len(lead) / sr
-    for i, raw_path in enumerate(raw_paths):
-        samples, file_sr = sf.read(raw_path, dtype='float32')
-        if file_sr != sr:
-            raise SystemExit(f'{raw_path} is {file_sr} Hz, expected {sr}')
-        if samples.ndim > 1:
-            samples = samples.mean(axis=1)
-        samples = trim_and_smooth(samples, sr)
-        duration = len(samples) / sr
-        raw_cues.append((cursor_s, cursor_s + duration))
-        chunks.append(samples)
-        cursor_s += duration
-        if i != len(raw_paths) - 1:
-            chunks.append(gap)
-            cursor_s += len(gap) / sr
-    chunks.append(tail)
-    combined = np.concatenate(chunks).astype(np.float32)
-    raw_total = len(combined) / sr
-    sf.write(audio_dir / 'voice-precut.wav', combined, sr, subtype='PCM_24')
+        pieces = []
+        for i, clip in enumerate(clip_paths):
+            samples, sr = sf.read(clip, dtype='float32')
+            if samples.ndim > 1:
+                samples = samples.mean(axis=1)
+            pieces.append(samples)
+            if i != len(clip_paths) - 1:
+                pieces.append(gap)
+        scene_audio = np.concatenate(pieces).astype(np.float32)
+        scene_path = scene_dir / f'{scene_id}.wav'
+        sf.write(scene_path, scene_audio, SR, subtype='PCM_24')
+        scene_duration = len(scene_audio) / SR
+        scene_data.append({
+            'id': scene_id,
+            'raw_start': raw_cursor,
+            'raw_end': raw_cursor + scene_duration,
+            'captions': scene['captions'],
+        })
+        scene_chunks.append(scene_audio)
+        raw_cursor += scene_duration
+        if scene_index != len(scenes) - 1:
+            scene_chunks.append(np.zeros(int(SCENE_GAP * SR), dtype=np.float32))
+            raw_cursor += SCENE_GAP
+
+    lead = np.zeros(int(LEAD * SR), dtype=np.float32)
+    tail = np.zeros(int(TAIL * SR), dtype=np.float32)
+    combined = np.concatenate([lead, *scene_chunks, tail]).astype(np.float32)
+    raw_total = len(combined) / SR
+    sf.write(audio_dir / 'voice-precut.wav', combined, SR, subtype='PCM_24')
 
     atempo = args.atempo if args.atempo > 0 else raw_total / args.target
-    if not 0.5 <= atempo <= 2.0:
+    if not 0.8 <= atempo <= 1.7:
         raise SystemExit(f'atempo {atempo:.3f} is outside the safe range')
-    print(f'raw={raw_total:.2f}s atempo={atempo:.3f} target={raw_total / atempo:.2f}s', flush=True)
+    print(f'raw={raw_total:.2f}s atempo={atempo:.3f} voice_target={raw_total / atempo:.2f}s', flush=True)
 
     filters = (
         f'atempo={atempo:.5f},'
@@ -166,43 +264,97 @@ def main():
         'equalizer=f=3200:t=q:w=1:g=1.2,'
         'acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120,'
         'alimiter=limit=0.95,'
-        'loudnorm=I=-16:TP=-1.5:LRA=11'
+        'loudnorm=I=-14:TP=-1.0:LRA=7'
     )
     wav_out = audio_dir / 'voice.wav'
     mp3_out = audio_dir / 'voice.mp3'
     subprocess.run([
         'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error',
         '-i', str(audio_dir / 'voice-precut.wav'),
-        '-af', filters, '-ar', str(sr), '-ac', '1', '-c:a', 'pcm_s24le', str(wav_out),
+        '-af', filters, '-ar', str(SR), '-ac', '1', '-c:a', 'pcm_s24le', str(wav_out),
     ], check=True)
     subprocess.run([
         'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error',
-        '-i', str(wav_out), '-c:a', 'libmp3lame', '-b:a', '96k', '-ar', str(sr), '-ac', '1', str(mp3_out),
+        '-i', str(wav_out), '-c:a', 'libmp3lame', '-b:a', '96k', '-ar', str(SR), '-ac', '1', str(mp3_out),
     ], check=True)
 
-    cues = []
-    for (raw_start, raw_end), line in zip(raw_cues, lines):
-        cues.append({
-            'start': round(raw_start / atempo, 3),
-            'end': round(raw_end / atempo, 3),
-            'text': line['caption'],
+    voice_duration = raw_total / atempo
+    film_duration = voice_duration + 2.0
+    total_frames = int(round(film_duration * FPS))
+    timing_scenes = []
+    phrase_cues = []
+    for index, scene in enumerate(scene_data):
+        start = scene['raw_start'] / atempo
+        end = scene['raw_end'] / atempo
+        captions = scene['captions']
+        weights = [max(1, len(caption.split())) for caption in captions]
+        total_weight = sum(weights)
+        cursor = start
+        phrases = []
+        for caption, weight in zip(captions, weights):
+            phrase_end = cursor + (end - start) * weight / total_weight
+            phrase = {
+                'text': caption,
+                'start': round(cursor, 3),
+                'end': round(phrase_end, 3),
+                'startFrame': int(round(cursor * FPS)),
+                'endFrame': int(round(phrase_end * FPS)),
+            }
+            phrases.append(phrase)
+            phrase_cues.append(phrase)
+            cursor = phrase_end
+        visual_start = 0 if index == 0 else max(0, start - 0.10)
+        visual_end = film_duration if index == len(scene_data) - 1 else (scene_data[index + 1]['raw_start'] / atempo) - 0.10
+        timing_scenes.append({
+            'id': scene['id'],
+            'start': round(start, 3),
+            'end': round(end, 3),
+            'startFrame': int(round(start * FPS)),
+            'endFrame': int(round(end * FPS)),
+            'filmStartFrame': int(round(visual_start * FPS)),
+            'filmEndFrame': int(round(visual_end * FPS)),
+            'phrases': phrases,
         })
-    write_vtt(lines, cues, audio_dir / 'voice.vtt')
-    (audio_dir / 'voice-timing.json').write_text(json.dumps({
+
+    payload = {
+        'version': 2,
         'voice': 'caramel-2-female',
         'tone': args.tone,
+        'fps': FPS,
         'atempo': round(atempo, 4),
-        'duration': round(raw_total / atempo, 3),
-        'cues': cues,
-    }, indent=2) + '\n', encoding='utf-8')
-    (DEMO / 'voiceover.txt').write_text('\n\n'.join(line['caption'] for line in lines) + '\n', encoding='utf-8')
+        'duration': round(voice_duration, 3),
+        'filmDuration': round(film_duration, 3),
+        'totalFrames': total_frames,
+        'qaPassed': all(row['pass'] for row in qa_rows),
+        'qa': qa_rows,
+        'scenes': timing_scenes,
+    }
+    (audio_dir / 'voice-timing.json').write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
+    (audio_dir / 'qa-report.json').write_text(json.dumps({'passed': payload['qaPassed'], 'rows': qa_rows}, indent=2) + '\n', encoding='utf-8')
+    write_vtt(phrase_cues, audio_dir / 'voice.vtt')
+    (DEMO / 'voiceover.txt').write_text('\n\n'.join(caption for scene in scenes for caption in scene['captions']) + '\n', encoding='utf-8')
     (DEMO / 'src' / 'cues.ts').write_text(
-        'export const CUES: Array<{ start: number; end: number; text: string }> = '
-        + json.dumps(cues, indent=2)
+        'export const CUES: Array<{ start: number; end: number; startFrame: number; endFrame: number; text: string }> = '
+        + json.dumps([{'start': p['start'], 'end': p['end'], 'startFrame': p['startFrame'], 'endFrame': p['endFrame'], 'text': p['text']} for p in phrase_cues], indent=2)
         + ';\n',
         encoding='utf-8',
     )
-    print(f'wrote {mp3_out} ({wav_out.stat().st_size // 1024} KB wav) and {len(cues)} cues', flush=True)
+    windows = [
+        {'id': s['id'], 'startFrame': s['filmStartFrame'], 'endFrame': s['filmEndFrame']}
+        for s in timing_scenes
+    ]
+    windows[0]['startFrame'] = 0
+    windows[-1]['endFrame'] = total_frames
+    (DEMO / 'src' / 'timing.ts').write_text(
+        f'export const TOTAL_FRAMES = {total_frames};\n'
+        f'export const FPS = {FPS};\n'
+        'export const SCENES: Array<{ id: string; startFrame: number; endFrame: number }> = '
+        + json.dumps(windows, indent=2)
+        + ';\n',
+        encoding='utf-8',
+    )
+    print(f'QA passed={payload["qaPassed"]} clips={len(qa_rows)} voice={voice_duration:.2f}s film={film_duration:.2f}s frames={total_frames}', flush=True)
+    print(f'wrote {mp3_out} ({mp3_out.stat().st_size // 1024} KB), {len(phrase_cues)} caption cues', flush=True)
 
 
 if __name__ == '__main__':

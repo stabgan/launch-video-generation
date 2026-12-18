@@ -2,6 +2,7 @@ import React from 'react';
 import { loadFont } from '@remotion/fonts';
 import { Composition, registerRoot, staticFile } from 'remotion';
 import { Demo } from './Demo';
+import { TOTAL_FRAMES } from './timing';
 import './styles.css';
 
 const weights = ['400', '500', '600', '700', '800'];
@@ -18,10 +19,11 @@ export const RemotionRoot: React.FC = () => (
   <Composition
     id="ProductDemo"
     component={Demo}
-    durationInFrames={1800}
+    durationInFrames={TOTAL_FRAMES}
     fps={30}
     width={1920}
     height={1080}
+    defaultProps={{ showCaptions: true }}
   />
 );
 

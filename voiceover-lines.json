@@ -1,42 +1,67 @@
 [
   {
-    "speech": "Every model every modality one MCP server.",
-    "caption": "Every model. Every modality. One MCP server."
+    "id": "hook",
+    "spokenText": "Giving your agent chat, vision, audio, and video usually takes five servers and five A P I keys. Now, one.",
+    "captions": [
+      "Chat, vision, audio, and video",
+      "usually takes 5 servers and 5 API keys.",
+      "Now, it takes one."
+    ]
   },
   {
-    "speech": "Meet OpenRouter MCP Multimodal chat vision audio video speech embeddings and decisions one lean server for your agents.",
-    "caption": "Meet OpenRouter MCP Multimodal: chat, vision, audio, video, speech, embeddings, and decisions — one lean server for your agents."
+    "id": "capabilities",
+    "spokenText": "Meet Open Router, M C P multi modal: nineteen sandbox-ed tools, seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command, one config.",
+    "captions": [
+      "Meet OpenRouter MCP Multimodal:",
+      "19 sandboxed tools across 700+ models —",
+      "chat, vision, audio, video, speech,",
+      "embeddings, rerank, decisions.",
+      "One command, one config."
+    ]
   },
   {
-    "speech": "Nineteen sandboxed tools seven hundred plus models one clean install.",
-    "caption": "Nineteen sandboxed tools. Seven hundred plus models. One clean install."
+    "id": "workflow",
+    "spokenText": "Inside your agent: inspect screenshots, generate images and video, and run durable A sync jobs. Track exact generation costs through one interface.",
+    "captions": [
+      "Inside your agent: inspect screenshots,",
+      "generate images and video,",
+      "run durable async jobs,",
+      "and track exact generation costs.",
+      "One clean interface."
+    ]
   },
   {
-    "speech": "The community is showing up sixty-six thousand downloads and one hundred five GitHub stars.",
-    "caption": "The community is showing up: 66,120 downloads and 105 GitHub stars."
+    "id": "performance",
+    "spokenText": "Built on Bun: zero runtime dependencies, fifty-six kilobyte entry point, seventeen millisecond startup. One hundred fifty-nine tests.",
+    "captions": [
+      "Built on Bun with 0 runtime dependencies,",
+      "56 KB entry point, ~17 ms startup,",
+      "and 159 tests."
+    ]
   },
   {
-    "speech": "If it helps you star the repo on GitHub it really makes a difference.",
-    "caption": "If it helps you, star the repo on GitHub. It really makes a difference."
+    "id": "security",
+    "spokenText": "Secure by design: sandbox-ed file access, S S R F guarded media, strict spend budgets. Safe, idempotent retries.",
+    "captions": [
+      "Secure by design: sandboxed files,",
+      "SSRF-guarded media, strict spend budgets,",
+      "and safe, idempotent retries."
+    ]
   },
   {
-    "speech": "Ask any model analyze media generate images and video run durable async jobs and track generation costs.",
-    "caption": "Ask any model, analyze media, generate images and video, run durable async jobs, and track generation costs."
+    "id": "traction",
+    "spokenText": "Over sixty-six thousand one hundred twenty downloads across Docker, N P M, and Pie P I. Version six point one point one is live, including G H C R registry.",
+    "captions": [
+      "66,120+ downloads across Docker, npm, and PyPI.",
+      "Version 6.1.1 is live now — including the GHCR registry."
+    ]
   },
   {
-    "speech": "Built on Bun with zero runtime dependencies seventeen millisecond startup and a fifty-six kilobyte entry point.",
-    "caption": "Built on Bun, with zero runtime dependencies, 17 ms startup, and a 56 KB entry point."
-  },
-  {
-    "speech": "Secure by design with sandboxed files SSRF-guarded media strict spend budgets and safe retries.",
-    "caption": "Secure by design: sandboxed files, SSRF-guarded media, strict spend budgets, and safe retries."
-  },
-  {
-    "speech": "Version six point one point one is on npm PyPI Docker Hub and GHCR.",
-    "caption": "Version 6.1.1 is out on npm, PyPI, Docker Hub, and GHCR."
-  },
-  {
-    "speech": "All your models every modality one server. Install it today and star the repo on GitHub.",
-    "caption": "All your models. Every modality. One server. Install it today, and star the repo on GitHub."
+    "id": "outro",
+    "spokenText": "Every model. Every modality. One M C P server. Run it with bun-x, and star the repo on GitHub.",
+    "captions": [
+      "Every model. Every modality. One MCP server.",
+      "Run it with bunx, and star the repo on GitHub."
+    ]
   }
 ]

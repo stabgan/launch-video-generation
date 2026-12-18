@@ -1,58 +1,457 @@
 {
+  "version": 2,
   "voice": "caramel-2-female",
   "tone": "normal",
-  "atempo": 1.052,
-  "duration": 59.0,
-  "cues": [
+  "fps": 30,
+  "atempo": 1.6414,
+  "duration": 42.5,
+  "filmDuration": 44.5,
+  "totalFrames": 1335,
+  "qaPassed": true,
+  "qa": [
     {
-      "start": 0.285,
-      "end": 3.184,
-      "text": "Every model. Every modality. One MCP server."
+      "scene": "hook",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 714,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Giving your agent chat, vision, audio, and video usually takes five servers and five API keys.",
+      "pass": true
     },
     {
-      "start": 3.431,
-      "end": 11.825,
-      "text": "Meet OpenRouter MCP Multimodal: chat, vision, audio, video, speech, embeddings, and decisions \u2014 one lean server for your agents."
+      "scene": "hook",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 731,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Now one?",
+      "pass": true
     },
     {
-      "start": 12.072,
-      "end": 16.131,
-      "text": "Nineteen sandboxed tools. Seven hundred plus models. One clean install."
+      "scene": "capabilities",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 811,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Meet Open Router! MCP Multimodal 19 Sandboxed Tools, 700 plus models.",
+      "pass": true
     },
     {
-      "start": 16.378,
-      "end": 21.558,
-      "text": "The community is showing up: 66,120 downloads and 105 GitHub stars."
+      "scene": "capabilities",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 828,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "chat, vision, audio, video, speech embeddings, re-ranked decisions.",
+      "pass": true
     },
     {
-      "start": 21.805,
-      "end": 25.722,
-      "text": "If it helps you, star the repo on GitHub. It really makes a difference."
+      "scene": "capabilities",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 845,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One command, one config.",
+      "pass": true
     },
     {
-      "start": 25.969,
-      "end": 32.1,
-      "text": "Ask any model, analyze media, generate images and video, run durable async jobs, and track generation costs."
+      "scene": "workflow",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 908,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Inside your agent, inspect screenshots, generate images and video, and run durable async jobs.",
+      "pass": true
     },
     {
-      "start": 32.347,
-      "end": 39.143,
-      "text": "Built on Bun, with zero runtime dependencies, 17 ms startup, and a 56 KB entry point."
+      "scene": "workflow",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 925,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "track exact generation costs through one interface.",
+      "pass": true
     },
     {
-      "start": 39.39,
-      "end": 46.519,
-      "text": "Secure by design: sandboxed files, SSRF-guarded media, strict spend budgets, and safe retries."
+      "scene": "performance",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 1005,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Built on Bunn, zero runtime dependencies, 56 kilobyte entry point, 17 millisecond startup.",
+      "pass": true
     },
     {
-      "start": 46.767,
-      "end": 52.46,
-      "text": "Version 6.1.1 is out on npm, PyPI, Docker Hub, and GHCR."
+      "scene": "performance",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1022,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "159 tests.",
+      "pass": true
     },
     {
-      "start": 52.707,
-      "end": 58.62,
-      "text": "All your models. Every modality. One server. Install it today, and star the repo on GitHub."
+      "scene": "security",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 1102,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "secure by design, sandboxed file access, SSRF guarded media, strict spend budgets,",
+      "pass": true
+    },
+    {
+      "scene": "security",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1119,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "safe, idempotent retries.",
+      "pass": true
+    },
+    {
+      "scene": "traction",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 1199,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Over 66,120 downloads across Docker and NPM and PyPI.",
+      "pass": true
+    },
+    {
+      "scene": "traction",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1216,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Version 6.1.1 is live, including GHCR registry.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 1,
+      "attempt": 1,
+      "seed": 1296,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Every model.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 2,
+      "attempt": 1,
+      "seed": 1313,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Every modality.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 3,
+      "attempt": 1,
+      "seed": 1330,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One MCP server.",
+      "pass": true
+    },
+    {
+      "scene": "outro",
+      "sentence": 4,
+      "attempt": 1,
+      "seed": 1347,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "Run it with bunx and star the repo on GitHub.",
+      "pass": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.091,
+      "end": 4.953,
+      "startFrame": 3,
+      "endFrame": 149,
+      "filmStartFrame": 0,
+      "filmEndFrame": 152,
+      "phrases": [
+        {
+          "text": "Chat, vision, audio, and video",
+          "start": 0.091,
+          "end": 1.521,
+          "startFrame": 3,
+          "endFrame": 46
+        },
+        {
+          "text": "usually takes 5 servers and 5 API keys.",
+          "start": 1.521,
+          "end": 3.809,
+          "startFrame": 46,
+          "endFrame": 114
+        },
+        {
+          "text": "Now, it takes one.",
+          "start": 3.809,
+          "end": 4.953,
+          "startFrame": 114,
+          "endFrame": 149
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "start": 5.166,
+      "end": 12.55,
+      "startFrame": 155,
+      "endFrame": 377,
+      "filmStartFrame": 152,
+      "filmEndFrame": 380,
+      "phrases": [
+        {
+          "text": "Meet OpenRouter MCP Multimodal:",
+          "start": 5.166,
+          "end": 6.45,
+          "startFrame": 155,
+          "endFrame": 194
+        },
+        {
+          "text": "19 sandboxed tools across 700+ models \u2014",
+          "start": 6.45,
+          "end": 8.698,
+          "startFrame": 194,
+          "endFrame": 261
+        },
+        {
+          "text": "chat, vision, audio, video, speech,",
+          "start": 8.698,
+          "end": 10.303,
+          "startFrame": 261,
+          "endFrame": 309
+        },
+        {
+          "text": "embeddings, rerank, decisions.",
+          "start": 10.303,
+          "end": 11.266,
+          "startFrame": 309,
+          "endFrame": 338
+        },
+        {
+          "text": "One command, one config.",
+          "start": 11.266,
+          "end": 12.55,
+          "startFrame": 338,
+          "endFrame": 377
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "start": 12.763,
+      "end": 19.337,
+      "startFrame": 383,
+      "endFrame": 580,
+      "filmStartFrame": 380,
+      "filmEndFrame": 584,
+      "phrases": [
+        {
+          "text": "Inside your agent: inspect screenshots,",
+          "start": 12.763,
+          "end": 14.329,
+          "startFrame": 383,
+          "endFrame": 430
+        },
+        {
+          "text": "generate images and video,",
+          "start": 14.329,
+          "end": 15.581,
+          "startFrame": 430,
+          "endFrame": 467
+        },
+        {
+          "text": "run durable async jobs,",
+          "start": 15.581,
+          "end": 16.833,
+          "startFrame": 467,
+          "endFrame": 505
+        },
+        {
+          "text": "and track exact generation costs.",
+          "start": 16.833,
+          "end": 18.398,
+          "startFrame": 505,
+          "endFrame": 552
+        },
+        {
+          "text": "One clean interface.",
+          "start": 18.398,
+          "end": 19.337,
+          "startFrame": 552,
+          "endFrame": 580
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "start": 19.55,
+      "end": 24.911,
+      "startFrame": 587,
+      "endFrame": 747,
+      "filmStartFrame": 584,
+      "filmEndFrame": 751,
+      "phrases": [
+        {
+          "text": "Built on Bun with 0 runtime dependencies,",
+          "start": 19.55,
+          "end": 21.758,
+          "startFrame": 587,
+          "endFrame": 653
+        },
+        {
+          "text": "56 KB entry point, ~17 ms startup,",
+          "start": 21.758,
+          "end": 23.965,
+          "startFrame": 653,
+          "endFrame": 719
+        },
+        {
+          "text": "and 159 tests.",
+          "start": 23.965,
+          "end": 24.911,
+          "startFrame": 719,
+          "endFrame": 747
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "start": 25.125,
+      "end": 30.486,
+      "startFrame": 754,
+      "endFrame": 915,
+      "filmStartFrame": 751,
+      "filmEndFrame": 918,
+      "phrases": [
+        {
+          "text": "Secure by design: sandboxed files,",
+          "start": 25.125,
+          "end": 27.039,
+          "startFrame": 754,
+          "endFrame": 811
+        },
+        {
+          "text": "SSRF-guarded media, strict spend budgets,",
+          "start": 27.039,
+          "end": 28.954,
+          "startFrame": 811,
+          "endFrame": 869
+        },
+        {
+          "text": "and safe, idempotent retries.",
+          "start": 28.954,
+          "end": 30.486,
+          "startFrame": 869,
+          "endFrame": 915
+        }
+      ]
+    },
+    {
+      "id": "traction",
+      "start": 30.699,
+      "end": 37.98,
+      "startFrame": 921,
+      "endFrame": 1139,
+      "filmStartFrame": 918,
+      "filmEndFrame": 1143,
+      "phrases": [
+        {
+          "text": "66,120+ downloads across Docker, npm, and PyPI.",
+          "start": 30.699,
+          "end": 33.697,
+          "startFrame": 921,
+          "endFrame": 1011
+        },
+        {
+          "text": "Version 6.1.1 is live now \u2014 including the GHCR registry.",
+          "start": 33.697,
+          "end": 37.98,
+          "startFrame": 1011,
+          "endFrame": 1139
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "start": 38.193,
+      "end": 42.378,
+      "startFrame": 1146,
+      "endFrame": 1271,
+      "filmStartFrame": 1143,
+      "filmEndFrame": 1335,
+      "phrases": [
+        {
+          "text": "Every model. Every modality. One MCP server.",
+          "start": 38.193,
+          "end": 39.916,
+          "startFrame": 1146,
+          "endFrame": 1197
+        },
+        {
+          "text": "Run it with bunx, and star the repo on GitHub.",
+          "start": 39.916,
+          "end": 42.378,
+          "startFrame": 1197,
+          "endFrame": 1271
+        }
+      ]
     }
   ]
 }
