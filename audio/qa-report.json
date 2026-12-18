@@ -58,7 +58,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Open Router, MCP Multimodal, 19 Sandbox Ed Tools.",
+      "text": "Open Router, MCP Multimodal, 19 tools.",
       "pass": true
     },
     {
@@ -70,7 +70,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "700 Plus Models",
+      "text": "All sandboxed.",
       "pass": true
     },
     {
@@ -82,7 +82,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Chat, vision, audio, video, speech, embeddings, re-rank, decisions.",
+      "text": "700 plus models.",
       "pass": true
     },
     {
@@ -94,7 +94,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "One command.",
+      "text": "Chat, vision, audio, video, speech, embeddings, re-rank, decisions.",
       "pass": true
     },
     {
@@ -102,6 +102,18 @@
       "sentence": 5,
       "attempt": 1,
       "seed": 879,
+      "wer": 0.0,
+      "missing": [],
+      "leading_filler": false,
+      "trailing_filler": false,
+      "text": "One command.",
+      "pass": true
+    },
+    {
+      "scene": "capabilities",
+      "sentence": 6,
+      "attempt": 1,
+      "seed": 896,
       "wer": 0.0,
       "missing": [],
       "leading_filler": false,
@@ -238,7 +250,7 @@
       "missing": [],
       "leading_filler": false,
       "trailing_filler": false,
-      "text": "Sandbox Ed Files",
+      "text": "Sandboxed Files",
       "pass": true
     },
     {

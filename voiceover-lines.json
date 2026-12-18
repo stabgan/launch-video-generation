@@ -11,10 +11,10 @@
   },
   {
     "id": "capabilities",
-    "spokenText": "Open Router, M C P multi modal: nineteen sandbox-ed tools. Seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command. One config.",
+    "spokenText": "Open Router, M C P multi modal: nineteen tools. All sandboxed. Seven hundred plus models. Chat, vision, audio, video, speech, embeddings, rerank, decisions. One command. One config.",
     "captions": [
       "OpenRouter MCP Multimodal:",
-      "19 sandboxed tools.",
+      "19 tools. All sandboxed.",
       "700+ models.",
       "Chat, vision, audio, video, speech,",
       "embeddings, rerank, decisions.",
@@ -45,7 +45,7 @@
   },
   {
     "id": "security",
-    "spokenText": "Secure by design. Sandbox-ed files. S S R F guarded media. Strict spend budgets. Safe, idempotent retries.",
+    "spokenText": "Secure by design. Sandboxed files. S S R F guarded media. Strict spend budgets. Safe, idempotent retries.",
     "captions": [
       "Secure by design.",
       "Sandboxed files.",
@@ -60,7 +60,7 @@
     "captions": [
       "66,120+ downloads.",
       "Across Docker, npm, and PyPI.",
-      "Version 6.1.1 is live — including the GHCR registry."
+      "Version 6.1.1 is live \u2014 including the GHCR registry."
     ]
   },
   {

@@ -9,16 +9,16 @@ The first case study is the **OpenRouter MCP Multimodal** launch film. The pipel
 **Watch:** `openrouter-mcp-demo.mp4` — **4.5 MB**, 1920×1080, 30 fps, H.264/AAC, 60 s.  
 **Poster:** `poster.png`  
 **Narration:** `audio/voice.mp3` + `audio/voice.vtt`  
-**QA:** `audio/qa-report.json` — 31 clips, all `WER 0.000`.
+**QA:** `audio/qa-report.json` — 32 clips, all `WER 0.000`.
 
 ### The male-voice cut
 
 - **Voice:** `en-US-GuyNeural` — deeper US male, +8% rate, −4 Hz pitch.
-- **Script:** 121 words / 31 short sentences / 33 caption cues.
+- **Script:** 122 words / 32 short sentences / 33 caption cues.
 - **Pauses:** **0.35 s** between sentences, **0.45 s** between scenes, 0.20 s lead, 0.30 s tail.
-- **Timing:** 64.75 s raw → 1.1164× `atempo` → **58.0 s voice** + 2.0 s music tail = **60.0 s film**.
-- **Final mix:** **−14.14 LUFS**, **−2.57 dBTP**, **1.70 LU**.
-- **ASR QA:** 31 clips, all **WER 0.000**; full-mix ASR **WER 1.85%**, no missing critical terms.
+- **Timing:** 65.39 s raw → 1.1274× `atempo` → **58.0 s voice** + 2.0 s music tail = **60.0 s film**.
+- **Final mix:** **−14.14 LUFS**, **−2.67 dBTP**, **1.50 LU**.
+- **ASR QA:** 32 clips, all **WER 0.000**; full-mix ASR **WER 0.92%**, no missing critical terms.
 - **Music:** original synthesized bed at **0.50 level** with **sidechain ducking** (8:1) so it is audible in pauses but stays under the voice.
 
 The reference film has seven beats: problem hook, capabilities + config, authentic agent workflow, Bun speed proof, four security cards, traction + availability, and one star CTA.
@@ -26,11 +26,11 @@ The reference film has seven beats: problem hook, capabilities + config, authent
 | Time | Beat | What it shows |
 | :--- | :--- | :--- |
 | 0:00 | **Problem hook** | “Your agent needs chat, vision, audio, video. Five servers. Five API keys. Now, one.” |
-| 0:06.6 | **Capabilities + config** | Eight modality cards, `19 sandboxed tools · 700+ models`, one-line `bunx` terminal and `mcp.json`. |
-| 0:18.4 | **Agent workflow** | `analyze_image` → `generate_image` → `generate_video` async poll → generation costs. |
-| 0:25.8 | **Built on Bun** | `~17 ms` startup, explicit `Before: 47 ms` baseline, four metrics in row-first order. |
-| 0:34.3 | **Security** | Four cards: sandboxed files, SSRF-guarded media, strict spend budgets, safe idempotent retries. |
-| 0:42.4 | **Traction + availability** | `66,120+` downloads, calendar-linear growth chart, Docker/npm/PyPI split, v6.1.1 registry row. |
+| 0:06.5 | **Capabilities + config** | Eight modality cards, `19 sandboxed tools · 700+ models`, one-line `bunx` terminal and `mcp.json`. |
+| 0:18.9 | **Agent workflow** | `analyze_image` → `generate_image` → `generate_video` async poll → generation costs. |
+| 0:26.2 | **Built on Bun** | `~17 ms` startup, explicit `Before: 47 ms` baseline, four metrics in row-first order. |
+| 0:34.6 | **Security** | Four cards: sandboxed files, SSRF-guarded media, strict spend budgets, safe idempotent retries. |
+| 0:42.5 | **Traction + availability** | `66,120+` downloads, calendar-linear growth chart, Docker/npm/PyPI split, v6.1.1 registry row. |
 | 0:51.2 | **Outro CTA** | One install command and one **Star on GitHub** CTA. |
 
 ## Generic pipeline

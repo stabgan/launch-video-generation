@@ -8,7 +8,7 @@ Now, one.
 
 OpenRouter MCP Multimodal:
 
-19 sandboxed tools.
+19 tools. All sandboxed.
 
 700+ models.
 
